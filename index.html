@@ -56,9 +56,9 @@ nav.tabs a[aria-current=page]{border-bottom-color:#f6c945}
 .tile svg{width:100%;height:auto;border-radius:10px;border:2.5px solid transparent;display:block;margin-bottom:4px}
 .tile[aria-pressed=true]{color:#2443b5}.tile[aria-pressed=true] svg{border-color:#2443b5}
 #lyrpanel p{font-size:13px;color:#4a4f58;margin:10px 0 0}
-.kurg{position:absolute;right:10px;bottom:10px;padding:0 12px;font-size:14px;font-weight:600;max-width:46%}
+.kurg[hidden]{display:none}.kurg{position:absolute;right:10px;bottom:10px;display:flex;align-items:center;text-decoration:none;padding:0 12px;font-size:14px;font-weight:600;max-width:46%}
 .legend{position:absolute;left:96px;bottom:12px;background:rgba(255,255,255,.94);color:#2b3a40;border-radius:12px;padding:8px 10px;font:600 14px 'Barlow Condensed',sans-serif;display:grid;gap:3px}
-.legend i{display:inline-block;width:22px;height:7px;border-radius:4px;margin-right:6px;vertical-align:middle}
+.legend[hidden]{display:none}.legend i{display:inline-block;width:22px;height:7px;border-radius:4px;margin-right:6px;vertical-align:middle}
 @media(max-width:600px){.legend{display:none}}
 .panel{min-height:200px}
 .panel h1{font:700 clamp(32px,3.4vw,44px)/1.05 Caveat,cursive;margin:0 0 6px}
@@ -696,7 +696,7 @@ function pKaynaklar(){
   <h2>Kaynaklara göre bağlantılar</h2>
   <ul class="list">${L.map(([s, k]) => `<li><span class="row" style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px"><span>${esc(s)}</span><span class="n">${k}</span></span></li>`).join('')}</ul>
   <h2>Harita</h2><p>Kıyı çizgisi OpenStreetMap verisinden sadeleştirildi: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap katkıcıları</a>. Çizimler bu atlas için kodla yapıldı.</p>
-  <p class="sub">Verinin tarihi: ${esc(D.tarih || 'bilinmiyor')}${D.kaynak === 'tablo' ? ', doğrudan içerik tablosundan okundu' : ''}.</p>`;
+  <p class="sub">${D.kaynak === 'tablo' ? 'Veri doğrudan içerik tablosundan okunuyor.' : 'Verinin tarihi: ' + esc(D.tarih || 'bilinmiyor') + '.'}</p>`;
 }
 function pHakkinda(){
   const f = AYAR.oneriFormu;
