@@ -42,6 +42,7 @@ nav.tabs a[aria-current=page]{border-bottom-color:#f6c945}
 .ctl button,.chips button,.kurg{min-height:44px;border-radius:12px;border:1px solid rgba(0,0,0,.2);background:rgba(255,255,255,.94);color:#15181d;font-weight:700;cursor:pointer}
 .ctl button{width:44px;font-size:20px}
 .ctl button.wide{font-size:13px}
+#yakin{font-size:11px;line-height:1.05;padding:2px}
 .chips{position:absolute;left:10px;right:64px;top:10px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
 .chips button{flex:none;min-height:38px;padding:0 12px;font-size:14px;font-weight:600;border-radius:999px}
 .chips button[aria-pressed=true]{background:#15181d;color:#fff;border-color:#15181d}
@@ -95,6 +96,10 @@ ul.list a.row .n{font-size:14px;color:var(--mute);white-space:nowrap}
 .mk .defter{font-size:16px;line-height:1.6;margin:6px 0 10px}
 .mk .kim{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:14px;margin:4px 0 8px}
 .mk.hi{outline:3px solid var(--acc);outline-offset:6px;border-radius:4px}
+.legend .kd{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:6px;vertical-align:middle;background:#e8b931;border:2px solid #fff;box-shadow:0 0 0 1px #888}.legend .kd.k{box-shadow:0 0 0 2px #fff,0 0 0 3.5px #15181d}.legend hr{border:0;border-top:1px solid #ccc;margin:3px 0}
+.near{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}.near a{display:inline-flex;gap:6px;align-items:baseline;padding:6px 10px;border-radius:999px;background:var(--card);text-decoration:none;font-size:14px}.near a small{color:var(--mute)}
+.why{display:block;color:var(--acc);font-size:12.5px}
+.search li.sh{padding:6px 10px 2px;font-size:12px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
 .fnote{font-size:14px;color:var(--mute);margin:0 0 10px}.fnote button{font:inherit;color:var(--acc);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
 .mk details{margin:4px 0 8px}.mk details summary{cursor:pointer;font-size:14px;color:var(--mute);padding:4px 0}
 .bag .k{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
@@ -129,7 +134,7 @@ footer b{font:700 26px Caveat,cursive;display:block}
 <header class="top"><div class="in">
   <a class="brand" href="#"><b>İstanbul Edebiyat Atlası</b><span>Bir şehrin sokaklarında, kitapların izinde</span></a>
   <div class="search" role="search">
-    <input id="ara" type="search" placeholder="Eser, yazar ya da semt ara" aria-label="Atlasta ara" autocomplete="off" aria-controls="sonuc" aria-expanded="false">
+    <input id="ara" type="search" placeholder="Eser, yazar, semt ya da “Kadıköy’de geçen romanlar”" aria-label="Atlasta ara" autocomplete="off" aria-controls="sonuc" aria-expanded="false">
     <ul id="sonuc" role="listbox" hidden></ul>
   </div>
   <nav class="tabs" aria-label="Bölümler">
@@ -146,6 +151,7 @@ footer b{font:700 26px Caveat,cursive;display:block}
         <button id="zin" aria-label="Yakınlaştır">+</button>
         <button id="zout" aria-label="Uzaklaştır">−</button>
         <button id="zall" class="wide" aria-label="Bütün şehri göster">Tümü</button>
+        <button id="yakin" class="wide" aria-label="Yakınımdaki edebî yerler" title="Yakınımdaki edebî yerler">Yakı&shy;nım</button>
       </div>
       <div class="legend" id="legend" hidden></div>
       <div class="layers">
@@ -303,6 +309,7 @@ function hazirla(raw){
       g.ilce = (sm || g.mek[0]).ilce;
       [g.x, g.y] = P(g.mek[0].ll[0], g.mek[0].ll[1]);
     }
+    g.kesin = g.mek.some(m => m.kes === 'nokta');
     for (const m of g.mek) m.g = g;
     GL[g.id] = g;
   }
@@ -336,7 +343,7 @@ let style = 'kolaj';
 try { const v = localStorage.getItem('atlas-katman'); if (v && STYLES[v]) style = v; } catch (e) {}
 let filt = 'hepsi';
 let vb = {x: 0, y: 0, w: W, h: H}, cw = 800, ch = 600;
-let sel = null, act = null;
+let sel = null, act = null, rota = null, ben = null;
 const baseCache = {};
 
 function defs(){
@@ -397,8 +404,8 @@ function drawBase(){
   tier = vb.w < 230 ? 1 : 0;
   const key = style + tier; $('base').innerHTML = baseCache[key] || (baseCache[key] = tier ? base().replace(/ filter="url\(#(wob|tear|paper)\)"/g, '') : base());
   const lg = $('legend');
-  if (style === 'vapur'){ lg.hidden = false; lg.innerHTML = LINES.map(l => `<div><i style="background:${l.c}"></i>${esc(l.ad)}</div>`).join(''); }
-  else lg.hidden = true;
+  lg.hidden = false;
+  lg.innerHTML = `<div><span class="kd k"></span>Kesin yer</div><div><span class="kd"></span>Semtin ortası (yaklaşık)</div>` + (style === 'vapur' ? '<hr>' + LINES.map(l => `<div><i style="background:${l.c}"></i>${esc(l.ad)}</div>`).join('') : '');
   box.style.background = {murekkep:'#f3f0e8', kolaj:'#7fa6c9', riso:'#fbfbf6', vapur:'#cfe4ea', mehtap:'#0b2129'}[style];
 }
 
@@ -413,6 +420,7 @@ function markOne(g, n, on, dim, k){
   else if (style === 'riso') m = `<circle cx="${x + 2.4 * k}" cy="${y + 2.4 * k}" r="${R}" fill="#0078bf" opacity=".9"/><circle cx="${x}" cy="${y}" r="${R}" fill="${on ? '#d10f7a' : '#ff48b0'}" style="mix-blend-mode:multiply"/>`;
   else if (style === 'vapur') m = `<circle cx="${x}" cy="${y}" r="${R}" fill="${on ? '#1b1f2a' : '#fff'}" stroke="#1b1f2a" stroke-width="${(on ? 4 : 3) * k}"/>`;
   else m = `<circle cx="${x}" cy="${y}" r="${R * 2.6}" fill="url(#glow)"/><circle cx="${x}" cy="${y}" r="${R * 0.55}" fill="${on ? '#ff7a59' : '#fbf6d8'}"/>`;
+  if (g.kesin){ const rc = {murekkep:'#1b1f2a', kolaj:'#1b1f2a', riso:'#0078bf', vapur:'#1b1f2a', mehtap:'#fbf6d8'}[style]; m += `<circle cx="${x}" cy="${y}" r="${(style === 'mehtap' ? R * 0.55 : R) + 3.6 * k}" fill="none" stroke="${rc}" stroke-width="${1.7 * k}"/>`; }
   const dark = style === 'mehtap';
   let num = '';
   if (n > 1 && r >= 7.8){
@@ -420,7 +428,7 @@ function markOne(g, n, on, dim, k){
     num = `<text x="${x}" y="${y + 4.6 * k}" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="700" font-size="${(r < 10 ? 11 : 12.5) * k}" fill="${dark ? '#15181d' : fill}" style="pointer-events:none">${n}</text>`;
     if (dark) num = `<circle cx="${x}" cy="${y}" r="${9 * k}" fill="#fbf6d8"/>` + num;
   }
-  return {r, svg: `<g class="spot" tabindex="0" role="button" data-g="${esc(g.id)}" aria-label="${esc(g.ad)}, ${n} kayıt"${dim ? ' opacity=".28"' : ''}>${m}${num}</g>`};
+  return {r, svg: `<g class="spot" tabindex="0" role="button" data-g="${esc(g.id)}" aria-label="${esc(g.ad)}, ${n} kayıt, ${g.kesin ? 'kesin yer' : 'yaklaşık yer'}"${dim ? ' opacity=".28"' : ''}>${m}${num}</g>`};
 }
 function label(g, x, y, an, on, k){
   const st = STYLES[style]; const fs = st.fs * Math.min(1, Math.max(.8, cw / 700)) * (on ? 1.15 : 1) * k;
@@ -485,7 +493,15 @@ function drawMarks(){
       labs += label(p.o.g, vb.x + ax * k, vb.y + (b[1] + h / 2) * k, an, p.on, k);
     }
   }
-  $('marks').innerHTML = marks + labs;
+  let iz = '';
+  if (rota && rota.length > 1){
+    const pts = rota.map(id => D.G[id]).filter(Boolean).map(g => `${g.x.toFixed(1)},${g.y.toFixed(1)}`).join(' ');
+    const c = {murekkep:'#2443b5', kolaj:'#d6452f', riso:'#ff48b0', vapur:'#1b1f2a', mehtap:'#ffb39f'}[style];
+    iz = `<polyline points="${pts}" fill="none" stroke="${style === 'kolaj' ? '#fffdf6' : 'none'}" stroke-width="${5 * k}" stroke-linejoin="round" stroke-linecap="round" opacity=".8" style="pointer-events:none"/><polyline points="${pts}" fill="none" stroke="${c}" stroke-width="${2.2 * k}" stroke-dasharray="${7 * k} ${5 * k}" stroke-linejoin="round" stroke-linecap="round" style="pointer-events:none"/>`;
+  }
+  let bn = '';
+  if (ben){ const [bx, by] = P(ben[0], ben[1]); bn = `<g style="pointer-events:none"><circle cx="${bx}" cy="${by}" r="${16 * k}" fill="#1a73e8" opacity=".18"/><circle cx="${bx}" cy="${by}" r="${7 * k}" fill="#1a73e8" stroke="#fff" stroke-width="${2.5 * k}"/></g>`; }
+  $('marks').innerHTML = iz + marks + labs + bn;
 }
 
 /* ---------- görünüm: kaydırma, yakınlaştırma ---------- */
@@ -558,6 +574,7 @@ svg.addEventListener('keydown', e => { const g = e.target.closest('.spot'); if (
 $('zin').addEventListener('click', () => { const v = {x: vb.x + vb.w * 0.2, y: vb.y + vb.h * 0.2, w: vb.w * 0.6, h: vb.h * 0.6}; setVB(clamp(v), true); });
 $('zout').addEventListener('click', () => { const v = {x: vb.x - vb.w * 0.3, y: vb.y - vb.h * 0.3, w: vb.w * 1.6, h: vb.h * 1.6}; setVB(clamp(v), true); });
 $('zall').addEventListener('click', () => fit(homeBox(), true));
+$('yakin').addEventListener('click', () => { if (location.hash.slice(1) === 'yakinimda') konumAl(); else location.hash = 'yakinimda'; });
 let rt = 0;
 const ro = new ResizeObserver(() => { const ow = cw, oh = ch; size(); if (!D) return; if (Math.abs(ow - cw) > 1 || Math.abs(oh - ch) > 1){ vb = clamp(fixAspect(vb)); apply(); } });
 ro.observe(box);
@@ -650,26 +667,60 @@ function mekIc(m){
   }
   return `<p class="defter">${esc(m.defter)}</p>${kim.length ? `<div class="kim">${kim.join('')}</div>` : ''}<details><summary>Notları tek tek oku (${bags.length})</summary>${bags.map(b => bagHTML(b, 'yer')).join('')}</details>`;
 }
+function mesafe(a, b){ const R = 6371000, r = Math.PI / 180, dl = (b[0] - a[0]) * r, dn = (b[1] - a[1]) * r; const h = Math.sin(dl / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin(dn / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); }
+const mstr = d => d < 1000 ? `${Math.max(50, Math.round(d / 50) * 50)} m` : `${(d / 1000).toLocaleString('tr-TR', {maximumFractionDigits: 1})} km`;
+function yakinlar(ll, haric, max, sinir){
+  const ad = new Set(haric && D.G[haric] ? [D.G[haric].ad] : []);
+  return Object.values(D.G).filter(g => g.id !== 'kurgusal' && g.id !== haric && g.mek[0].ll).map(g => ({g, d: mesafe(ll, g.mek[0].ll)})).filter(o => o.d <= sinir).sort((a, b) => a.d - b.d).filter(o => !ad.has(o.g.ad) && ad.add(o.g.ad)).slice(0, max);
+}
+function izSirasi(ids){
+  // en yakın komşu sırasıyla yürüyüş çizgisi
+  const gs = ids.map(id => D.G[id]).filter(g => g && g.id !== 'kurgusal');
+  if (gs.length < 2) return null;
+  const out = [gs.shift()];
+  while (gs.length){ const l = out[out.length - 1]; let bi = 0, bd = Infinity; gs.forEach((g, i) => { const d = (g.x - l.x) ** 2 + (g.y - l.y) ** 2; if (d < bd){ bd = d; bi = i; } }); out.push(gs.splice(bi, 1)[0]); }
+  return out.map(g => g.id);
+}
+function pYakin(){
+  if (!ben) return `<h1>Yakınımdaki edebî yerler</h1><p>Konumunu kullanarak sana en yakın edebî yerleri gösterebilirim. Konumun yalnızca bu sayfada kullanılır, hiçbir yere gönderilmez.</p><p><button class="btn" data-konum="1">Konumumu kullan</button></p><p class="sub" id="konumdurum"></p>`;
+  const L = yakinlar(ben, null, 12, 1e9);
+  const uzak = !L.length || L[0].d > 30000;
+  return `<h1>Yakınımdaki edebî yerler</h1>${uzak ? '<p>İstanbul’un dışında görünüyorsun. Şehre gelince bu düğme sana en yakın yerleri gösterir.</p>' : `<p class="sub">Sana en yakın ${L.length} yer, kuş uçuşu uzaklıkla. Çoğu nokta semtin ortası, kesin adres değil.</p>
+  <ul class="list">${L.map(o => `<li><a class="row" href="#yer-${esc(o.g.id)}"><span><b>${esc(o.g.ad)}</b><br><small>${esc(o.g.ilce || '')} · ${n(o.g.bag.length, 'bağlantı')}${o.g.kesin ? ' · kesin yer' : ''}</small></span><span class="n">${mstr(o.d)}</span></a></li>`).join('')}</ul>`}
+  <p><button class="btn alt" data-konum="1">Konumu yenile</button></p>`;
+}
+function konumAl(){
+  const st = $('konumdurum');
+  if (!navigator.geolocation){ if (st) st.textContent = 'Bu tarayıcı konum vermiyor.'; return; }
+  if (st) st.textContent = 'Konum bekleniyor…';
+  navigator.geolocation.getCurrentPosition(p => { ben = [p.coords.latitude, p.coords.longitude]; if (location.hash.slice(1) === 'yakinimda') route(); else location.hash = 'yakinimda'; },
+    err => { const s2 = $('konumdurum'); if (s2) s2.textContent = err.code === 1 ? 'Konum izni verilmedi. Tarayıcının adres çubuğundaki konum ayarından açabilirsin.' : 'Konum alınamadı, biraz sonra yeniden dene.'; },
+    {enableHighAccuracy: true, timeout: 15000, maximumAge: 60000});
+}
 function pYer(id){
   const g = D.G[id]; if (!g) return p404();
   const mk = g.mek.filter(m => fb(m.bag).length), n0 = mk.reduce((a, m) => a + fb(m.bag).length, 0);
+  const ll = g.id !== 'kurgusal' && g.mek[0].ll;
+  const kn = !ll ? '' : g.kesin ? '<p class="sub">Haritadaki nokta yerin kendisini gösteriyor.</p>' : '<p class="sub">Haritadaki nokta semtin ortası. Anlatılan yerler semtin içinde bir yerde; kesin adres değil.</p>';
+  const yk = ll ? yakinlar(ll, g.id, 6, 2500) : [];
+  const ykH = yk.length ? `<h2>Yakınında</h2><div class="near">${yk.map(o => `<a href="#yer-${esc(o.g.id)}">${esc(o.g.ad)}<small>${mstr(o.d)}</small></a>`).join('')}</div>` : '';
   return `<div class="crumb"><a href="#yerler">Yerler</a>${g.ilce ? ' · ' + esc(g.ilce) : ''}</div><h1>${esc(g.ad)}</h1>
-  <p class="sub">${n(mk.length, 'mekân')}, ${n(n0, 'bağlantı')}</p>${fnote()}${tomap}
-  ${mk.map(m => `<div class="mk" id="m-${esc(m.id)}"><h3>${esc(m.ad)}</h3><div class="meta">${[m.tur, m.durum, m.kes === 'semt' && !/^(semt|mahalle|ada)$/.test(m.tur) ? 'yeri semt düzeyinde işaretli' : m.kes === 'kurgusal' ? 'kurgusal mekân' : ''].filter(Boolean).map(esc).join(' · ')}</div>${mekIc(m)}</div>`).join('')}`;
+  <p class="sub">${n(mk.length, 'mekân')}, ${n(n0, 'bağlantı')}</p>${kn}${fnote()}${tomap}
+  ${mk.map(m => `<div class="mk" id="m-${esc(m.id)}"><h3>${esc(m.ad)}</h3><div class="meta">${[m.tur, m.durum, m.kes === 'semt' && !/^(semt|mahalle|ada)$/.test(m.tur) ? 'yeri semt düzeyinde işaretli' : m.kes === 'kurgusal' ? 'kurgusal mekân' : ''].filter(Boolean).map(esc).join(' · ')}</div>${mekIc(m)}</div>`).join('')}${ykH}`;
 }
 function pEser(id){
   const e = D.E[id]; if (!e) return p404();
   const y = e.yazar ? D.Y[slug(e.yazar)] : null;
   const km = e.olum ? `<p class="sub">${e.olum + 71 <= new Date().getFullYear() ? `Türkiye'de ${e.olum + 71} yılından beri kamu malı` : `Türkiye'de ${e.olum + 71} yılında kamu malı olur`} (yazarın ölümünden 70 yıl sonra).</p>` : (e.not ? `<p class="sub">${esc(e.not)}</p>` : '');
   return `<div class="crumb"><a href="#eserler">Eserler</a>${e.tur ? ' · ' + esc(e.tur) : ''}</div><h1>${esc(e.ad)}</h1>
-  <p class="sub">${y ? `<a href="#yazar-${esc(y.s)}">${esc(e.yazar)}</a>` : esc(e.yazar)}${e.yil ? ' · ' + esc(e.yil) : ''} · ${n(new Set(e.bag.map(b => b.m.g.id)).size, 'yer')}</p>${km}${fnote()}${tomap}
+  <p class="sub">${y ? `<a href="#yazar-${esc(y.s)}">${esc(e.yazar)}</a>` : esc(e.yazar)}${e.yil ? ' · ' + esc(e.yil) : ''} · ${n(new Set(e.bag.map(b => b.m.g.id)).size, 'yer')}</p>${km}${new Set(e.bag.map(b => b.m.g.id)).size > 1 ? '<p class="sub">Haritadaki kesik çizgi bu yerleri birbirine en yakın sırayla bağlıyor; bir yürüyüş için fikir verir.</p>' : ''}${fnote()}${tomap}
   ${e.bag.length ? byKat(e.bag, 'eser') : '<p>Bu eser için henüz bir mekân bağlantısı yok.</p>'}`;
 }
 function pYazar(s){
   const y = D.Y[s]; if (!y) return p404();
   const es = [...y.eser].sort((a, b) => (parseInt(a.yil) || 9999) - (parseInt(b.yil) || 9999));
   return `<div class="crumb"><a href="#yazarlar">Yazarlar</a></div><h1>${esc(y.ad)}</h1>
-  <p class="sub">${n(new Set(y.bag.map(b => b.m.g.id)).size, 'yer')}, ${n(y.bag.length, 'bağlantı')}</p>${fnote()}${tomap}
+  <p class="sub">${n(new Set(y.bag.map(b => b.m.g.id)).size, 'yer')}, ${n(y.bag.length, 'bağlantı')}</p>${new Set(y.bag.map(b => b.m.g.id)).size > 1 ? '<p class="sub">Haritadaki kesik çizgi yazarın izini sürdüğü yerleri birbirine en yakın sırayla bağlıyor.</p>' : ''}${fnote()}${tomap}
   ${es.length ? `<h2>Eserleri</h2><div class="pills">${es.map(e => `<a href="#eser-${esc(e.id)}">${esc(e.ad)}${e.yil ? `<small>${esc(e.yil)}</small>` : ''}</a>`).join('')}</div>` : ''}
   ${byKat(y.bag, 'yazar')}`;
 }
@@ -741,11 +792,12 @@ function route(quiet){
   quiet = quiet === true;
   let h = decodeURIComponent(location.hash.slice(1)), hedef = null;
   if (h.startsWith('yer-') && h.includes('/')){ hedef = h.slice(h.indexOf('/') + 1); h = h.slice(0, h.indexOf('/')); }
-  const P_ = $('panel'); let html, r = '', groups = null, view = false, s = null;
+  const P_ = $('panel'); let html, r = '', groups = null, view = false, s = null, iz = null;
   if (h.startsWith('yer-')){ const id = h.slice(4); const g = D.G[id]; html = pYer(id); if (g){ s = g.id; groups = new Set([g.id]); view = g.id !== 'kurgusal'; } }
   else if (h === 'kurgusal'){ html = pYer('kurgusal'); }
-  else if (h.startsWith('eser-')){ const e = D.E[h.slice(5)]; html = pEser(h.slice(5)); if (e){ groups = new Set(e.bag.map(b => b.m.g.id)); view = true; } r = 'eserler'; }
-  else if (h.startsWith('yazar-')){ const y = D.Y[h.slice(6)]; html = pYazar(h.slice(6)); if (y){ groups = new Set(y.bag.map(b => b.m.g.id)); view = true; } r = 'yazarlar'; }
+  else if (h.startsWith('eser-')){ const e = D.E[h.slice(5)]; html = pEser(h.slice(5)); if (e){ groups = new Set(e.bag.map(b => b.m.g.id)); view = true; iz = izSirasi([...groups]); } r = 'eserler'; }
+  else if (h.startsWith('yazar-')){ const y = D.Y[h.slice(6)]; html = pYazar(h.slice(6)); if (y){ groups = new Set(y.bag.map(b => b.m.g.id)); view = true; iz = groups.size <= 40 ? izSirasi([...groups]) : null; } r = 'yazarlar'; }
+  else if (h === 'yakinimda'){ html = pYakin(); if (ben){ const L = yakinlar(ben, null, 12, 30000); if (L.length) groups = new Set(L.map(o => o.g.id)); view = true; } }
   else if (h === 'eserler'){ html = pEserler(); r = h; }
   else if (h === 'yazarlar'){ html = pYazarlar(); r = h; }
   else if (h === 'yerler'){ html = pYerler(); r = h; }
@@ -753,10 +805,12 @@ function route(quiet){
   else if (h === 'hakkinda'){ html = pHakkinda(); r = h; }
   else { html = pHome(); }
   prevHash = h;
-  sel = s; P_.innerHTML = html; navCur(r);
+  sel = s; rota = iz; P_.innerHTML = html; navCur(r);
   if (quiet){ act = groups && groups.size && !(groups.size === 1 && s) ? groups : null; drawMarks(); return; }
   if (groups && groups.size === 1 && s){ const g = D.G[s]; if (view){ const w = Math.min(vb.w, 190); setVB(clamp({x: g.x - w / 2, y: g.y - w * ch / cw / 2, w, h: w * ch / cw}), true); } act = null; drawMarks(); }
   else setAct(groups, view);
+  if (h === 'yakinimda' && ben && !groups){ const [bx, by] = P(ben[0], ben[1]); setVB(clamp({x: bx - 95, y: by - 95 * ch / cw, w: 190, h: 190 * ch / cw}), true); }
+  if (h === 'yakinimda' && !ben) konumAl();
   const pr = P_.getBoundingClientRect();
   if (h && (pr.top > innerHeight * 0.8 || pr.top < 0)) P_.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'});
   if (hedef){ const el = document.getElementById('m-' + hedef); if (el){ el.classList.add('hi'); setTimeout(() => el.scrollIntoView({block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}), 60); setTimeout(() => el.classList.remove('hi'), 2600); } }
@@ -765,6 +819,7 @@ function route(quiet){
 let prevHash = '';
 addEventListener('hashchange', route);
 $('panel').addEventListener('click', e => {
+  if (e.target.closest('[data-konum]')){ konumAl(); return; }
   if (e.target.closest('[data-hepsi]')){ filt = 'hepsi'; chips(); drawMarks(); route(true); return; }
   if (e.target.closest('[data-tomap]')){ $('mapcol').scrollIntoView({behavior: 'smooth', block: 'start'}); return; }
   const t = e.target.closest('#turs button'); if (t){ eTur = t.dataset.t; route(); return; }
@@ -785,13 +840,54 @@ function buildIdx(){
   for (const g of Object.values(D.G)) if (g.id !== 'kurgusal') idx.push({h: '#yer-' + g.id, t: g.ad, s: 'Yer · ' + (g.ilce || ''), q: norm(g.ad + ' ' + g.ilce), w: 2});
   for (const m of Object.values(D.M)) if (kisa(m.ad) !== m.g.ad) idx.push({h: '#yer-' + m.g.id + '/' + m.id, t: m.ad, s: 'Mekân · ' + m.g.ad, q: norm(m.ad), w: 1});
 }
+/* bağlantılar içinde akıllı arama: "Kadıköy'de geçen romanlar", "Boğaz'da yaşayan şairler" */
+const STOP = new Set(['ve','ile','bir','olan','icinde','hakkinda','kitap','kitaplar','kitaplari','eser','eserler','eserleri','yer','yerler','yerleri','mekan','mekanlar','nerede','hangi','tum','butun','istanbul','yazar','yazarlar','yazarlari','de','da','ki','gibi','en']);
+const REL = [[/^gec/, ['gectigi'], 'geçtiği yer'], [/^(konu|anlat)/, ['konu','anilan','baslik'], 'konu edindiği yer'], [/^yazil/, ['yazildigi'], 'yazıldığı yer'], [/^yas[ae]/, ['yasadigi','kaldigi'], 'yaşadığı yer'], [/^(dog[ad]|dogum)/, ['dogdugu'], 'doğduğu yer'], [/^bulus/, ['bulus'], 'buluşma yeri'], [/^(gomul|mezar|yatt?ig|yatan)/, ['mezar'], 'mezarı'], [/^(oldu|olum)/, ['oldugu'], 'öldüğü yer'], [/^(okud|okul)/, ['okudugu'], 'okuduğu yer'], [/^calis/, ['calistigi'], 'çalıştığı yer'], [/^(hapis|cezaev)/, ['hapis'], 'hapis yattığı yer'], [/^(gitt|takil|ugra)/, ['sik gittigi'], 'sık gittiği yer'], [/^muze/, ['muze'], 'müze']];
+const TURK = [[/^roman/, 'roman'], [/^(siir|sair)/, 'siir'], [/^(oyku|hikaye)/, 'oyku'], [/^oyun/, 'oyun'], [/^deneme/, 'deneme']];
+const BOLGE = [[/^bogaz/, 'Boğaz', ['bogazici','bebek','arnavutkoy','kurucesme','ortakoy','rumelihisari','baltalimani','emirgan','istinye','yenikoy','tarabya','kirecburnu','buyukdere','sariyer','rumelikavagi','kandilli','anadoluhisari','goksu','kanlica','cengelkoy','kuzguncuk','beylerbeyi','vanikoy','pasabahce','beykoz','yalikoy','cubuklu','kucuksu']], [/^(surici|yarimada|tarihi)/, 'Suriçi', ['fatih']]];
+function kok(w){
+  w = norm(w.split(/['’]/)[0]).replace(/[^a-z0-9]/g, '');
+  for (let i = 0; i < 2; i++){ const t = w.replace(/(lari|leri|ndan|nden|nda|nde|nin|nun|dan|den|tan|ten|lar|ler|da|de|ta|te)$/, ''); if (t.length >= 4 && t !== w) w = t; else break; }
+  return w;
+}
+function akilli(q, az){
+  const ham = q.split(/\s+/).filter(Boolean), tok = [];
+  for (const w of ham){ const k = kok(w); if (!k || k.length < 2 || STOP.has(k) || STOP.has(norm(w))) continue;
+    const rel = REL.find(r => r[0].test(k)), tur = TURK.find(t => t[0].test(k));
+    const bl = BOLGE.find(x => x[0].test(k));
+    tok.push(rel ? {rel} : tur ? {tur: tur[1], sair: /^sair/.test(k)} : bl ? {bl} : {k}); }
+  if (!tok.length || (tok.length === 1 && tok[0].k) || (!az && tok.every(t => t.k))) return [];
+  const kelime = (txt, k) => k.length >= 3 && norm(txt).split(/[^a-z0-9]+/).some(x => x.startsWith(k));
+  const E = new Map(), Yz = new Map();
+  for (const b of D.B){
+    const neden = [];
+    const ok = tok.every(t => {
+      if (t.rel){ const s = norm(b.il); if (t.rel[1].some(x => s.includes(x))){ neden.push(b.il); return true; } return false; }
+      if (t.bl){ const pt = norm(b.m.ad + ' ' + b.m.g.ad + ' ' + b.m.ilce); if (t.bl[2].some(x => pt.includes(x))){ neden.push(t.bl[1] + ': ' + b.m.g.ad); return true; } return false; }
+      if (t.tur){ if (b.e && norm(b.e.tur).startsWith(t.tur)){ neden.push(b.e.tur); return true; } if (t.sair && !b.e){ const y = D.Y[b.ys]; if (y && [...y.eser].some(e => norm(e.tur).startsWith('siir'))){ neden.push('şair'); return true; } } return false; }
+      for (const [txt, lbl] of [[b.m.ad + ' ' + b.m.g.ad, b.m.ad], [b.m.ilce, b.m.ilce], [b.e ? b.e.ad : '', b.e ? b.e.ad : ''], [b.yazar, b.yazar]]) if (txt && kelime(txt, t.k)){ neden.push(lbl); return true; }
+      return false;
+    });
+    if (!ok) continue;
+    const why = [...new Set(neden)].join(' · ');
+    const eserIste = tok.some(t => (t.tur && !t.sair) || (t.rel && /gec|konu|yazil/.test(t.rel[1][0])));
+    const yazarIste = tok.some(t => t.sair || (t.rel && !/gec|konu|yazil/.test(t.rel[1][0])));
+    if (b.e && !yazarIste){ const o = E.get(b.e.id) || {h: '#eser-' + b.e.id, t: b.e.ad, s: 'Eser · ' + b.e.yazar, why, c: 0}; o.c++; E.set(b.e.id, o); }
+    if (b.ys && !eserIste){ const o = Yz.get(b.ys) || {h: '#yazar-' + b.ys, t: b.yazar, s: 'Yazar', why, c: 0}; o.c++; Yz.set(b.ys, o); }
+  }
+  return [...E.values(), ...Yz.values()].sort((a, b) => b.c - a.c || cmpTr(a.t, b.t)).slice(0, 10);
+}
 const sIn = $('ara'), sUl = $('sonuc');
 function closeS(){ sUl.hidden = true; sIn.setAttribute('aria-expanded', 'false'); cur = -1; }
 sIn.addEventListener('input', () => {
   const q = norm(sIn.value.trim()); if (q.length < 2 || !D){ closeS(); return; }
   const words = q.split(/\s+/);
-  const res = idx.filter(o => words.every(w => o.q.includes(w))).map(o => ({o, sc: o.w * 10 + (o.q.startsWith(q) ? 20 : 0) + (o.q.split(/\s+/).some(w => w.startsWith(words[0])) ? 8 : 0) - o.t.length / 40})).sort((a, b) => b.sc - a.sc).slice(0, 12);
-  sUl.innerHTML = res.length ? res.map((r, i) => `<li role="option"><a href="${esc(r.o.h)}" id="so-${i}">${esc(r.o.t)}<small>${esc(r.o.s)}</small></a></li>`).join('') : `<li><a>Sonuç yok<small>Başka bir yazım dene</small></a></li>`;
+  let res = idx.filter(o => words.every(w => o.q.includes(w))).map(o => ({o, sc: o.w * 10 + (o.q.startsWith(q) ? 20 : 0) + (o.q.split(/\s+/).some(w => w.startsWith(words[0])) ? 8 : 0) - o.t.length / 40})).sort((a, b) => b.sc - a.sc).slice(0, 12);
+  const var_ = new Set(res.map(r => r.o.h)), ak = akilli(sIn.value.trim(), !res.length).filter(o => !var_.has(o.h));
+  let i0 = 0; const li = (o, why) => `<li role="option"><a href="${esc(o.h)}" id="so-${i0++}">${esc(o.t)}<small>${esc(o.s)}</small>${why ? `<span class="why">Neden: ${esc(why)}</span>` : ''}</a></li>`;
+  const a1 = res.map(r => li(r.o, '')).join(''), a2 = ak.map(o => li(o, o.why + (o.c > 1 ? ` (${o.c} bağlantı)` : ''))).join('');
+  const akH = ak.length ? `<li class="sh">Bağlantılara göre</li>` + a2 : '';
+  sUl.innerHTML = (ak.length && res.length < 3 ? akH + (res.length ? '<li class="sh">Adıyla eşleşenler</li>' + a1 : '') : a1 + akH) || `<li><a>Sonuç yok<small>Başka bir yazım dene. Örnek: Kadıköy'de geçen romanlar</small></a></li>`;
   sUl.hidden = false; sIn.setAttribute('aria-expanded', 'true'); cur = -1;
 });
 sIn.addEventListener('keydown', e => {
