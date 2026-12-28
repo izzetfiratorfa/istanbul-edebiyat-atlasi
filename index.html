@@ -93,6 +93,9 @@ ul.list a.row .n{font-size:14px;color:var(--mute);white-space:nowrap}
 .bag .t a{text-decoration:none}
 .bag .m{font-size:14px;color:var(--mute)}
 .bag p{font-size:15px;margin:3px 0 4px}
+.mk .defter{font-size:16px;line-height:1.6;margin:6px 0 10px}
+.mk .kim{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:14px;margin:4px 0 8px}
+.mk details{margin:4px 0 8px}.mk details summary{cursor:pointer;font-size:14px;color:var(--muted,#6b5e4a);padding:4px 0}
 .bag .k{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
 .rz{display:inline-block;font-size:13px;font-weight:700;padding:0 8px;border-radius:999px;border:1.5px solid currentColor;line-height:20px}
 .v-ok{color:var(--ok)}.v-part{color:var(--part)}.v-no{color:var(--no)}.v-ri{color:var(--ri)}.v-yok{color:var(--mute)}
@@ -262,14 +265,14 @@ function hazirla(raw){
     E[id] = {id, ad: r.ad || id, yazar: (r.yazar || '').trim(), tur: (r.tur || '').trim(), yil: String(r.ilk_yayin || ''), olum: isFinite(olum) ? olum : null, not: r.not || '', bag: []}; }
   for (const r of raw.mekanlar || []){ const id = (r.id || '').trim(); if (!id) continue;
     const kes = (r.konum_kesinligi || '').trim();
-    M[id] = {id, ad: r.ad || id, ilce: (r.ilce || '').trim(), tur: (r.tur || '').trim(), durum: r.bugunku_durum || '', kes, ll: koord(r), bag: []}; }
+    M[id] = {id, ad: r.ad || id, ilce: (r.ilce || '').trim(), tur: (r.tur || '').trim(), durum: r.bugunku_durum || '', kes, ll: koord(r), defter: (r.defter_notu || '').trim(), bag: []}; }
   let kayip = 0;
   for (const r of raw.baglantilar || []){
     const m = M[(r.mekan_id || '').trim()]; if (!m){ kayip++; continue; }
     const e = E[(r.eser_id || '').trim()] || null;
     const yazar = (r.yazar || '').trim() || (e ? e.yazar : '');
     let dv = durum(r.dogrulama); const not2 = (r.dogrulama_notu || '').trim(); if (not2) dv.not = dv.not ? dv.not + '; ' + not2 : not2;
-    const b = {e, m, yazar, ys: yazar ? slug(yazar) : '', il: (r.iliski || '').trim(), acik: (r.aciklama || '').trim(), kaynak: (r.kaynak || '').trim(), v: dv};
+    const b = {e, m, yazar, ys: yazar ? slug(yazar) : '', il: (r.iliski || '').trim(), acik: (r.defter_notu || '').trim() || (r.aciklama || '').trim(), kaynak: (r.kaynak || '').trim(), v: dv};
     b.kat = kat(b.il, !!e);
     B.push(b); m.bag.push(b); if (e) e.bag.push(b);
   }
@@ -625,12 +628,21 @@ function pHome(){
   <h2>Bilgiler ne kadar sağlam?</h2><p>Her bağlantının yanında bir rozet var. <b>Kısmen</b>, bilginin şimdilik tek kaynağa dayandığını söyler.</p>${bars(D.B)}
   <p class="sub">Mekânların çoğu şimdilik semtin ortasında işaretli; binalar yerine oturtuldukça harita incelecek.</p>`;
 }
+function mekIc(m){
+  if (!m.defter) return m.bag.map(b => bagHTML(b, 'yer')).join('');
+  const seen = new Set(), kim = [];
+  for (const b of m.bag){
+    if (b.ys && !seen.has('y' + b.ys) && b.yazar !== 'çeşitli şair ve yazarlar'){ seen.add('y' + b.ys); kim.push(`<a href="#yazar-${esc(b.ys)}">${esc(b.yazar)}</a>`); }
+    if (b.e && !seen.has('e' + b.e.id)){ seen.add('e' + b.e.id); kim.push(`<a href="#eser-${esc(b.e.id)}"><i>${esc(b.e.ad)}</i></a>`); }
+  }
+  return `<p class="defter">${esc(m.defter)}</p>${kim.length ? `<div class="kim">${kim.join('')}</div>` : ''}<details><summary>Notları tek tek oku (${m.bag.length})</summary>${m.bag.map(b => bagHTML(b, 'yer')).join('')}</details>`;
+}
 function pYer(id){
   const g = D.G[id]; if (!g) return p404();
   const n0 = g.bag.length;
   return `<div class="crumb"><a href="#yerler">Yerler</a>${g.ilce ? ' · ' + esc(g.ilce) : ''}</div><h1>${esc(g.ad)}</h1>
   <p class="sub">${n(g.mek.length, 'mekân')}, ${n(n0, 'bağlantı')}</p>${tomap}
-  ${g.mek.map(m => `<div class="mk" id="m-${esc(m.id)}"><h3>${esc(m.ad)}</h3><div class="meta">${[m.tur, m.durum, m.kes === 'semt' && !/^(semt|mahalle|ada)$/.test(m.tur) ? 'yeri semt düzeyinde işaretli' : m.kes === 'kurgusal' ? 'kurgusal mekân' : ''].filter(Boolean).map(esc).join(' · ')}</div>${m.bag.map(b => bagHTML(b, 'yer')).join('')}</div>`).join('')}`;
+  ${g.mek.map(m => `<div class="mk" id="m-${esc(m.id)}"><h3>${esc(m.ad)}</h3><div class="meta">${[m.tur, m.durum, m.kes === 'semt' && !/^(semt|mahalle|ada)$/.test(m.tur) ? 'yeri semt düzeyinde işaretli' : m.kes === 'kurgusal' ? 'kurgusal mekân' : ''].filter(Boolean).map(esc).join(' · ')}</div>${mekIc(m)}</div>`).join('')}`;
 }
 function pEser(id){
   const e = D.E[id]; if (!e) return p404();
