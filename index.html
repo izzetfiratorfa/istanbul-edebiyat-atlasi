@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>İstanbul Edebiyat Atlası</title>
-<meta name="claude:search" content="İstanbul'u kitapların ve yazarların izinden okuyan bir illüstrasyon harita sitesi. Semtlere dokununca orada geçen eserler, yazarların yaşadığı evler, buluştukları kahveler ve kaynakları açılır; eser, yazar ve yer sayfaları, arama ve beş harita katmanı vardır. Edebiyat haritası, literary map, yazar evleri atlası.">
 <meta name="description" content="İstanbul'u romanlar, şiirler, yazarlar ve mekânlar üzerinden keşfetmek için bir edebiyat atlası.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -95,7 +94,9 @@ ul.list a.row .n{font-size:14px;color:var(--mute);white-space:nowrap}
 .bag p{font-size:15px;margin:3px 0 4px}
 .mk .defter{font-size:16px;line-height:1.6;margin:6px 0 10px}
 .mk .kim{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:14px;margin:4px 0 8px}
-.mk details{margin:4px 0 8px}.mk details summary{cursor:pointer;font-size:14px;color:var(--muted,#6b5e4a);padding:4px 0}
+.mk.hi{outline:3px solid var(--acc);outline-offset:6px;border-radius:4px}
+.fnote{font-size:14px;color:var(--mute);margin:0 0 10px}.fnote button{font:inherit;color:var(--acc);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+.mk details{margin:4px 0 8px}.mk details summary{cursor:pointer;font-size:14px;color:var(--mute);padding:4px 0}
 .bag .k{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
 .rz{display:inline-block;font-size:13px;font-weight:700;padding:0 8px;border-radius:999px;border:1.5px solid currentColor;line-height:20px}
 .v-ok{color:var(--ok)}.v-part{color:var(--part)}.v-no{color:var(--no)}.v-ri{color:var(--ri)}.v-yok{color:var(--mute)}
@@ -233,17 +234,20 @@ function csv(t){
   const head = (out.shift() || []).map(h => h.trim());
   return out.map(r => Object.fromEntries(head.map((h, i) => [h, (r[i] ?? '').trim()])));
 }
-async function yukle(){
+const tabloVar = () => { const t = AYAR.tablo; return !!(t.eserler && t.mekanlar && t.baglantilar); };
+async function yukleTablo(){
   const t = AYAR.tablo;
-  if (t.eserler && t.mekanlar && t.baglantilar){
-    try {
-      const [e, m, b] = await Promise.all([t.eserler, t.mekanlar, t.baglantilar].map(u => fetch(u, {cache:'no-store'}).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })));
-      return {eserler: csv(e), mekanlar: csv(m), baglantilar: csv(b), kaynak: 'tablo'};
-    } catch (err) { uyari = 'Tablo şu an okunamadı; sitedeki kayıtlı kopya gösteriliyor.'; }
-  }
+  const [e, m, b] = await Promise.all([t.eserler, t.mekanlar, t.baglantilar].map(u => fetch(u, {cache:'no-store'}).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })));
+  return {eserler: csv(e), mekanlar: csv(m), baglantilar: csv(b), kaynak: 'tablo'};
+}
+async function yukleDosya(){
   const r = await fetch('atlas-veri.json', {cache:'no-cache'});
   if (!r.ok) throw new Error('veri');
   return Object.assign(await r.json(), {kaynak: 'dosya'});
+}
+function imza(raw){
+  const f = (rows, ks) => (rows || []).filter(r => r[ks[0]] || r[ks[2]]).map(r => ks.map(k => String(r[k] ?? '').trim()).join('\u0001')).join('\u0002');
+  return [f(raw.eserler, ['id','ad','yazar','tur','ilk_yayin','yazar_olum','not']), f(raw.mekanlar, ['id','ad','ilce','tur','bugunku_durum','konum_kesinligi','koordinat','defter_notu']), f(raw.baglantilar, ['eser_id','yazar','mekan_id','iliski','aciklama','kaynak','dogrulama','dogrulama_notu','defter_notu'])].join('\u0003');
 }
 function koord(r){
   let a = String(r.koordinat || '').match(/-?\d+(?:[.,]\d+)?/g);
@@ -258,6 +262,7 @@ function kisa(ad){
   s = s.replace(/['’](?:n?[ıiuü]n|da|de|ta|te|daki|deki|taki|teki)\b.*$/i, '');
   return s.trim() || String(ad);
 }
+const GRUP = /^(çeşitli|divan şairleri|jön türkler|servet-i fünûn yazarları)/i;
 function hazirla(raw){
   const E = {}, M = {}, B = [], Y = {}, G = {};
   for (const r of raw.eserler || []){ const id = (r.id || '').trim(); if (!id) continue;
@@ -270,9 +275,9 @@ function hazirla(raw){
   for (const r of raw.baglantilar || []){
     const m = M[(r.mekan_id || '').trim()]; if (!m){ kayip++; continue; }
     const e = E[(r.eser_id || '').trim()] || null;
-    const yazar = (r.yazar || '').trim() || (e ? e.yazar : '');
+    const yazar = (r.yazar || '').trim() || (e ? e.yazar : ''); const grup = GRUP.test(yazar);
     let dv = durum(r.dogrulama); const not2 = (r.dogrulama_notu || '').trim(); if (not2) dv.not = dv.not ? dv.not + '; ' + not2 : not2;
-    const b = {e, m, yazar, ys: yazar ? slug(yazar) : '', il: (r.iliski || '').trim(), acik: (r.defter_notu || '').trim() || (r.aciklama || '').trim(), kaynak: (r.kaynak || '').trim(), v: dv};
+    const b = {e, m, yazar, grup, ys: yazar && !grup ? slug(yazar) : '', il: (r.iliski || '').trim(), acik: (r.defter_notu || '').trim() || (r.aciklama || '').trim(), kaynak: (r.kaynak || '').trim(), v: dv};
     b.kat = kat(b.il, !!e);
     B.push(b); m.bag.push(b); if (e) e.bag.push(b);
   }
@@ -331,7 +336,7 @@ let style = 'kolaj';
 try { const v = localStorage.getItem('atlas-katman'); if (v && STYLES[v]) style = v; } catch (e) {}
 let filt = 'hepsi';
 let vb = {x: 0, y: 0, w: W, h: H}, cw = 800, ch = 600;
-let sel = null, act = null, hiM = null;
+let sel = null, act = null;
 const baseCache = {};
 
 function defs(){
@@ -554,7 +559,7 @@ $('zin').addEventListener('click', () => { const v = {x: vb.x + vb.w * 0.2, y: v
 $('zout').addEventListener('click', () => { const v = {x: vb.x - vb.w * 0.3, y: vb.y - vb.h * 0.3, w: vb.w * 1.6, h: vb.h * 1.6}; setVB(clamp(v), true); });
 $('zall').addEventListener('click', () => fit(homeBox(), true));
 let rt = 0;
-const ro = new ResizeObserver(() => { const ow = cw; size(); if (!D) return; if (Math.abs(ow - cw) > 1 || true){ vb = clamp(fixAspect(vb)); apply(); } });
+const ro = new ResizeObserver(() => { const ow = cw, oh = ch; size(); if (!D) return; if (Math.abs(ow - cw) > 1 || Math.abs(oh - ch) > 1){ vb = clamp(fixAspect(vb)); apply(); } });
 ro.observe(box);
 
 /* ---------- katman seçici ---------- */
@@ -573,20 +578,24 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape'){ setLP(false
 function chips(){
   $('chips').innerHTML = KAT.map(c => `<button data-k="${c.k}" aria-pressed="${c.k === filt}">${esc(c.ad)}</button>`).join('');
 }
-$('chips').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; filt = b.dataset.k; chips(); drawMarks(); });
+$('chips').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; filt = b.dataset.k; chips(); drawMarks(); route(true); });
 
 /* ---------- panel: yardımcılar ---------- */
 const git = h => { if (location.hash.slice(1) === h) route(); else location.hash = h; };
 const n = (x, s) => `${x.toLocaleString('tr-TR')} ${s}`;
 function kaynakHTML(s){
   if (!s) return '';
-  if (/^https?:\/\//.test(s)){ let host = s; try { host = new URL(s).hostname.replace(/^www\./, ''); } catch (e) {} return `Kaynak: <a href="${esc(s)}" target="_blank" rel="noopener">${esc(host)}</a>`; }
-  return `Kaynak: ${esc(s)}`;
+  const parca = String(s).split(/\s*;\s*/).filter(Boolean).map(x => {
+    if (/^https?:\/\/\S+$/.test(x)){ let host = x; try { host = new URL(x).hostname.replace(/^www\./, ''); } catch (e) {} return `<a href="${esc(x)}" target="_blank" rel="noopener">${esc(host)}</a>`; }
+    return esc(x);
+  });
+  return 'Kaynak: ' + parca.join('; ');
 }
 function bagHTML(b, ctx){
   const parts = [];
   if (b.e && ctx !== 'eser') parts.push(`<a href="#eser-${esc(b.e.id)}">${esc(b.e.ad)}</a>`);
   if (b.ys && ctx !== 'yazar') parts.push(`<a href="#yazar-${esc(b.ys)}">${esc(b.yazar)}</a>`);
+  else if (b.grup && ctx !== 'yazar') parts.push(esc(b.yazar));
   if (ctx === 'eser' || ctx === 'yazar') parts.unshift(`<a href="#yer-${esc(b.m.g.id)}">${esc(b.m.ad)}</a>`);
   const t = parts.join(' · ') || esc(b.m.ad);
   const meta = [b.il, (ctx === 'eser' || ctx === 'yazar') && b.m.g.ad !== kisa(b.m.ad) ? b.m.g.ad : '', b.e && b.e.yil && ctx !== 'eser' ? b.e.yil : ''].filter(Boolean).map(esc).join(' · ');
@@ -609,7 +618,10 @@ function bars(bags){
   const tot = bags.length || 1;
   return `<div class="bars">${[['v-ok','doğrulandı'],['v-part','kısmen'],['v-no','doğrulanmadı'],['v-ri','rivayet']].map(([k, a]) => `<div class="bar ${k}"><span>${a}</span><span class="t"><i style="width:${((c[k] || 0) / tot * 100).toFixed(1)}%"></i></span><span>${c[k] || 0}</span></div>`).join('')}</div>`;
 }
+function fb(bags){ return filt === 'hepsi' ? bags : bags.filter(b => b.kat === filt); }
+function fnote(){ if (filt === 'hepsi') return ''; const c = KAT.find(k => k.k === filt); return `<p class="fnote">Yalnızca “${esc(c ? c.ad : filt)}” gösteriliyor. <button data-hepsi="1">Hepsini göster</button></p>`; }
 function byKat(bags, ctx){
+  bags = fb(bags);
   return KAT.slice(1).map(c => { const l = bags.filter(b => b.kat === c.k); return l.length ? `<h2>${esc(c.ad)} <small class="sub">${l.length}</small></h2>` + l.map(b => bagHTML(b, ctx)).join('') : ''; }).join('');
 }
 
@@ -629,34 +641,35 @@ function pHome(){
   <p class="sub">Mekânların çoğu şimdilik semtin ortasında işaretli; binalar yerine oturtuldukça harita incelecek.</p>`;
 }
 function mekIc(m){
-  if (!m.defter) return m.bag.map(b => bagHTML(b, 'yer')).join('');
+  const bags = fb(m.bag);
+  if (!m.defter) return bags.map(b => bagHTML(b, 'yer')).join('');
   const seen = new Set(), kim = [];
-  for (const b of m.bag){
-    if (b.ys && !seen.has('y' + b.ys) && b.yazar !== 'çeşitli şair ve yazarlar'){ seen.add('y' + b.ys); kim.push(`<a href="#yazar-${esc(b.ys)}">${esc(b.yazar)}</a>`); }
+  for (const b of bags){
+    if (b.ys && !seen.has('y' + b.ys)){ seen.add('y' + b.ys); kim.push(`<a href="#yazar-${esc(b.ys)}">${esc(b.yazar)}</a>`); }
     if (b.e && !seen.has('e' + b.e.id)){ seen.add('e' + b.e.id); kim.push(`<a href="#eser-${esc(b.e.id)}"><i>${esc(b.e.ad)}</i></a>`); }
   }
-  return `<p class="defter">${esc(m.defter)}</p>${kim.length ? `<div class="kim">${kim.join('')}</div>` : ''}<details><summary>Notları tek tek oku (${m.bag.length})</summary>${m.bag.map(b => bagHTML(b, 'yer')).join('')}</details>`;
+  return `<p class="defter">${esc(m.defter)}</p>${kim.length ? `<div class="kim">${kim.join('')}</div>` : ''}<details><summary>Notları tek tek oku (${bags.length})</summary>${bags.map(b => bagHTML(b, 'yer')).join('')}</details>`;
 }
 function pYer(id){
   const g = D.G[id]; if (!g) return p404();
-  const n0 = g.bag.length;
+  const mk = g.mek.filter(m => fb(m.bag).length), n0 = mk.reduce((a, m) => a + fb(m.bag).length, 0);
   return `<div class="crumb"><a href="#yerler">Yerler</a>${g.ilce ? ' · ' + esc(g.ilce) : ''}</div><h1>${esc(g.ad)}</h1>
-  <p class="sub">${n(g.mek.length, 'mekân')}, ${n(n0, 'bağlantı')}</p>${tomap}
-  ${g.mek.map(m => `<div class="mk" id="m-${esc(m.id)}"><h3>${esc(m.ad)}</h3><div class="meta">${[m.tur, m.durum, m.kes === 'semt' && !/^(semt|mahalle|ada)$/.test(m.tur) ? 'yeri semt düzeyinde işaretli' : m.kes === 'kurgusal' ? 'kurgusal mekân' : ''].filter(Boolean).map(esc).join(' · ')}</div>${mekIc(m)}</div>`).join('')}`;
+  <p class="sub">${n(mk.length, 'mekân')}, ${n(n0, 'bağlantı')}</p>${fnote()}${tomap}
+  ${mk.map(m => `<div class="mk" id="m-${esc(m.id)}"><h3>${esc(m.ad)}</h3><div class="meta">${[m.tur, m.durum, m.kes === 'semt' && !/^(semt|mahalle|ada)$/.test(m.tur) ? 'yeri semt düzeyinde işaretli' : m.kes === 'kurgusal' ? 'kurgusal mekân' : ''].filter(Boolean).map(esc).join(' · ')}</div>${mekIc(m)}</div>`).join('')}`;
 }
 function pEser(id){
   const e = D.E[id]; if (!e) return p404();
   const y = e.yazar ? D.Y[slug(e.yazar)] : null;
-  const km = e.olum ? `<p class="sub">Türkiye'de ${e.olum + 71} yılında kamu malı olur (yazarın ölümünden 70 yıl sonra).</p>` : (e.not ? `<p class="sub">${esc(e.not)}</p>` : '');
+  const km = e.olum ? `<p class="sub">${e.olum + 71 <= new Date().getFullYear() ? `Türkiye'de ${e.olum + 71} yılından beri kamu malı` : `Türkiye'de ${e.olum + 71} yılında kamu malı olur`} (yazarın ölümünden 70 yıl sonra).</p>` : (e.not ? `<p class="sub">${esc(e.not)}</p>` : '');
   return `<div class="crumb"><a href="#eserler">Eserler</a>${e.tur ? ' · ' + esc(e.tur) : ''}</div><h1>${esc(e.ad)}</h1>
-  <p class="sub">${y ? `<a href="#yazar-${esc(y.s)}">${esc(e.yazar)}</a>` : esc(e.yazar)}${e.yil ? ' · ' + esc(e.yil) : ''} · ${n(new Set(e.bag.map(b => b.m.g.id)).size, 'yer')}</p>${km}${tomap}
+  <p class="sub">${y ? `<a href="#yazar-${esc(y.s)}">${esc(e.yazar)}</a>` : esc(e.yazar)}${e.yil ? ' · ' + esc(e.yil) : ''} · ${n(new Set(e.bag.map(b => b.m.g.id)).size, 'yer')}</p>${km}${fnote()}${tomap}
   ${e.bag.length ? byKat(e.bag, 'eser') : '<p>Bu eser için henüz bir mekân bağlantısı yok.</p>'}`;
 }
 function pYazar(s){
   const y = D.Y[s]; if (!y) return p404();
   const es = [...y.eser].sort((a, b) => (parseInt(a.yil) || 9999) - (parseInt(b.yil) || 9999));
   return `<div class="crumb"><a href="#yazarlar">Yazarlar</a></div><h1>${esc(y.ad)}</h1>
-  <p class="sub">${n(new Set(y.bag.map(b => b.m.g.id)).size, 'yer')}, ${n(y.bag.length, 'bağlantı')}</p>${tomap}
+  <p class="sub">${n(new Set(y.bag.map(b => b.m.g.id)).size, 'yer')}, ${n(y.bag.length, 'bağlantı')}</p>${fnote()}${tomap}
   ${es.length ? `<h2>Eserleri</h2><div class="pills">${es.map(e => `<a href="#eser-${esc(e.id)}">${esc(e.ad)}${e.yil ? `<small>${esc(e.yil)}</small>` : ''}</a>`).join('')}</div>` : ''}
   ${byKat(y.bag, 'yazar')}`;
 }
@@ -723,9 +736,11 @@ function pHakkinda(){
 }
 function p404(){ return `<h1>Bulunamadı</h1><p>Aradığın sayfa atlasta yok. <a href="#">Haritaya dön</a></p>`; }
 
-function route(){
+function route(quiet){
   if (!D) return;
-  const h = decodeURIComponent(location.hash.slice(1));
+  quiet = quiet === true;
+  let h = decodeURIComponent(location.hash.slice(1)), hedef = null;
+  if (h.startsWith('yer-') && h.includes('/')){ hedef = h.slice(h.indexOf('/') + 1); h = h.slice(0, h.indexOf('/')); }
   const P_ = $('panel'); let html, r = '', groups = null, view = false, s = null;
   if (h.startsWith('yer-')){ const id = h.slice(4); const g = D.G[id]; html = pYer(id); if (g){ s = g.id; groups = new Set([g.id]); view = g.id !== 'kurgusal'; } }
   else if (h === 'kurgusal'){ html = pYer('kurgusal'); }
@@ -739,15 +754,18 @@ function route(){
   else { html = pHome(); }
   prevHash = h;
   sel = s; P_.innerHTML = html; navCur(r);
+  if (quiet){ act = groups && groups.size && !(groups.size === 1 && s) ? groups : null; drawMarks(); return; }
   if (groups && groups.size === 1 && s){ const g = D.G[s]; if (view){ const w = Math.min(vb.w, 190); setVB(clamp({x: g.x - w / 2, y: g.y - w * ch / cw / 2, w, h: w * ch / cw}), true); } act = null; drawMarks(); }
   else setAct(groups, view);
   const pr = P_.getBoundingClientRect();
   if (h && (pr.top > innerHeight * 0.8 || pr.top < 0)) P_.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'});
+  if (hedef){ const el = document.getElementById('m-' + hedef); if (el){ el.classList.add('hi'); setTimeout(() => el.scrollIntoView({block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}), 60); setTimeout(() => el.classList.remove('hi'), 2600); } }
   const t = P_.querySelector('h1'); if (t) document.title = (h ? t.textContent + ' · ' : '') + 'İstanbul Edebiyat Atlası';
 }
 let prevHash = '';
 addEventListener('hashchange', route);
 $('panel').addEventListener('click', e => {
+  if (e.target.closest('[data-hepsi]')){ filt = 'hepsi'; chips(); drawMarks(); route(true); return; }
   if (e.target.closest('[data-tomap]')){ $('mapcol').scrollIntoView({behavior: 'smooth', block: 'start'}); return; }
   const t = e.target.closest('#turs button'); if (t){ eTur = t.dataset.t; route(); return; }
   const l = e.target.closest('.lett a'); if (l){ e.preventDefault(); const el = $('harf-' + l.dataset.h); if (el) el.scrollIntoView({block: 'start'}); }
@@ -765,7 +783,7 @@ function buildIdx(){
   for (const e of Object.values(D.E)) if (e.bag.length) idx.push({h: '#eser-' + e.id, t: e.ad, s: 'Eser · ' + e.yazar, q: norm(e.ad + ' ' + e.yazar), w: 3});
   for (const y of Object.values(D.Y)) idx.push({h: '#yazar-' + y.s, t: y.ad, s: 'Yazar · ' + n(y.bag.length, 'bağlantı'), q: norm(y.ad), w: 3});
   for (const g of Object.values(D.G)) if (g.id !== 'kurgusal') idx.push({h: '#yer-' + g.id, t: g.ad, s: 'Yer · ' + (g.ilce || ''), q: norm(g.ad + ' ' + g.ilce), w: 2});
-  for (const m of Object.values(D.M)) if (kisa(m.ad) !== m.g.ad) idx.push({h: '#yer-' + m.g.id, t: m.ad, s: 'Mekân · ' + m.g.ad, q: norm(m.ad), w: 1});
+  for (const m of Object.values(D.M)) if (kisa(m.ad) !== m.g.ad) idx.push({h: '#yer-' + m.g.id + '/' + m.id, t: m.ad, s: 'Mekân · ' + m.g.ad, q: norm(m.ad), w: 1});
 }
 const sIn = $('ara'), sUl = $('sonuc');
 function closeS(){ sUl.hidden = true; sIn.setAttribute('aria-expanded', 'false'); cur = -1; }
@@ -785,11 +803,27 @@ sUl.addEventListener('click', e => { if (e.target.closest('a[href]')){ closeS();
 
 /* ---------- başlat ---------- */
 size(); tiles(); chips(); drawBase();
-yukle().then(raw => {
+function kur(raw){
   D = hazirla(raw); buildIdx();
-  const k = D.G.kurgusal; if (k){ const kb = $('kurg'); kb.hidden = false; kb.href = '#yer-kurgusal'; kb.textContent = `Haritada yeri olmayanlar (${k.bag.length})`; }
-  size(); vb = clamp(fixAspect(vb)); fit(homeBox(), false);
-  route();
+  const k = D.G.kurgusal, kb = $('kurg'); if (k){ kb.hidden = false; kb.href = '#yer-kurgusal'; kb.textContent = `Haritada yeri olmayanlar (${k.bag.length})`; } else kb.hidden = true;
+}
+let ilkImza = '';
+// önce sitedeki kopyayla hemen aç, tabloyu arkada oku; tablo farklıysa sessizce yenile
+yukleDosya().catch(() => null).then(async dosya => {
+  if (dosya){
+    kur(dosya); ilkImza = imza(dosya);
+    size(); vb = clamp(fixAspect(vb)); fit(homeBox(), false); route();
+    if (!tabloVar()) return;
+    try {
+      const tab = await yukleTablo();
+      if (imza(tab) !== ilkImza){ kur(tab); drawMarks(); route(true); }
+      else D.kaynak = 'tablo';
+    } catch (err) {}
+    return;
+  }
+  if (!tabloVar()) throw new Error('veri');
+  kur(await yukleTablo());
+  size(); vb = clamp(fixAspect(vb)); fit(homeBox(), false); route();
 }).catch(err => {
   $('panel').innerHTML = `<h1>Atlas açılamadı</h1><p>Veri dosyası okunamadı. Site internette (ör. GitHub Pages) açıldığında çalışır; bilgisayarda dosyaya çift tıklayınca tarayıcı veri dosyasını okumaya izin vermez.</p>`;
 });
