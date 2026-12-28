@@ -306,8 +306,8 @@ function hazirla(raw){
 
 /* ---------- harita katmanları ---------- */
 const STYLES = {
-  murekkep:{ad:'Mürekkep defteri', font:"Caveat, cursive", fs:21, note:'Defter kenarına mürekkeple çizilmiş gibi: titrek el çizgisi, taramalı deniz, el yazısı.'},
   kolaj:{ad:'Yırtık kâğıt kolaj', font:"'Courier Prime', monospace", fs:14, note:'Kraft kâğıttan yırtılmış kara, mavi kâğıt deniz, daktilo şerit etiketler.'},
+  murekkep:{ad:'Mürekkep defteri', font:"Caveat, cursive", fs:21, note:'Defter kenarına mürekkeple çizilmiş gibi: titrek el çizgisi, taramalı deniz, el yazısı.'},
   riso:{ad:'Riso baskı', font:"Archivo, sans-serif", fs:14, note:'İki renkli risograf baskı: pembe ve mavi mürekkep, nokta raster.'},
   vapur:{ad:'Vapur hattı', font:"'Barlow Condensed', sans-serif", fs:16, note:'Şehir Hatları şeması gibi: yerler iskele halkası, vapur hatları denizde renkli çizgi.'},
   mehtap:{ad:'Mehtap', font:"'Cormorant Garamond', serif", fs:19, note:'Gece İstanbul’u: ay ışığı denize düşer, yerler uzaktan yanan fenerler gibi.'}
@@ -321,13 +321,13 @@ const LINES = [
   {ad:'Haliç hattı', c:'#8a5a2b', st:['eminonu','kasimpasa','fener','balat','haskoy','ayvansaray','eyup']}
 ];
 const THUMB = {
-  murekkep: `<rect width="1000" height="723" fill="#f3f0e8"/><use href="#land-s" fill="none" stroke="#1b1f2a" stroke-width="18"/><use href="#land-s" fill="#fbfaf6" stroke="#fbfaf6" stroke-width="5"/><circle cx="525" cy="242" r="22" fill="#1b1f2a"/>`,
   kolaj: `<rect width="1000" height="723" fill="#7fa6c9"/><use href="#land-s" fill="none" stroke="#f2ead8" stroke-width="22"/><use href="#land-s" fill="#c69d6b" stroke="#c69d6b" stroke-width="5"/><circle cx="525" cy="242" r="26" fill="#e8b931" stroke="#fff" stroke-width="8"/>`,
+  murekkep: `<rect width="1000" height="723" fill="#f3f0e8"/><use href="#land-s" fill="none" stroke="#1b1f2a" stroke-width="18"/><use href="#land-s" fill="#fbfaf6" stroke="#fbfaf6" stroke-width="5"/><circle cx="525" cy="242" r="22" fill="#1b1f2a"/>`,
   riso: `<rect width="1000" height="723" fill="#fbfbf6"/><g transform="translate(14 10)"><use href="#land-s" fill="none" stroke="#ff48b0" stroke-width="16"/></g><use href="#land-s" fill="none" stroke="#0078bf" stroke-width="16"/><use href="#land-s" fill="#7fb9dd" stroke="#7fb9dd" stroke-width="5"/><circle cx="525" cy="242" r="26" fill="#ff48b0"/>`,
   vapur: `<rect width="1000" height="723" fill="#cfe4ea"/><use href="#land-s" fill="#fbfaf5" stroke="#9fb7bf" stroke-width="6"/><polyline points="487,268 600,230 680,140 740,70" fill="none" stroke="#2364aa" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><polyline points="487,268 630,350" fill="none" stroke="#d6452f" stroke-width="22" stroke-linecap="round"/><polyline points="555,240 630,350 680,580 820,640" fill="none" stroke="#1b8a6b" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>`,
   mehtap: `<rect width="1000" height="723" fill="#0e2730"/><use href="#land-s" fill="none" stroke="#5f8b88" stroke-width="14"/><use href="#land-s" fill="#1c3a40" stroke="#1c3a40" stroke-width="5"/><ellipse cx="470" cy="520" rx="240" ry="50" fill="#e9f1ec" opacity=".25"/><circle cx="525" cy="242" r="40" fill="#fbf6d8" opacity=".5"/><circle cx="525" cy="242" r="14" fill="#fbf6d8"/>`
 };
-let style = 'murekkep';
+let style = 'kolaj';
 try { const v = localStorage.getItem('atlas-katman'); if (v && STYLES[v]) style = v; } catch (e) {}
 let filt = 'hepsi';
 let vb = {x: 0, y: 0, w: W, h: H}, cw = 800, ch = 600;
