@@ -330,7 +330,7 @@ function hazirla(raw){
   for (const r of raw.rotalar || []){
     const id = (r.rota_id || '').trim(), m = M[(r.mekan_id || '').trim()]; if (!id || !m || !m.g) continue;
     const ro = R[id] || (R[id] = {id, ad: '', tur: '', ilgili: '', notu: '', dur: []});
-    if (!ro.ad && r.rota_ad) ro.ad = r.rota_ad.trim(); if (!ro.tur && r.tur) ro.tur = r.tur.trim(); if (!ro.ilgili && r.ilgili) ro.ilgili = r.ilgili.trim(); if (!ro.notu && r.rota_notu) ro.notu = r.rota_notu.trim();
+    if (!ro.ad && r.rota_ad) ro.ad = r.rota_ad.trim(); if (!ro.tur && r.tur) ro.tur = r.tur.trim().replace(/^kurmaca$/, 'eser-ici'); if (!ro.ilgili && r.ilgili) ro.ilgili = r.ilgili.trim(); if (!ro.notu && r.rota_notu) ro.notu = r.rota_notu.trim();
     ro.dur.push({m, g: m.g, sira: parseFloat(String(r.sira).replace(',', '.')) || 0, ul: (r.ulasim || '').trim().toLocaleLowerCase('tr'), zaman: (r.zaman_etiketi || '').trim(), not: (r.durak_notu || '').trim(), kaynak: (r.kaynak || '').trim()});
   }
   for (const ro of Object.values(R)){ ro.dur.sort((a, b) => a.sira - b.sira); ro.ad = ro.ad || ro.id; ro.dur.forEach((d, i) => d.no = i + 1); }
@@ -635,8 +635,8 @@ $('chips').addEventListener('click', e => { const b = e.target.closest('button')
 /* ---------- rotalar ---------- */
 let marksSon = '';
 const ULAS = {'yürüyüş':'yürüyerek', 'vapur':'vapurla', 'kayık':'kayıkla', 'tünel':"Tünel'le", 'tramvay':'tramvayla', 'yol':'kara yoluyla'};
-const RTUR = {biyografik:'Yazarın hayatı', kurmaca:'Kitabın içinde', 'gündelik':'Bir günün yolu', tematik:'Tematik'};
-const RTURN = {biyografik:'Bir yazarın yıllar içinde İstanbul\'da yer değiştirmesi. Tek günde yürünmez; duraklar hayatının sırasını izler.', kurmaca:'Bir kitabın içindeki yol. Duraklar gerçek yerler, başlarına gelenler kitapta.', 'gündelik':'Bir yazarın gününün ya da alışkanlığının güzergâhı; çoğu yürünebilir.', tematik:'Bir konunun izinde birkaç yer.'};
+const RTUR = {'eser-ici':'Eser içi rota', biyografik:'Yazarın hayatı', 'gündelik':'Bir günün yolu', tematik:'Tematik', kurmaca:'Eser içi rota'};
+const RTURN = {'eser-ici':'Bir romanın ya da öykünün içinde yürü: duraklar kitabın sırasıyla, sahneler gerçek sokaklarda. Olaylar kitapta, yerler şehirde.', biyografik:'Bir yazarın yıllar içinde İstanbul\'da yer değiştirmesi. Tek günde yürünmez; duraklar hayatının sırasını izler.', kurmaca:'Bir kitabın içindeki yol. Duraklar gerçek yerler, başlarına gelenler kitapta.', 'gündelik':'Bir yazarın gününün ya da alışkanlığının güzergâhı; çoğu yürünebilir.', tematik:'Bir konunun izinde birkaç yer.'};
 function yolSeg(x0, y0, x1, y1, ul, c, halo, k){
   const dx = x1 - x0, dy = y1 - y0, L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L;
   if (ul === 'vapur' || ul === 'kayık'){
@@ -860,6 +860,7 @@ function pKaynaklar(){
   <div class="bag"><div class="t">Yüz Yüze Konuşmalar: Yaşayan Edebiyat I</div><div class="m">Telif Hakları Derneği, 2018</div><p>Yazarların kendi hayatlarına dair söyledikleri. Yaşayan yazarlar için yalnızca semt ve kamusal yerler alındı.</p></div>
   <div class="bag"><div class="t">edebiyatla.com biyografileri</div><div class="m">TDV İslâm Ansiklopedisi ve TEİS ile karşılaştırıldı</div><p>İki kaynağın da söylediği bilgiler "doğrulandı", yalnızca birinin söylediği "kısmen" rozetiyle duruyor.</p></div>
   <div class="bag"><div class="t">İhsan Oktay Anar, Puslu Kıtalar Atlası</div><div class="m">Roman, 1995</div><p>Romanın geçtiği gerçek yerler; olaylar kurmaca.</p></div>
+  <div class="bag"><div class="t">Sabahattin Ali'nin kitapları ve hakkındaki belgeler</div><div class="m">İçimizdeki Şeytan, Kuyucaklı Yusuf, Kürk Mantolu Madonna, Değirmen, Sırça Köşk, Yeni Dünya, Çakıcının İlk Kurşunu / Tereke, Markopaşa Yazıları ve Ötekiler; Hep Genç Kalacağım (mektuplar, YKY); Mahkemelerde Sabahattin Ali (YKY); Filiz Ali, Filiz Ali Hiç Üzülmesin</div><p>Eserlerin geçtiği yerler metinlerin kendisinden okundu. Kendi mektupları ve dava belgeleri birincil kaynak sayıldı; aile anlatımları tek kaynak.</p></div>
   <h2>Doğrulama rozetleri</h2>
   <div class="bag"><span class="rz v-ok">doğrulandı</span><p>Bilgi en az bir güvenilir kaynakta açıkça yazıyor; çoğu zaman ikinci bir kaynakla karşılaştırıldı.</p></div>
   <div class="bag"><span class="rz v-part">kısmen</span><p>Bilgi şimdilik tek kaynağa dayanıyor ya da yerin tamamı değil bir kısmı doğrulandı.</p></div>
