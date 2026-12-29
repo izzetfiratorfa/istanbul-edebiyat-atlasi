@@ -160,6 +160,7 @@ ol.durak li p{margin:4px 0}
 .zopt select{min-height:32px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 .zt{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;padding:0 8px;border-radius:999px;line-height:21px;background:var(--card);color:var(--ink);border:1px solid var(--line)}
 .zt.belge{border-color:var(--ink)}.zt.donem{border-style:solid}.zt.cikarim{border-style:dashed}.zt.yasam{border-style:dotted;color:var(--mute)}
+.ztk{font-size:11px;margin-right:6px;color:inherit;opacity:.75}
 .zt.yok{color:var(--mute)}
 .zkat{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--mute);margin:4px 0 10px}
 .zkat span{display:inline-flex;align-items:center;gap:5px}
@@ -320,7 +321,7 @@ async function yukleDosya(){
 }
 function imza(raw){
   const f = (rows, ks) => (rows || []).filter(r => r[ks[0]] || r[ks[2]]).map(r => ks.map(k => String(r[k] ?? '').trim()).join('\u0001')).join('\u0002');
-  return [f(raw.eserler, ['id','ad','yazar','tur','ilk_yayin','yazar_olum','not','yazim_yili','anlati_bas','anlati_bit']), f(raw.mekanlar, ['id','ad','ilce','tur','bugunku_durum','konum_kesinligi','koordinat','defter_notu','acilis_yili','kapanis_yili','zaman_durum','eski_ad','ad_degisim_yili','tarih_kaynagi']), f(raw.baglantilar, ['eser_id','yazar','mekan_id','iliski','aciklama','kaynak','dogrulama','dogrulama_notu','defter_notu','yil_bas','yil_bit','zaman_kesinligi','zaman_turu','zaman_dayanak']), f(raw.rotalar, ['rota_id','rota_ad','mekan_id','sira','tur','ilgili','ulasim','zaman_etiketi','durak_notu','kaynak','rota_notu']), f(raw.yazarlar, ['yazar','dogum','olum','yasiyor']), f(raw.sehir, ['id','tur','baslik','yil_bas','yil_bit','koordinatlar','kisa_not','kaynak'])].join('\u0003');
+  return [f(raw.eserler, ['id','ad','yazar','tur','ilk_yayin','yazar_olum','not','yazim_yili','anlati_bas','anlati_bit','anlati_kaynagi']), f(raw.mekanlar, ['id','ad','ilce','tur','bugunku_durum','konum_kesinligi','koordinat','defter_notu','acilis_yili','kapanis_yili','zaman_durum','eski_ad','ad_degisim_yili','tarih_kaynagi']), f(raw.baglantilar, ['eser_id','yazar','mekan_id','iliski','aciklama','kaynak','dogrulama','dogrulama_notu','defter_notu','yil_bas','yil_bit','zaman_kesinligi','zaman_turu','zaman_dayanak','zaman_kaynagi']), f(raw.rotalar, ['rota_id','rota_ad','mekan_id','sira','tur','ilgili','ulasim','zaman_etiketi','durak_notu','kaynak','rota_notu']), f(raw.yazarlar, ['yazar','dogum','olum','yasiyor']), f(raw.sehir, ['id','tur','baslik','yil_bas','yil_bit','koordinatlar','kisa_not','kaynak'])].join('\u0003');
 }
 function koord(r){
   let a = String(r.koordinat || '').match(/-?\d+(?:[.,]\d+)?/g);
@@ -1115,7 +1116,7 @@ function zamanHazirla(raw){
     // gerçek ilişkide yıllar ömrün dışına taşmasın (mezar hariç)
     if (a !== null && tur === 'gercek' && y && y.d && !mezar){ if (a < y.d) a = y.d; if (y.o && c > y.o) c = y.o; if (a > c) c = a; }
     const yayin = b.e ? zi(b.e.yil) : null;
-    b.zt = {a, c, kes, tur, acik, day: r.zaman_dayanak || '', yayin};
+    b.zt = {a, c, kes, tur, acik, day: r.zaman_dayanak || '', kay: /^https:\/\/[^\s"'<>]+$/.test(r.zaman_kaynagi || '') ? r.zaman_kaynagi : '', yayin};
   }
   D.S = (raw.sehir || []).map(r => ({
     id: r.id, tur: r.tur, ad: r.baslik || r.id, a: zi(r.yil_bas), c: zi(r.yil_bit), geo: r.geometri,
@@ -1149,7 +1150,7 @@ function zMetin(b){
   }
   const yr = t.a === t.c ? `${t.a}` : t.acik === 'son' ? `${t.a} ve sonrası` : t.acik === 'bas' && t.kes !== 'yasam' ? `${t.c} ve öncesi` : `${t.a}–${t.c >= ZNOW ? 'bugün' : t.c}`;
   const nb = t.tur === 'kurmaca' ? 'kitabın içinde ' : '';
-  return `<span class="zt ${t.kes}" title="${esc((ZKES[t.kes] || '') + (t.day ? ': ' + t.day : ''))}">${nb}${yr} · ${esc(ZKES[t.kes] || '')}</span>`;
+  return `<span class="zt ${t.kes}" title="${esc((ZKES[t.kes] || '') + (t.day ? ': ' + t.day : ''))}">${nb}${yr} · ${esc(ZKES[t.kes] || '')}</span>${t.kay ? ` <a class="ztk" href="${esc(t.kay)}" target="_blank" rel="noopener" title="Yılın kaynağı">yıl kaynağı</a>` : ''}`;
 }
 function zOmur(y){ if (!y || !y.d) return ''; return `${y.d}–${y.o || (y.yas ? '' : '?')}`; }
 
