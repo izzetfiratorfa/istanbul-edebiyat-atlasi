@@ -55,6 +55,9 @@ nav.tabs a[aria-current=page]{border-bottom-color:#f6c945}
 .tile{border:0;background:none;padding:0;cursor:pointer;font:600 13px/1.2 Figtree,sans-serif;color:#15181d;text-align:center;min-height:44px}
 .tile svg{width:100%;height:auto;border-radius:10px;border:2.5px solid transparent;display:block;margin-bottom:4px}
 .tile[aria-pressed=true]{color:#2443b5}.tile[aria-pressed=true] svg{border-color:#2443b5}
+#lyrpanel .paf{border-top:1px solid #e3e0d8;margin-top:12px;padding-top:10px}
+#lyrpanel .paf label{display:flex;gap:8px;align-items:center;font-size:14px}
+#lyrpanel .paf input[type=range]{width:100%;margin:8px 0 0}
 #lyrpanel p{font-size:13px;color:#4a4f58;margin:10px 0 0}
 .kurg[hidden]{display:none}.kurg{position:absolute;right:10px;bottom:10px;display:flex;align-items:center;text-decoration:none;padding:0 12px;font-size:14px;font-weight:600;max-width:46%}
 .legend{position:absolute;left:96px;bottom:12px;background:rgba(255,255,255,.94);color:#2b3a40;border-radius:12px;padding:8px 10px;font:600 14px 'Barlow Condensed',sans-serif;display:grid;gap:3px}
@@ -205,7 +208,7 @@ ol.durak li p{margin:4px 0}
 <main class="stage">
   <div class="mapcol" id="mapcol">
     <div class="mapbox" id="mapbox">
-      <svg id="map" role="group" aria-label="İstanbul edebiyat haritası"><defs id="defs"></defs><g id="base"></g><g id="history"></g><g id="marks"></g></svg>
+      <svg id="map" role="group" aria-label="İstanbul edebiyat haritası"><defs id="defs"></defs><g id="base"></g><g id="pafta"></g><g id="history"></g><g id="marks"></g></svg>
       <div class="chips" id="chips" role="group" aria-label="Haritada göster"></div>
       <div class="ctl">
         <button id="zin" aria-label="Yakınlaştır">+</button>
@@ -215,7 +218,7 @@ ol.durak li p{margin:4px 0}
       </div>
       <div class="legend" id="legend" hidden></div>
       <div class="layers">
-        <div id="lyrpanel" hidden><h3>Harita katmanı</h3><div class="grid" id="tiles" role="group" aria-label="Harita katmanı"></div><p id="lyrnote"></p></div>
+        <div id="lyrpanel" hidden><h3>Harita katmanı</h3><div class="grid" id="tiles" role="group" aria-label="Harita katmanı"></div><p id="lyrnote"></p><div class="paf"><h3>Tarihî pafta</h3><label><input type="checkbox" id="paf"> 1882 · C. Stolpe, Konstantinopolis planı</label><input type="range" id="pafop" min="25" max="100" value="80" aria-label="Paftanın görünürlüğü"><p>Kamu malı; tarama BnF, Wikimedia Commons üzerinden. Elle, yaklaşık hizalandı: yer yer 150–250 m kayabilir.</p></div></div>
         <button id="lyr" aria-expanded="false" aria-controls="lyrpanel"><span id="lyrthumb"></span>Katmanlar</button>
       </div>
       <a class="kurg" id="kurg" href="#kurgusal" hidden></a>
@@ -610,7 +613,7 @@ function fit(b, smooth){
   if (w / h < ar) w = h * ar; else h = w / ar;
   setVB(clamp({x: b.x + b.w / 2 - w / 2, y: b.y + b.h / 2 - h / 2, w, h}), smooth);
 }
-function apply(){ if ((vb.w < 230 ? 1 : 0) !== tier) drawBase(); svg.setAttribute('viewBox', `${vb.x.toFixed(2)} ${vb.y.toFixed(2)} ${vb.w.toFixed(2)} ${vb.h.toFixed(2)}`); drawMarks();  drawHistory(); }
+function apply(){ if ((vb.w < 230 ? 1 : 0) !== tier) drawBase(); svg.setAttribute('viewBox', `${vb.x.toFixed(2)} ${vb.y.toFixed(2)} ${vb.w.toFixed(2)} ${vb.h.toFixed(2)}`); drawMarks();  drawHistory(); pafZoom(); }
 function setVB(v, smooth){
   if (anim) cancelAnimationFrame(anim), anim = null;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -678,6 +681,21 @@ function tiles(){
 }
 const setLP = open => { $('lyrpanel').hidden = !open; $('lyr').setAttribute('aria-expanded', String(open)); };
 $('tiles').addEventListener('click', e => { const b = e.target.closest('.tile'); if (!b) return; style = b.dataset.k; try { localStorage.setItem('atlas-katman', style); } catch (err) {} tiles(); drawBase(); drawMarks(); });
+/* ---------- tarihî pafta (tek pafta denemesi) ---------- */
+const PAFTA = {yil: 1882, src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Plan_von_Constantinopel_mit_den_Vorst%C3%A4den%2C_dem_Hafen..._-_von_C._Stolpe_-_btv1b530603599.jpg/1920px-Plan_von_Constantinopel_mit_den_Vorst%C3%A4den%2C_dem_Hafen..._-_von_C._Stolpe_-_btv1b530603599.jpg', hi: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Plan_von_Constantinopel_mit_den_Vorst%C3%A4den%2C_dem_Hafen..._-_von_C._Stolpe_-_btv1b530603599.jpg/3840px-Plan_von_Constantinopel_mit_den_Vorst%C3%A4den%2C_dem_Hafen..._-_von_C._Stolpe_-_btv1b530603599.jpg', w: 1920, h: 1619, m: [0.144247, 0.015121, -0.015747, 0.147278, 400.905884, 142.340937], clip: [83, 217, 1755, 1321]};
+let pafOn = false, pafOp = 0.8, pafHi = false;
+try { pafOn = localStorage.getItem('atlas-pafta') === '1'; pafOp = +(localStorage.getItem('atlas-pafta-op') || 0.8); } catch (e) {}
+function drawPafta(){
+  const g = $('pafta'); if (!g) return;
+  if (!pafOn){ g.innerHTML = ''; return; }
+  const P = PAFTA, c = P.clip;
+  g.innerHTML = `<clipPath id="pafc"><rect x="${c[0]}" y="${c[1]}" width="${c[2]}" height="${c[3]}"/></clipPath><g transform="matrix(${P.m.join(' ')})" opacity="${pafOp}"><image href="${pafHi ? P.hi : P.src}" width="${P.w}" height="${P.h}" preserveAspectRatio="none" clip-path="url(#pafc)"/></g>`;
+  const im = g.querySelector('image'); im.addEventListener('error', () => { if ($('lyrpanel')) { const n = document.querySelector('#lyrpanel .paf p'); if (n) n.textContent = 'Pafta şu an yüklenemedi (Wikimedia Commons). Biraz sonra yeniden dene.'; } }, {once: true});
+}
+function pafZoom(){ const need = pafOn && vb.w < 200; if (need && !pafHi){ pafHi = true; drawPafta(); } }
+$('paf').checked = pafOn; $('pafop').value = Math.round(pafOp * 100);
+$('paf').addEventListener('change', e => { pafOn = e.target.checked; try { localStorage.setItem('atlas-pafta', pafOn ? '1' : '0'); } catch (err) {} drawPafta(); pafZoom(); });
+$('pafop').addEventListener('input', e => { pafOp = e.target.value / 100; try { localStorage.setItem('atlas-pafta-op', String(pafOp)); } catch (err) {} const k = document.querySelector('#pafta > g'); if (k) k.setAttribute('opacity', pafOp); });
 $('lyr').addEventListener('click', e => { e.stopPropagation(); setLP($('lyrpanel').hidden); });
 document.addEventListener('click', e => { if (!e.target.closest('.layers')) setLP(false); if (!e.target.closest('.search')) closeS(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape'){ setLP(false); closeS(); } });
@@ -918,6 +936,7 @@ function pKaynaklar(){
   <div class="bag"><div class="t">İhsan Oktay Anar, Puslu Kıtalar Atlası</div><div class="m">Roman, 1995</div><p>Romanın geçtiği gerçek yerler; olaylar kurmaca.</p></div>
   <div class="bag"><div class="t">Sabahattin Ali'nin kitapları ve hakkındaki belgeler</div><div class="m">İçimizdeki Şeytan, Kuyucaklı Yusuf, Kürk Mantolu Madonna, Değirmen, Sırça Köşk, Yeni Dünya, Çakıcının İlk Kurşunu / Tereke, Markopaşa Yazıları ve Ötekiler; Hep Genç Kalacağım (mektuplar, YKY); Mahkemelerde Sabahattin Ali (YKY); Filiz Ali, Filiz Ali Hiç Üzülmesin</div><p>Eserlerin geçtiği yerler metinlerin kendisinden okundu. Kendi mektupları ve dava belgeleri birincil kaynak sayıldı; aile anlatımları tek kaynak.</p></div>
   <div class="bag"><div class="t">Zaman bilgileri</div><div class="m">Yazar yılları: TDV İslâm Ansiklopedisi, Kültür ve Turizm Bakanlığı yazar sayfaları, biyografya, turkedebiyati.org, Wikipedia. Mekân ve şehir tarihleri: İstanbul Ansiklopedisi, İBB İtfaiyesi yangın listesi, kurum sayfaları, haber arşivleri.</div><p>Bağlantıların yılları kendi kaynaklarından okundu; yılı bilinmeyen kayıt haritada soluk görünür ve yalnızca yazarın ömrüne göre yerleşir. Şehir katmanındaki çizgi ve alanlar yaklaşıktır.</p></div>
+  <div class="bag"><div class="t">Tarihî pafta (1882)</div><div class="m">C. Stolpe, <i>Plan von Constantinopel mit den Vorstädten, dem Hafen und einem Theile des Bosporus</i>, Lorentz &amp; Keil, Konstantinopolis 1882. Kamu malı. Tarama: Bibliothèque nationale de France (Gallica), <a href="https://commons.wikimedia.org/wiki/File:Plan_von_Constantinopel_mit_den_Vorst%C3%A4den,_dem_Hafen..._-_von_C._Stolpe_-_btv1b530603599.jpg" target="_blank" rel="noopener">Wikimedia Commons</a> üzerinden; görüntü oradan yükleniyor.</div><p>Katmanlar menüsünden açılır. Pafta 15 bilinen noktayla (Kız Kulesi, Sarayburnu, Galata Köprüsü uçları, Ayasofya, Sultanahmet, Beyazıt, Mevlanakapı, Selimiye, Moda Burnu ve başkaları) tek bir doğrusal dönüşümle yerleştirildi; ortalama sapma yaklaşık 170 m, yer yer 250 m. Eski haritanın kendi çizim farkları da var, bu yüzden pafta ile işaretler arasında küçük kaymalar olağan.</p></div>
   <h2>Zaman rozetleri</h2>
   <div class="zkat"><span class="zt belge">belgeli yıl</span><span>kaynakta açıkça yazan yıl ya da aralık</span></div>
   <div class="zkat"><span class="zt donem">dönem</span><span>"1930'lar", "Mütareke yılları" gibi</span></div>
@@ -1439,7 +1458,7 @@ function zPanelBagla(){
   $('panel').addEventListener('change', e => { if (e.target.id !== 'ksara') return; const q = norm(e.target.value.trim()); const o = Object.values(D.Y).find(y => norm(y.ad) === q); if (o) location.hash = 'kesisim-' + o.s; });
 }
 /* ---------- başlat ---------- */
-size(); tiles(); chips(); drawBase(); zBagla(); zPanelBagla();
+size(); tiles(); chips(); drawBase(); zBagla(); zPanelBagla(); drawPafta();
 function kur(raw){
   D = hazirla(raw); zamanHazirla(raw); zHistCache = null; zKsCache.clear(); buildIdx(); zBar();
   const k = D.G.kurgusal, kb = $('kurg'); if (k){ kb.hidden = false; kb.href = '#yer-kurgusal'; kb.textContent = `Haritada yeri olmayanlar (${k.bag.length})`; } else kb.hidden = true;
