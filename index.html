@@ -138,6 +138,55 @@ ol.durak li h3{margin:0;font-size:17px}
 ol.durak li p{margin:4px 0}
 .ulas{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin:6px 0 10px}.ulas span{display:inline-flex;align-items:center;gap:6px}
 .rkart{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin:8px 0;text-decoration:none;color:var(--ink)}.rkart b{display:block}.rkart small{color:var(--mute)}
+/* ---------- Zaman Atlası ---------- */
+.zbar{margin-top:10px;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:10px 12px}
+.zbar .zh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.zbar .zh b{font:700 24px/1 Caveat,cursive}
+.zbar .zh output{font-weight:700;font-size:15px}
+.zbar .zh .zs{font-size:13px;color:var(--mute)}
+.zdon{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+.zdon button{flex:none;min-height:36px;padding:0 11px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 13.5px Figtree,sans-serif;cursor:pointer}
+.zdon button small{display:block;font-weight:400;font-size:11px;color:var(--mute);line-height:1}
+.zdon button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.zdon button[aria-pressed=true] small{color:inherit}
+.zhist{display:block;width:100%;height:46px;margin:6px 0 0;cursor:pointer}
+.zhist rect.s{fill:var(--ink)}.zhist rect.w{fill:var(--mute);opacity:.35}.zhist rect.sel{fill:var(--acc);opacity:.16}
+.zhist text{font:11px Figtree,sans-serif;fill:var(--mute)}
+.zsl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center;margin-top:2px}
+.zsl input[type=range]{width:100%;accent-color:var(--acc);min-height:32px}
+.zsl .zn{display:flex;align-items:center;gap:4px;font-size:14px}
+.zsl .zn input{width:5.2em;min-height:36px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 6px;font-size:15px}
+.zopt{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;color:var(--mute);margin-top:6px;align-items:center}
+.zopt label{display:inline-flex;gap:6px;align-items:center;min-height:32px;cursor:pointer}
+.zopt select{min-height:32px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.zt{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;padding:0 8px;border-radius:999px;line-height:21px;background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.zt.belge{border-color:var(--ink)}.zt.donem{border-style:solid}.zt.cikarim{border-style:dashed}.zt.yasam{border-style:dotted;color:var(--mute)}
+.zt.yok{color:var(--mute)}
+.zkat{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--mute);margin:4px 0 10px}
+.zkat span{display:inline-flex;align-items:center;gap:5px}
+.zlife{font-size:15px;margin:-2px 0 10px}
+.ksb{margin:8px 0;padding:10px 12px;border-radius:12px;border:1px solid var(--line)}
+.ksb .kh{font-weight:700}
+.ksb .km{font-size:14px;color:var(--mute)}
+.ksb p{margin:4px 0 0;font-size:14.5px}
+.tier{margin:20px 0 6px}
+.tier h2{margin:0 0 2px}
+.tier .sub{margin:0 0 6px;font-size:14px}
+.kron{width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--bg);margin:8px 0}
+.kron svg{display:block;min-width:640px;width:100%;height:auto}
+.kron text{font:12px Figtree,sans-serif;fill:var(--ink)}
+.kron .ax text{fill:var(--mute)}
+.kron .ln{fill:var(--mute);font-weight:700;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.kron a:hover rect,.kron a:focus rect{stroke:var(--acc);stroke-width:2}
+.cmp{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.cmp button{min-height:34px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px;font:600 13.5px Figtree,sans-serif;cursor:pointer}
+.sehir-li{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:8px;padding:6px 0;border-top:1px solid var(--line);font-size:14.5px}
+.sehir-li:first-child{border-top:0}
+.sehir-li b{font-variant-numeric:tabular-nums}
+.sehir-li a{text-decoration:none}
+.sw{display:inline-block;width:22px;height:10px;vertical-align:middle;margin-right:6px}
+.ghostnote{font-size:13px;color:var(--mute)}
+@media(max-width:600px){.zsl{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:901px){.mapcol .mapbox{height:calc(100vh - 360px);min-height:400px}}
 </style>
 </head>
 <body>
@@ -148,14 +197,14 @@ ol.durak li p{margin:4px 0}
     <ul id="sonuc" role="listbox" hidden></ul>
   </div>
   <nav class="tabs" aria-label="Bölümler">
-    <a href="#" data-r="">Harita</a><a href="#eserler" data-r="eserler">Eserler</a><a href="#yazarlar" data-r="yazarlar">Yazarlar</a><a href="#yerler" data-r="yerler">Yerler</a><a href="#rotalar" data-r="rotalar">Rotalar</a><a href="#kaynaklar" data-r="kaynaklar">Kaynaklar</a><a href="#hakkinda" data-r="hakkinda">Hakkında</a>
+    <a href="#" data-r="">Harita</a><a href="#eserler" data-r="eserler">Eserler</a><a href="#yazarlar" data-r="yazarlar">Yazarlar</a><a href="#yerler" data-r="yerler">Yerler</a><a href="#rotalar" data-r="rotalar">Rotalar</a><a href="#kronoloji" data-r="kronoloji">Kronoloji</a><a href="#kesisim" data-r="kesisim">Kesişimler</a><a href="#kaynaklar" data-r="kaynaklar">Kaynaklar</a><a href="#hakkinda" data-r="hakkinda">Hakkında</a>
   </nav>
 </div></header>
 
 <main class="stage">
   <div class="mapcol" id="mapcol">
     <div class="mapbox" id="mapbox">
-      <svg id="map" role="group" aria-label="İstanbul edebiyat haritası"><defs id="defs"></defs><g id="base"></g><g id="marks"></g></svg>
+      <svg id="map" role="group" aria-label="İstanbul edebiyat haritası"><defs id="defs"></defs><g id="base"></g><g id="history"></g><g id="marks"></g></svg>
       <div class="chips" id="chips" role="group" aria-label="Haritada göster"></div>
       <div class="ctl">
         <button id="zin" aria-label="Yakınlaştır">+</button>
@@ -170,6 +219,7 @@ ol.durak li p{margin:4px 0}
       </div>
       <a class="kurg" id="kurg" href="#kurgusal" hidden></a>
     </div>
+    <div class="zbar" id="zbar"></div>
   </div>
   <section class="panel" id="panel" aria-live="polite"><p class="load">Atlas yükleniyor…</p></section>
 </main>
@@ -193,7 +243,9 @@ const AYAR = {
     eserler: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRW0UnImvKKa6f5IMXZWTGvdMZ98cNxRfMIItEggjtLxX9h4pbG1ck8B6_-XWBzggekNZBt32_dkyrp/pub?gid=1120886670&single=true&output=csv',
     mekanlar: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRW0UnImvKKa6f5IMXZWTGvdMZ98cNxRfMIItEggjtLxX9h4pbG1ck8B6_-XWBzggekNZBt32_dkyrp/pub?gid=193572931&single=true&output=csv',
     baglantilar: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRW0UnImvKKa6f5IMXZWTGvdMZ98cNxRfMIItEggjtLxX9h4pbG1ck8B6_-XWBzggekNZBt32_dkyrp/pub?gid=1254447820&single=true&output=csv',
-    rotalar: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRW0UnImvKKa6f5IMXZWTGvdMZ98cNxRfMIItEggjtLxX9h4pbG1ck8B6_-XWBzggekNZBt32_dkyrp/pub?gid=2124038021&single=true&output=csv'   // Rotalar sekmesinin CSV bağlantısı (boşsa rotalar atlas-veri.json'dan okunur)
+    rotalar: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRW0UnImvKKa6f5IMXZWTGvdMZ98cNxRfMIItEggjtLxX9h4pbG1ck8B6_-XWBzggekNZBt32_dkyrp/pub?gid=2124038021&single=true&output=csv',  // Rotalar sekmesinin CSV bağlantısı (boşsa rotalar atlas-veri.json'dan okunur)
+    yazarlar: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRW0UnImvKKa6f5IMXZWTGvdMZ98cNxRfMIItEggjtLxX9h4pbG1ck8B6_-XWBzggekNZBt32_dkyrp/pub?gid=1522203924&single=true&output=csv', // Yazarlar sekmesi (doğum ve ölüm yılları)
+    sehir: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRW0UnImvKKa6f5IMXZWTGvdMZ98cNxRfMIItEggjtLxX9h4pbG1ck8B6_-XWBzggekNZBt32_dkyrp/pub?gid=590780325&single=true&output=csv'        // Şehir sekmesi (köprü, tramvay, yangın, imar, eski adlar)
   },
   oneriFormu: ''   // Okur önerisi için bir Google Form bağlantısı (boşsa "yakında" yazar)
 };
@@ -257,7 +309,9 @@ async function yukleTablo(){
   const [e, m, b] = await Promise.all([t.eserler, t.mekanlar, t.baglantilar].map(u => fetch(u, {cache:'no-store'}).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })));
   let rot = null;
   if (t.rotalar){ try { const r = await fetch(t.rotalar, {cache:'no-store'}); if (r.ok) rot = csv(await r.text()); } catch (err) {} }
-  return {eserler: csv(e), mekanlar: csv(m), baglantilar: csv(b), rotalar: rot, kaynak: 'tablo'};
+  const ek = async u => { if (!u) return null; try { const r = await fetch(u, {cache:'no-store'}); return r.ok ? csv(await r.text()) : null; } catch (err) { return null; } };
+  const [yaz, seh] = await Promise.all([ek(t.yazarlar), ek(t.sehir)]);
+  return {eserler: csv(e), mekanlar: csv(m), baglantilar: csv(b), rotalar: rot, yazarlar: yaz, sehir: seh, kaynak: 'tablo'};
 }
 async function yukleDosya(){
   const r = await fetch('atlas-veri.json', {cache:'no-cache'});
@@ -266,7 +320,7 @@ async function yukleDosya(){
 }
 function imza(raw){
   const f = (rows, ks) => (rows || []).filter(r => r[ks[0]] || r[ks[2]]).map(r => ks.map(k => String(r[k] ?? '').trim()).join('\u0001')).join('\u0002');
-  return [f(raw.eserler, ['id','ad','yazar','tur','ilk_yayin','yazar_olum','not']), f(raw.mekanlar, ['id','ad','ilce','tur','bugunku_durum','konum_kesinligi','koordinat','defter_notu']), f(raw.baglantilar, ['eser_id','yazar','mekan_id','iliski','aciklama','kaynak','dogrulama','dogrulama_notu','defter_notu']), f(raw.rotalar, ['rota_id','rota_ad','mekan_id','sira','tur','ilgili','ulasim','zaman_etiketi','durak_notu','kaynak','rota_notu'])].join('\u0003');
+  return [f(raw.eserler, ['id','ad','yazar','tur','ilk_yayin','yazar_olum','not','yazim_yili','anlati_bas','anlati_bit']), f(raw.mekanlar, ['id','ad','ilce','tur','bugunku_durum','konum_kesinligi','koordinat','defter_notu','acilis_yili','kapanis_yili','zaman_durum','eski_ad','ad_degisim_yili','tarih_kaynagi']), f(raw.baglantilar, ['eser_id','yazar','mekan_id','iliski','aciklama','kaynak','dogrulama','dogrulama_notu','defter_notu','yil_bas','yil_bit','zaman_kesinligi','zaman_turu','zaman_dayanak']), f(raw.rotalar, ['rota_id','rota_ad','mekan_id','sira','tur','ilgili','ulasim','zaman_etiketi','durak_notu','kaynak','rota_notu']), f(raw.yazarlar, ['yazar','dogum','olum','yasiyor']), f(raw.sehir, ['id','tur','baslik','yil_bas','yil_bit','koordinatlar','kisa_not','kaynak'])].join('\u0003');
 }
 function koord(r){
   let a = String(r.koordinat || '').match(/-?\d+(?:[.,]\d+)?/g);
@@ -289,14 +343,14 @@ function hazirla(raw){
     E[id] = {id, ad: r.ad || id, yazar: (r.yazar || '').trim(), tur: (r.tur || '').trim(), yil: String(r.ilk_yayin || ''), olum: isFinite(olum) ? olum : null, not: r.not || '', bag: []}; }
   for (const r of raw.mekanlar || []){ const id = (r.id || '').trim(); if (!id) continue;
     const kes = (r.konum_kesinligi || '').trim();
-    M[id] = {id, ad: r.ad || id, ilce: (r.ilce || '').trim(), tur: (r.tur || '').trim(), durum: r.bugunku_durum || '', kes, ll: koord(r), defter: (r.defter_notu || '').trim(), bag: []}; }
+    M[id] = {id, ad: r.ad || id, ilce: (r.ilce || '').trim(), tur: (r.tur || '').trim(), durum: r.bugunku_durum || '', kes, ll: koord(r), defter: (r.defter_notu || '').trim(), bag: [], r}; }
   let kayip = 0;
   for (const r of raw.baglantilar || []){
     const m = M[(r.mekan_id || '').trim()]; if (!m){ kayip++; continue; }
     const e = E[(r.eser_id || '').trim()] || null;
     const yazar = (r.yazar || '').trim() || (e ? e.yazar : ''); const grup = GRUP.test(yazar);
     let dv = durum(r.dogrulama); const not2 = (r.dogrulama_notu || '').trim(); if (not2) dv.not = dv.not ? dv.not + '; ' + not2 : not2;
-    const b = {e, m, yazar, grup, ys: yazar && !grup ? slug(yazar) : '', il: (r.iliski || '').trim(), acik: (r.defter_notu || '').trim() || (r.aciklama || '').trim(), kaynak: (r.kaynak || '').trim(), v: dv};
+    const b = {e, m, yazar, grup, ys: yazar && !grup ? slug(yazar) : '', il: (r.iliski || '').trim(), acik: (r.defter_notu || '').trim() || (r.aciklama || '').trim(), kaynak: (r.kaynak || '').trim(), v: dv, r};
     b.kat = kat(b.il, !!e);
     B.push(b); m.bag.push(b); if (e) e.bag.push(b);
   }
@@ -426,12 +480,13 @@ function drawBase(){
   const key = style + tier; $('base').innerHTML = baseCache[key] || (baseCache[key] = tier ? base().replace(/ filter="url\(#(wob|tear|paper)\)"/g, '') : base());
   const lg = $('legend');
   lg.hidden = false;
-  lg.innerHTML = `<div><span class="kd k"></span>Kesin yer</div><div><span class="kd"></span>Semtin ortası (yaklaşık)</div>` + (style === 'vapur' ? '<hr>' + LINES.map(l => `<div><i style="background:${l.c}"></i>${esc(l.ad)}</div>`).join('') : '');
+  lg.innerHTML = `<div><span class="kd k"></span>Kesin yer</div><div><span class="kd"></span>Semtin ortası (yaklaşık)</div>` + (style === 'vapur' ? '<hr>' + LINES.map(l => `<div><i style="background:${l.c}"></i>${esc(l.ad)}</div>`).join('') : '') + zLejant();
+  drawHistory();
   box.style.background = {murekkep:'#f3f0e8', kolaj:'#7fa6c9', riso:'#fbfbf6', vapur:'#cfe4ea', mehtap:'#0b2129'}[style];
 }
 
 /* ---------- işaretler ---------- */
-function sayi(g){ return filt === 'hepsi' ? g.bag.length : g.bag.reduce((a, b) => a + (b.kat === filt), 0); }
+function sayi(g){ if (zOn()){ const o = zSay(g); return o.s + (zZayif === 'soluk' ? o.w : 0); } return filt === 'hepsi' ? g.bag.length : g.bag.reduce((a, b) => a + (b.kat === filt), 0); }
 function markOne(g, n, on, dim, k){
   const f = Math.min(1, Math.max(.72, cw / 760)); const r = Math.min(24, 4.5 + 2.3 * Math.sqrt(n)) * f * (on ? 1.25 : 1);
   const x = g.x, y = g.y, R = r * k;
@@ -475,7 +530,7 @@ function drawMarks(){
   const placed = [], boxes = [];
   for (const o of list){
     const on = o.g.id === sel || (act && act.has(o.g.id) && act.size === 1);
-    const dim = !!act && !act.has(o.g.id);
+    const dim = (!!act && !act.has(o.g.id)) || (zOn() && !(act && act.has(o.g.id)) && zSay(o.g).s === 0);
     const mk = markOne(o.g, Math.max(o.n, 1), on, dim, k);
     marks += mk.svg;
     const sx = (o.g.x - vb.x) / k, sy = (o.g.y - vb.y) / k;
@@ -554,7 +609,7 @@ function fit(b, smooth){
   if (w / h < ar) w = h * ar; else h = w / ar;
   setVB(clamp({x: b.x + b.w / 2 - w / 2, y: b.y + b.h / 2 - h / 2, w, h}), smooth);
 }
-function apply(){ if ((vb.w < 230 ? 1 : 0) !== tier) drawBase(); svg.setAttribute('viewBox', `${vb.x.toFixed(2)} ${vb.y.toFixed(2)} ${vb.w.toFixed(2)} ${vb.h.toFixed(2)}`); drawMarks(); }
+function apply(){ if ((vb.w < 230 ? 1 : 0) !== tier) drawBase(); svg.setAttribute('viewBox', `${vb.x.toFixed(2)} ${vb.y.toFixed(2)} ${vb.w.toFixed(2)} ${vb.h.toFixed(2)}`); drawMarks();  drawHistory(); }
 function setVB(v, smooth){
   if (anim) cancelAnimationFrame(anim), anim = null;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -705,7 +760,7 @@ function bagHTML(b, ctx){
   if (ctx === 'eser' || ctx === 'yazar') parts.unshift(`<a href="#yer-${esc(b.m.g.id)}">${esc(b.m.ad)}</a>`);
   const t = parts.join(' · ') || esc(b.m.ad);
   const meta = [b.il, (ctx === 'eser' || ctx === 'yazar') && b.m.g.ad !== kisa(b.m.ad) ? b.m.g.ad : '', b.e && b.e.yil && ctx !== 'eser' ? b.e.yil : ''].filter(Boolean).map(esc).join(' · ');
-  return `<div class="bag"><div class="t">${t}</div>${meta ? `<div class="m">${meta}</div>` : ''}${b.acik ? `<p>${esc(b.acik)}</p>` : ''}<div class="k"><span class="rz ${b.v.c}">${esc(b.v.d)}</span>${b.v.not ? `<span>${esc(b.v.not)}</span>` : ''}<span>${kaynakHTML(b.kaynak)}</span></div></div>`;
+  return `<div class="bag"><div class="t">${t}</div>${meta ? `<div class="m">${meta}</div>` : ''}${b.acik ? `<p>${esc(b.acik)}</p>` : ''}<div class="k">${zMetin(b)}<span class="rz ${b.v.c}">${esc(b.v.d)}</span>${b.v.not ? `<span>${esc(b.v.not)}</span>` : ''}<span>${kaynakHTML(b.kaynak)}</span></div></div>`;
 }
 const tomap = `<p><button class="btn alt tomap" data-tomap="1">Haritaya dön</button></p>`;
 function setAct(groups, view){
@@ -797,7 +852,7 @@ function pYer(id){
   return `<div class="crumb"><a href="#yerler">Yerler</a>${g.ilce ? ' · ' + esc(g.ilce) : ''}</div><h1>${esc(g.ad)}</h1>
   <p class="sub">${n(mk.length, 'mekân')}, ${n(n0, 'bağlantı')}</p>${kn}${fnote()}${tomap}
   ${rotaPills(r => r.dur.some(d => d.g.id === g.id))}
-  ${mk.map(m => `<div class="mk" id="m-${esc(m.id)}"><h3>${esc(m.ad)}</h3><div class="meta">${[m.tur, m.durum, m.kes === 'semt' && !/^(semt|mahalle|ada)$/.test(m.tur) ? 'yeri semt düzeyinde işaretli' : m.kes === 'kurgusal' ? 'kurgusal mekân' : ''].filter(Boolean).map(esc).join(' · ')}</div>${mekIc(m)}</div>`).join('')}${ykH}`;
+  ${mk.map(m => `<div class="mk" id="m-${esc(m.id)}"><h3>${esc(m.ad)}</h3><div class="meta">${[m.tur, m.durum, m.kes === 'semt' && !/^(semt|mahalle|ada)$/.test(m.tur) ? 'yeri semt düzeyinde işaretli' : m.kes === 'kurgusal' ? 'kurgusal mekân' : ''].filter(Boolean).map(esc).join(' · ')}</div>${zMekBilgi(m)}${mekIc(m)}</div>`).join('')}${ykH}`;
 }
 function pEser(id){
   const e = D.E[id]; if (!e) return p404();
@@ -812,7 +867,7 @@ function pYazar(s){
   const y = D.Y[s]; if (!y) return p404();
   const es = [...y.eser].sort((a, b) => (parseInt(a.yil) || 9999) - (parseInt(b.yil) || 9999));
   return `<div class="crumb"><a href="#yazarlar">Yazarlar</a></div><h1>${esc(y.ad)}</h1>
-  <p class="sub">${n(new Set(y.bag.map(b => b.m.g.id)).size, 'yer')}, ${n(y.bag.length, 'bağlantı')}</p>${new Set(y.bag.map(b => b.m.g.id)).size > 1 ? '<p class="sub">Haritadaki kesik çizgi yazarın izini sürdüğü yerleri birbirine en yakın sırayla bağlıyor.</p>' : ''}${fnote()}${tomap}
+  ${ZY[s] && ZY[s].d ? `<p class="zlife">${zOmur(ZY[s])}</p>` : ''}<p class="sub">${n(new Set(y.bag.map(b => b.m.g.id)).size, 'yer')}, ${n(y.bag.length, 'bağlantı')} · <a href="#kesisim-${esc(s)}">Kesişimleri</a> · <a href="#kronoloji/${esc(s)}">Kronolojide</a></p>${new Set(y.bag.map(b => b.m.g.id)).size > 1 ? '<p class="sub">Haritadaki kesik çizgi yazarın izini sürdüğü yerleri birbirine en yakın sırayla bağlıyor.</p>' : ''}${fnote()}${tomap}
   ${rotaPills(r => r.ilgili === 'yazar:' + y.ad)}
   ${es.length ? `<h2>Eserleri</h2><div class="pills">${es.map(e => `<a href="#eser-${esc(e.id)}">${esc(e.ad)}${e.yil ? `<small>${esc(e.yil)}</small>` : ''}</a>`).join('')}</div>` : ''}
   ${byKat(y.bag, 'yazar')}`;
@@ -861,6 +916,12 @@ function pKaynaklar(){
   <div class="bag"><div class="t">edebiyatla.com biyografileri</div><div class="m">TDV İslâm Ansiklopedisi ve TEİS ile karşılaştırıldı</div><p>İki kaynağın da söylediği bilgiler "doğrulandı", yalnızca birinin söylediği "kısmen" rozetiyle duruyor.</p></div>
   <div class="bag"><div class="t">İhsan Oktay Anar, Puslu Kıtalar Atlası</div><div class="m">Roman, 1995</div><p>Romanın geçtiği gerçek yerler; olaylar kurmaca.</p></div>
   <div class="bag"><div class="t">Sabahattin Ali'nin kitapları ve hakkındaki belgeler</div><div class="m">İçimizdeki Şeytan, Kuyucaklı Yusuf, Kürk Mantolu Madonna, Değirmen, Sırça Köşk, Yeni Dünya, Çakıcının İlk Kurşunu / Tereke, Markopaşa Yazıları ve Ötekiler; Hep Genç Kalacağım (mektuplar, YKY); Mahkemelerde Sabahattin Ali (YKY); Filiz Ali, Filiz Ali Hiç Üzülmesin</div><p>Eserlerin geçtiği yerler metinlerin kendisinden okundu. Kendi mektupları ve dava belgeleri birincil kaynak sayıldı; aile anlatımları tek kaynak.</p></div>
+  <div class="bag"><div class="t">Zaman bilgileri</div><div class="m">Yazar yılları: TDV İslâm Ansiklopedisi, Kültür ve Turizm Bakanlığı yazar sayfaları, biyografya, turkedebiyati.org, Wikipedia. Mekân ve şehir tarihleri: İstanbul Ansiklopedisi, İBB İtfaiyesi yangın listesi, kurum sayfaları, haber arşivleri.</div><p>Bağlantıların yılları kendi kaynaklarından okundu; yılı bilinmeyen kayıt haritada soluk görünür ve yalnızca yazarın ömrüne göre yerleşir. Şehir katmanındaki çizgi ve alanlar yaklaşıktır.</p></div>
+  <h2>Zaman rozetleri</h2>
+  <div class="zkat"><span class="zt belge">belgeli yıl</span><span>kaynakta açıkça yazan yıl ya da aralık</span></div>
+  <div class="zkat"><span class="zt donem">dönem</span><span>"1930'lar", "Mütareke yılları" gibi</span></div>
+  <div class="zkat"><span class="zt cikarim">doğum/ölüm yılından</span><span>doğduğu ya da öldüğü yer, mezarı</span></div>
+  <div class="zkat"><span class="zt yasam">yalnızca ömründen</span><span>yıl bilinmiyor; yazarın yaşadığı yıllar</span></div>
   <h2>Doğrulama rozetleri</h2>
   <div class="bag"><span class="rz v-ok">doğrulandı</span><p>Bilgi en az bir güvenilir kaynakta açıkça yazıyor; çoğu zaman ikinci bir kaynakla karşılaştırıldı.</p></div>
   <div class="bag"><span class="rz v-part">kısmen</span><p>Bilgi şimdilik tek kaynağa dayanıyor ya da yerin tamamı değil bir kısmı doğrulandı.</p></div>
@@ -901,9 +962,13 @@ function route(quiet){
   else if (h === 'yerler'){ html = pYerler(); r = h; }
   else if (h === 'rotalar'){ html = pRotalar(); r = h; }
   else if (h.startsWith('rota-')){ const ro = (D.R || {})[h.slice(5)]; html = pRota(h.slice(5)); if (ro){ groups = new Set(ro.dur.map(d => d.g.id)); view = true; yolX = ro; } r = 'rotalar'; }
+  else if (h === 'donem'){ html = pDonem(); }
+  else if (h === 'kesisim' || h.startsWith('kesisim-')){ const k = h.slice(8); html = pKesisim(k); r = 'kesisim'; if (k && D.Y[k]){ groups = new Set(D.Y[k].bag.map(b => b.m.g.id)); view = true; } }
+  else if (h === 'kronoloji' || h.startsWith('kronoloji/')){ html = pKronoloji(h.includes('/') ? h.slice(10) : undefined); r = 'kronoloji'; }
+  else if (h.startsWith('sehir-')){ const e = (D.S || []).find(x => x.id === h.slice(6)); html = pSehir(h.slice(6)); if (e){ const L = Object.values(D.G).filter(g => g.id !== 'kurgusal' && e.pts.some(p => mesafe(p, g.mek[0].ll) < 700)); if (L.length) { groups = new Set(L.map(g => g.id)); view = true; } } r = 'kronoloji'; }
   else if (h === 'kaynaklar'){ html = pKaynaklar(); r = h; }
   else if (h === 'hakkinda'){ html = pHakkinda(); r = h; }
-  else { html = pHome(); }
+  else { html = zOn() ? pDonem() : pHome(); }
   prevHash = h;
   sel = s; rota = iz; yol = yolX; P_.innerHTML = html; navCur(r);
   if (quiet){ act = groups && groups.size && !(groups.size === 1 && s) ? groups : null; drawMarks(); return; }
@@ -998,10 +1063,384 @@ sIn.addEventListener('keydown', e => {
 });
 sUl.addEventListener('click', e => { if (e.target.closest('a[href]')){ closeS(); sIn.value = ''; } });
 
+/* ============ ZAMAN ATLASI (önizleme) ============
+   Dört zaman: insanlar (Yazarlar sekmesi), mekânlar (Mekânlar: acilis_yili, kapanis_yili),
+   eserler (ilk_yayin + bağlantıda zaman_turu=kurmaca yılları), şehir (Şehir sekmesi).
+   Kural: aynı dönemde yaşamak, aynı semtte bulunmak, aynı mekânda bulunmak ayrı şeylerdir;
+   karşılaşma ya da tanışıklık üretilmez. */
+const ZNOW = new Date().getFullYear();
+const ZMIN = 1800;
+const DONEM = [
+  {k:'hepsi', ad:'Tümü', a:null, b:null},
+  {k:'klasik', ad:'Klasik çağ', a:1453, b:1838, alt:'1453–1838'},
+  {k:'tanzimat', ad:'Tanzimat ve Pera', a:1839, b:1907, alt:'1839–1907'},
+  {k:'yangin', ad:'Yangınlar ve işgal', a:1908, b:1922, alt:'1908–1922'},
+  {k:'cumhuriyet', ad:'Erken Cumhuriyet', a:1923, b:1949, alt:'1923–1949'},
+  {k:'kahve', ad:'Kahveler ve göç', a:1950, b:1979, alt:'1950–1979'},
+  {k:'metropol', ad:'Metropol', a:1980, b:ZNOW, alt:'1980–bugün'},
+  {k:'p1940', ad:'1940 (pilot)', a:1935, b:1945, alt:'±5 yıl'}
+];
+const ZKES = {belge:'belgeli yıl', donem:'dönem', cikarim:'doğum/ölüm yılından', yasam:'yalnızca ömründen'};
+let zA = null, zB = null, zDon = 'hepsi', zZayif = 'soluk', zPen = 5;
+const zOn = () => zA !== null;
+const zi = v => { const x = parseInt(String(v ?? '').match(/\d{3,4}/)?.[0], 10); return isFinite(x) ? x : null; };
+const ZY = {};
+const zYazar = b => b && b.ys ? ZY[b.ys] : null;
+
+function zamanHazirla(raw){
+  for (const k in ZY) delete ZY[k];
+  for (const r of raw.yazarlar || []){
+    const s = slug(r.yazar || ''); if (!s) continue;
+    ZY[s] = {ad: r.yazar, d: zi(r.dogum), o: zi(r.olum), kes: r.tarih_kesinligi || '', kaynak: r.kaynak || '', not: r.not || '', yas: r.yasiyor === 'evet'};
+  }
+  for (const m of Object.values(D.M)){
+    const r = m.r || {};
+    m.zt = {ac: zi(r.acilis_yili), kap: zi(r.kapanis_yili), durum: r.zaman_durum || '', eski: r.eski_ad || '', adyil: zi(r.ad_degisim_yili), kes: r.tarih_kesinligi || '', kaynak: r.tarih_kaynagi || '', not: r.tarih_notu || ''};
+  }
+  for (const b of D.B){
+    const r = b.r || {}, y = zYazar(b);
+    const tur = r.zaman_turu || (b.kat === 'eser' && !/yazildigi/.test(norm(b.il)) ? 'kurmaca' : 'gercek');
+    let a = zi(r.yil_bas), c = zi(r.yil_bit), kes = null, acik = '';
+    const il = norm(b.il), mezar = /mezar/.test(il);
+    if (a !== null || c !== null){
+      kes = r.zaman_kesinligi === 'dönem' ? 'donem' : 'belge';
+      if (a !== null && c === null){ c = mezar ? ZNOW : (tur === 'gercek' ? (y && y.o ? y.o : ZNOW) : a); acik = 'son'; }
+      if (a === null && c !== null){ a = tur === 'gercek' && y && y.d ? y.d : c; acik = 'bas'; }
+    } else if (tur === 'gercek' && y && y.d){
+      if (/dogdugu/.test(il)){ a = c = y.d; kes = 'cikarim'; }
+      else if (/oldugu/.test(il) && y.o){ a = c = y.o; kes = 'cikarim'; }
+      else if (mezar && y.o){ a = y.o; c = ZNOW; kes = 'cikarim'; }
+      else if (!/muze|ani yeri/.test(il)){ a = y.d; c = y.o || (y.yas ? ZNOW : Math.min(ZNOW, y.d + 85)); kes = 'yasam'; }
+    }
+    // gerçek ilişkide yıllar ömrün dışına taşmasın (mezar hariç)
+    if (a !== null && tur === 'gercek' && y && y.d && !mezar){ if (a < y.d) a = y.d; if (y.o && c > y.o) c = y.o; if (a > c) c = a; }
+    const yayin = b.e ? zi(b.e.yil) : null;
+    b.zt = {a, c, kes, tur, acik, day: r.zaman_dayanak || '', yayin};
+  }
+  D.S = (raw.sehir || []).map(r => ({
+    id: r.id, tur: r.tur, ad: r.baslik || r.id, a: zi(r.yil_bas), c: zi(r.yil_bit), geo: r.geometri,
+    pts: String(r.koordinatlar || '').split(';').map(p => p.split(',').map(Number)).filter(p => p.length === 2 && isFinite(p[0])),
+    not: r.kisa_not || '', kes: r.kesinlik || '', kaynak: r.kaynak || ''
+  })).filter(e => e.a && e.pts.length);
+}
+// bir bağlantı pencerede mi? (mekânın ömrüne de bakar)
+function zAktif(b, A = zA, B = zB){
+  const t = b.zt; if (!t || t.a === null) return false;
+  if (t.tur === 'kurmaca' && t.kes === null) return false;
+  let a = t.a, c = t.c;
+  const mz = b.m.zt; if (mz){ if (mz.ac && mz.ac > a) a = mz.ac; if (mz.kap && mz.kap < c) c = mz.kap; }
+  if (a > c) return false;
+  return a <= B && c >= A;
+}
+const zGuclu = b => b.zt && b.zt.kes && b.zt.kes !== 'yasam';
+// kişinin o yerde bulunduğunu söyleyen ilişkiler (mezar, müze, anı yeri bulunma değildir)
+const zVarlik = b => b.zt && b.zt.tur === 'gercek' && !/mezar|muze|ani yeri|anilan|baslik/.test(norm(b.il));
+function zSay(g){
+  let L = filt === 'hepsi' ? g.bag : g.bag.filter(b => b.kat === filt);
+  L = L.filter(b => zAktif(b));
+  const s = L.filter(zGuclu).length;
+  return {s, w: L.length - s};
+}
+function zMetin(b){
+  const t = b.zt; if (!t) return '';
+  if (t.a === null){
+    if (t.tur === 'kurmaca' && t.yayin) return `<span class="zt yok" title="Kitabın içindeki zaman henüz girilmedi">yayın ${t.yayin}</span>`;
+    return t.day ? `<span class="zt yok" title="Yıla çevrilmedi">${esc(t.day)}</span>` : '';
+  }
+  const yr = t.a === t.c ? `${t.a}` : t.acik === 'son' ? `${t.a} ve sonrası` : t.acik === 'bas' && t.kes !== 'yasam' ? `${t.c} ve öncesi` : `${t.a}–${t.c >= ZNOW ? 'bugün' : t.c}`;
+  const nb = t.tur === 'kurmaca' ? 'kitabın içinde ' : '';
+  return `<span class="zt ${t.kes}" title="${esc((ZKES[t.kes] || '') + (t.day ? ': ' + t.day : ''))}">${nb}${yr} · ${esc(ZKES[t.kes] || '')}</span>`;
+}
+function zOmur(y){ if (!y || !y.d) return ''; return `${y.d}–${y.o || (y.yas ? '' : '?')}`; }
+
+/* ---------- zaman çubuğu ---------- */
+let zHistCache = null;
+function zHistData(){
+  if (zHistCache) return zHistCache;
+  const dec = {};
+  for (let d = ZMIN; d <= ZNOW; d += 10) dec[d] = {s: 0, w: 0};
+  for (const b of D.B){ const t = b.zt; if (!t || t.a === null || (t.tur === 'kurmaca' && !t.kes)) continue;
+    for (let d = Math.max(ZMIN, Math.floor(t.a / 10) * 10); d <= Math.min(ZNOW, t.c); d += 10){ if (dec[d]) dec[d][zGuclu(b) ? 's' : 'w']++; } }
+  return (zHistCache = dec);
+}
+function zHist(){
+  const dec = zHistData(), ks = Object.keys(dec).map(Number), mx = Math.max(...ks.map(k => dec[k].s + dec[k].w), 1);
+  const w = 1000 / ks.length; let s = '';
+  if (zOn()){ const x0 = Math.max(0, (Math.max(zA, ZMIN) - ZMIN) / 10 * w), x1 = Math.min(1000, (zB - ZMIN + 1) / 10 * w); if (x1 > 0) s += `<rect class="sel" x="${x0}" y="0" width="${Math.max(3, x1 - x0)}" height="34"/>`; }
+  ks.forEach((k, i) => { const o = dec[k], hs = o.s / mx * 32, hw = o.w / mx * 32;
+    s += `<rect class="w" x="${i * w + 1}" y="${34 - hs - hw}" width="${w - 2}" height="${hw}"/><rect class="s" x="${i * w + 1}" y="${34 - hs}" width="${w - 2}" height="${hs}"/>`;
+    if (k % 50 === 0) s += `<text x="${i * w}" y="46">${k}</text>`; });
+  return `<svg class="zhist" id="zhist" viewBox="0 0 1000 48" preserveAspectRatio="none" role="img" aria-label="On yıllara göre kayıt yoğunluğu: koyu çubuk belgeli yıllar, açık çubuk yalnızca ömürden çıkarılanlar. Bir on yılı seçmek için dokun.">${s}</svg>`;
+}
+function zBar(){
+  const d = DONEM.find(x => x.k === zDon);
+  const lbl = !zOn() ? 'Bütün zamanlar' : `${zA < ZMIN ? zA : zA}–${zB >= ZNOW ? 'bugün' : zB}`;
+  const L = zOn() ? D.B.filter(b => zAktif(b)) : [];
+  const st = L.filter(zGuclu).length;
+  $('zbar').innerHTML = `<div class="zh"><b>Zaman Atlası</b><output id="zlbl">${esc(lbl)}</output>${zOn() ? `<span class="zs">${n(st, 'belgeli kayıt')}${L.length - st ? `, ${n(L.length - st, 'tarihi belirsiz')}` : ''}</span>` : '<span class="zs">Bir dönem seç ya da çubuğu kaydır</span>'}</div>
+  <div class="zdon" role="group" aria-label="Dönem kısayolları">${DONEM.map(x => `<button data-d="${x.k}" aria-pressed="${x.k === zDon}">${esc(x.ad)}${x.alt ? `<small>${esc(x.alt)}</small>` : ''}</button>`).join('')}</div>
+  ${zHist()}
+  <div class="zsl"><input type="range" id="zyil" min="${ZMIN}" max="${ZNOW}" step="1" value="${zOn() ? Math.round((Math.max(zA, ZMIN) + Math.min(zB, ZNOW)) / 2) : 1940}" aria-label="Yıl (pencerenin ortası)">
+    <div class="zn"><input id="za" type="number" inputmode="numeric" min="1300" max="${ZNOW}" value="${zOn() ? zA : ''}" placeholder="1940" aria-label="Başlangıç yılı">–<input id="zb" type="number" inputmode="numeric" min="1300" max="${ZNOW}" value="${zOn() ? zB : ''}" placeholder="1945" aria-label="Bitiş yılı"></div></div>
+  <div class="zopt"><label>Pencere <select id="zpen" aria-label="Kaydırınca pencere genişliği"><option value="0"${zPen === 0 ? ' selected' : ''}>tek yıl</option><option value="2"${zPen === 2 ? ' selected' : ''}>±2 yıl</option><option value="5"${zPen === 5 ? ' selected' : ''}>±5 yıl</option><option value="10"${zPen === 10 ? ' selected' : ''}>±10 yıl</option></select></label>
+  <label>Tarihi belirsizler <select id="zzay" aria-label="Yalnızca yazarın ömründen tarihlenen kayıtlar"><option value="soluk"${zZayif === 'soluk' ? ' selected' : ''}>soluk göster</option><option value="gizle"${zZayif === 'gizle' ? ' selected' : ''}>gizle</option></select></label>
+  <a href="#kronoloji">Kronoloji</a><a href="#kesisim">Kesişimler</a></div>`;
+}
+function zSet(a, b, don){
+  if (a === null){ zA = zB = null; zDon = 'hepsi'; }
+  else { zA = Math.min(a, b); zB = Math.max(a, b); zDon = don || 'ozel'; }
+  zBar(); drawBase(); drawMarks();
+  const h = location.hash.slice(1);
+  if (!h || h === 'donem' || h.startsWith('kronoloji') || h.startsWith('kesisim')) route(true); else route(true);
+}
+function zBagla(){
+  const zb = $('zbar');
+  zb.addEventListener('click', e => {
+    const b = e.target.closest('.zdon button'); if (b){ const d = DONEM.find(x => x.k === b.dataset.d); zSet(d.a, d.b, d.k); if (d.a !== null && location.hash.slice(1) === '') route(true); return; }
+    const h = e.target.closest('#zhist'); if (h){ const r = h.getBoundingClientRect(); const yr = ZMIN + Math.floor((e.clientX - r.left) / r.width * (ZNOW - ZMIN + 1) / 10) * 10; zSet(yr, Math.min(yr + 9, ZNOW)); }
+  });
+  zb.addEventListener('input', e => {
+    if (e.target.id === 'zyil'){ const y = +e.target.value; zA = y - zPen; zB = Math.min(ZNOW, y + zPen); zDon = 'ozel';
+      $('zlbl').textContent = `${zA}–${zB}`; $('za').value = zA; $('zb').value = zB; zbTick(); }
+  });
+  zb.addEventListener('change', e => {
+    if (e.target.id === 'zyil'){ zSet(zA, zB); }
+    else if (e.target.id === 'za' || e.target.id === 'zb'){ const a = zi($('za').value), b = zi($('zb').value); if (a && b) zSet(a, b); else if (a) zSet(a, a); }
+    else if (e.target.id === 'zpen'){ zPen = +e.target.value; if (zOn()){ const y = Math.round((zA + zB) / 2); zSet(y - zPen, Math.min(ZNOW, y + zPen)); } }
+    else if (e.target.id === 'zzay'){ zZayif = e.target.value; drawMarks(); route(true); }
+  });
+}
+let zbT = 0;
+function zbTick(){ cancelAnimationFrame(zbT); zbT = requestAnimationFrame(() => { drawHistory(); drawMarks(); }); }
+
+/* ---------- şehrin zamanı: harita katmanı ---------- */
+const ZRENK = {
+  kolaj:   {kopru:'#1b1f2a', ulasim:'#6b2337', yangin:'#c4452b', imar:'#1b1f2a', imar2:'#fffdf6', olay:'#6b2337', ad:'#1b1f2a', dolgu:'#f2ead8'},
+  murekkep:{kopru:'#1b1f2a', ulasim:'#6b2337', yangin:'#c4452b', imar:'#1b1f2a', imar2:'#fbfaf6', olay:'#6b2337', ad:'#28324a', dolgu:'#1b1f2a'},
+  riso:    {kopru:'#0b3d63', ulasim:'#0078bf', yangin:'#ff48b0', imar:'#0b3d63', imar2:'#fbfbf6', olay:'#d10f7a', ad:'#0b3d63', dolgu:'#0078bf'},
+  vapur:   {kopru:'#2b3a40', ulasim:'#6b2337', yangin:'#c4452b', imar:'#2b3a40', imar2:'#ffffff', olay:'#6b2337', ad:'#2b3a40', dolgu:'#2b3a40'},
+  mehtap:  {kopru:'#e8efe9', ulasim:'#9ed8d5', yangin:'#ff7a59', imar:'#e8efe9', imar2:'#0b2129', olay:'#ffb39f', ad:'#e8efe9', dolgu:'#9ed8d5'}
+};
+function zSehirAktif(e, A = zA, B = zB){
+  if (e.tur === 'yangin' || e.tur === 'olay') return e.a >= A && e.a <= B;
+  if (e.tur === 'ad') return B < e.a;            // eski ad, değişimden önce görünür
+  if (e.tur === 'imar') return e.a <= B && (e.c ? e.c >= A : true);
+  return e.a <= B && (e.c ? e.c >= A : true);    // köprü, ulaşım: o yıllarda var mıydı?
+}
+function zPath(e){ return e.pts.map((p, i) => { const [x, y] = P(p[0], p[1]); return (i ? 'L' : 'M') + x.toFixed(1) + ',' + y.toFixed(1); }).join('') + (e.geo === 'alan' ? 'Z' : ''); }
+function drawHistory(){
+  const el = $('history'); if (!el) return;
+  if (!D || !D.S || !zOn()){ el.innerHTML = ''; return; }
+  const c = ZRENK[style], k = vb.w / cw; let s = '';
+  const pat = `<defs><pattern id="zhat" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="${c.yangin}" stroke-width="2.2"/></pattern><pattern id="zdol" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="5" stroke="${c.dolgu}" stroke-width="1.2" opacity=".7"/></pattern></defs>`;
+  const ord = {imar: 0, yangin: 1, ulasim: 2, kopru: 3, olay: 4, ad: 5};
+  for (const e of D.S.filter(e => zSehirAktif(e)).sort((a, b) => ord[a.tur] - ord[b.tur])){
+    const d = zPath(e), ttl = `<title>${esc(e.ad)} (${e.a}${e.c && e.c !== e.a ? '–' + e.c : ''})</title>`;
+    let g = '';
+    if (e.tur === 'yangin' && e.geo === 'alan') g = `<path d="${d}" fill="url(#zhat)" fill-opacity=".55" stroke="${c.yangin}" stroke-width="1.6" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/>`;
+    else if (e.tur === 'imar' && e.geo === 'alan') g = `<path d="${d}" fill="url(#zdol)" stroke="${c.dolgu}" stroke-width="1.2" stroke-dasharray="2 3" vector-effect="non-scaling-stroke"/>`;
+    else if (e.tur === 'imar' && e.geo === 'cizgi') g = `<path d="${d}" fill="none" stroke="${c.imar}" stroke-width="5" vector-effect="non-scaling-stroke" stroke-linecap="round" opacity=".85"/><path d="${d}" fill="none" stroke="${c.imar2}" stroke-width="2" stroke-dasharray="5 4" vector-effect="non-scaling-stroke"/>`;
+    else if (e.tur === 'ulasim' && e.geo === 'cizgi') g = `<path d="${d}" fill="none" stroke="${c.ulasim}" stroke-width="2.4" stroke-dasharray="6 4" vector-effect="non-scaling-stroke" stroke-linecap="round"/>`;
+    else if (e.tur === 'kopru') g = `<path d="${d}" fill="none" stroke="${c.kopru}" stroke-width="4" vector-effect="non-scaling-stroke" stroke-linecap="butt"/><path d="${d}" fill="none" stroke="${c.imar2}" stroke-width="1.2" vector-effect="non-scaling-stroke"/>`;
+    else if (e.tur === 'ad'){ const [x, y] = P(...e.pts[0]); const eski = e.ad.split('→')[0].replace(/\(.*?\)/g, '').split('/')[0].trim();
+      g = `<text x="${x}" y="${y - 9 * k}" text-anchor="middle" font-family="'Cormorant Garamond',serif" font-style="italic" font-weight="600" font-size="${15 * k}" fill="${c.ad}" paint-order="stroke" stroke="${c.imar2}" stroke-width="${3.5 * k}" opacity=".9">${esc(eski)}</text>`; }
+    else { const [x, y] = P(...e.pts[0]);
+      const col = e.tur === 'yangin' ? c.yangin : e.tur === 'olay' ? c.olay : c.ulasim;
+      g = e.tur === 'ulasim' ? `<rect x="${x - 4 * k}" y="${y - 4 * k}" width="${8 * k}" height="${8 * k}" fill="${c.imar2}" stroke="${col}" stroke-width="${2 * k}"/>` :
+        [10, 17, 24].map((r, i) => `<circle cx="${x}" cy="${y}" r="${r * k}" fill="none" stroke="${col}" stroke-width="${1.6 * k}" stroke-dasharray="${3 * k} ${2.5 * k}" opacity="${1 - i * .28}"/>`).join(''); }
+    s += `<a href="#sehir-${esc(e.id)}" class="zse" aria-label="${esc(e.ad)}">${ttl}<g>${g}</g></a>`;
+  }
+  // hayalet mekânlar: pencereden önce kapanmış, izleri kalan yerler
+  for (const m of Object.values(D.M)){
+    const t = m.zt; if (!t || !t.kap || !m.ll || !m.g || t.kap >= zA || !m.bag.length) continue;
+    const [x, y] = P(...m.ll);
+    s += `<a href="#yer-${esc(m.g.id)}/${esc(m.id)}" aria-label="${esc(m.ad)}, ${t.kap} yılında kapandı"><title>${esc(m.ad)}: ${t.kap} yılında kapandı ya da yıkıldı</title><circle cx="${x}" cy="${y}" r="${6 * k}" fill="none" stroke="${c.ad}" stroke-width="${1.4 * k}" stroke-dasharray="${2 * k} ${2 * k}" opacity=".75"/><path d="M${x - 2.4 * k},${y - 2.4 * k}L${x + 2.4 * k},${y + 2.4 * k}M${x + 2.4 * k},${y - 2.4 * k}L${x - 2.4 * k},${y + 2.4 * k}" stroke="${c.ad}" stroke-width="${1.2 * k}" opacity=".75"/></a>`;
+  }
+  el.innerHTML = pat + s;
+}
+function zLejant(){
+  if (!zOn()) return '';
+  const c = ZRENK[style];
+  const sw = inner => `<svg class="sw" viewBox="0 0 22 10" aria-hidden="true">${inner}</svg>`;
+  return `<hr><div>${sw(`<line x1="0" y1="5" x2="22" y2="5" stroke="${c.kopru}" stroke-width="4"/><line x1="0" y1="5" x2="22" y2="5" stroke="${c.imar2}" stroke-width="1.2"/>`)}Köprü</div><div>${sw(`<line x1="0" y1="5" x2="22" y2="5" stroke="${c.ulasim}" stroke-width="2.4" stroke-dasharray="5 3"/>`)}Tramvay, Tünel, tren</div><div>${sw(`<rect width="22" height="10" fill="${c.yangin}" opacity=".45"/>`)}Yangın</div><div>${sw(`<line x1="0" y1="5" x2="22" y2="5" stroke="${c.imar}" stroke-width="5"/><line x1="0" y1="5" x2="22" y2="5" stroke="${c.imar2}" stroke-width="2" stroke-dasharray="4 3"/>`)}Açılan yol</div><div>${sw(`<circle cx="11" cy="5" r="4" fill="none" stroke="${c.ad}" stroke-dasharray="2 2"/>`)}Bugün olmayan yer</div>`;
+}
+
+/* ---------- kesişim motoru ---------- */
+function zOrt(b1, b2){
+  const a = Math.max(b1.zt.a, b2.zt.a, b1.m.zt?.ac || -1e9, b2.m.zt?.ac || -1e9), c = Math.min(b1.zt.c, b2.zt.c, b1.m.zt?.kap || 1e9, b2.m.zt?.kap || 1e9);
+  return a <= c ? [a, c] : null;
+}
+function zYerBag(b1, b2){
+  if (b1.m === b2.m) return 'mekan';
+  if (b1.m.g === b2.m.g) return b1.m.kes === 'nokta' && b2.m.kes === 'nokta' ? 'mekan' : 'semt';
+  if (b1.m.ll && b2.m.ll && b1.m.kes === 'nokta' && b2.m.kes === 'nokta' && mesafe(b1.m.ll, b2.m.ll) <= 800) return 'komsu';
+  return null;
+}
+const zYil = r => r[0] === r[1] ? `${r[0]}` : `${r[0]}–${r[1] >= ZNOW ? 'bugün' : r[1]}`;
+const zKsCache = new Map();
+function kesisimler(s, A = -1e9, B = 1e9){
+  const key = s + '|' + A + '|' + B; if (zKsCache.has(key)) return zKsCache.get(key);
+  const y = D.Y[s]; if (!y) return null;
+  const me = y.bag.filter(b => b.zt && b.zt.a !== null && zVarlik(b));
+  const out = {mekan: [], semt: [], komsu: [], zayif: [], omur: []};
+  const ben = ZY[s];
+  for (const o of Object.values(D.Y)){
+    if (o.s === s) continue;
+    const oy = ZY[o.s];
+    if (ben && oy && ben.d && oy.d){
+      const a = Math.max(ben.d, oy.d), c = Math.min(ben.o || (ben.yas ? ZNOW : ben.d + 85), oy.o || (oy.yas ? ZNOW : oy.d + 85));
+      if (a <= c && a <= B && c >= A) out.omur.push({o, r: [a, c]});
+    }
+    for (const b1 of me) for (const b2 of o.bag){
+      if (!b2.zt || b2.zt.a === null || !zVarlik(b2)) continue;
+      const yer = zYerBag(b1, b2); if (!yer) continue;
+      const r = zOrt(b1, b2); if (!r || r[0] > B || r[1] < A) continue;
+      const guclu = zGuclu(b1) && zGuclu(b2);
+      const rec = {o, b1, b2, r, yer};
+      if (!guclu) { if (yer !== 'komsu') out.zayif.push(rec); }
+      else out[yer].push(rec);
+    }
+  }
+  // aynı kişi + aynı yer için tek kayıt
+  for (const k of ['mekan', 'semt', 'komsu', 'zayif']){
+    const seen = new Set();
+    out[k] = out[k].filter(x => { const key = x.o.s + '|' + x.b2.m.g.id; if (seen.has(key)) return false; seen.add(key); return true; })
+      .sort((a, b) => (a.r[1] - a.r[0]) - (b.r[1] - b.r[0]) || cmpTr(a.o.ad, b.o.ad));
+  }
+  out.omur.sort((a, b) => (b.r[1] - b.r[0]) - (a.r[1] - a.r[0]) || cmpTr(a.o.ad, b.o.ad));
+  zKsCache.set(key, out);
+  return out;
+}
+function ksKart(x, y){
+  const yerAd = x.yer === 'komsu' ? `${esc(x.b1.m.ad)} ile ${esc(x.b2.m.ad)} (${mstr(mesafe(x.b1.m.ll, x.b2.m.ll))})` : `<a href="#yer-${esc(x.b2.m.g.id)}/${esc(x.b2.m.id)}">${esc(x.b2.m.ad)}</a>`;
+  return `<div class="ksb"><div class="kh"><a href="#yazar-${esc(x.o.s)}">${esc(x.o.ad)}</a> · ${zYil(x.r)}</div><div class="km">${yerAd}</div>
+  <p>${esc(y.ad)}: ${esc(x.b1.il)} ${zMetin(x.b1)} <span class="rz ${x.b1.v.c}">${esc(x.b1.v.d)}</span></p><p>${esc(x.o.ad)}: ${esc(x.b2.il)} ${zMetin(x.b2)} <span class="rz ${x.b2.v.c}">${esc(x.b2.v.d)}</span></p></div>`;
+}
+function pKesisim(s){
+  const pen = zOn() ? [zA, zB] : [-1e9, 1e9];
+  const giris = `<p>Bir yazarın izini sürdüğümüz yerleri ve yılları, öteki yazarlarınkiyle karşılaştırır. Dört ayrı ilişkiyi ayrı tutar: <b>aynı mekân</b>, <b>aynı semt</b>, <b>yürüme mesafesi</b> ve <b>yalnızca aynı dönemde yaşamış olmak</b>. Hiçbiri tanıştıklarını ya da karşılaştıklarını kanıtlamaz; bunu ancak bir anı, mektup ya da tanıklık söyler, o zaman ayrıca belirtilir.</p>`;
+  if (!s){
+    const ys = Object.values(D.Y).filter(y => ZY[y.s] && y.bag.some(b => zGuclu(b) && zVarlik(b)));
+    const top = ys.map(y => { const k = kesisimler(y.s, ...pen); return {y, n: k ? k.mekan.length : 0}; }).filter(o => o.n).sort((a, b) => b.n - a.n).slice(0, 24);
+    return `<h1>Kesişimler</h1>${giris}${zOn() ? `<p class="sub">Şu an ${zA}–${zB >= ZNOW ? 'bugün' : zB} penceresine bakılıyor. Zaman çubuğundan değiştirebilirsin.</p>` : ''}
+    <h2>Aynı mekânda en çok kesişen yazarlar</h2><div class="pills">${top.map(o => `<a href="#kesisim-${esc(o.y.s)}">${esc(o.y.ad)}<small>${o.n}</small></a>`).join('') || '<span class="sub">Bu pencerede belgeli kesişim yok.</span>'}</div>
+    <h2>Bir yazar seç</h2><input class="flt" id="ksara" list="ksyaz" placeholder="Yazar adı yaz" aria-label="Kesişimlerine bakılacak yazar"><datalist id="ksyaz">${ys.sort((a, b) => cmpTr(a.ad, b.ad)).map(y => `<option value="${esc(y.ad)}">`).join('')}</datalist>`;
+  }
+  const y = D.Y[s]; if (!y) return p404();
+  const k = kesisimler(s, ...pen), z = ZY[s];
+  const blok = (bas, alt, L, max = 12) => `<div class="tier"><h2>${bas} <small class="sub">${L.length}</small></h2><p class="sub">${alt}</p>${L.slice(0, max).map(x => ksKart(x, y)).join('')}${L.length > max ? `<details><summary>${L.length - max} tane daha</summary>${L.slice(max).map(x => ksKart(x, y)).join('')}</details>` : ''}${L.length ? '' : '<p class="sub">Yok.</p>'}</div>`;
+  return `<div class="crumb"><a href="#kesisim">Kesişimler</a></div><h1>${esc(y.ad)}</h1>
+  <p class="sub">${z && z.d ? `Ömrü: ${zOmur(z)}` : 'Doğum ve ölüm yılı henüz girilmedi'}${zOn() ? ` · pencere ${zA}–${zB >= ZNOW ? 'bugün' : zB}` : ''} · <a href="#yazar-${esc(s)}">yazar sayfası</a> · <a href="#kronoloji/${esc(s)}">kronolojide</a></p>
+  ${blok('Aynı mekânda, aynı yıllarda', 'İkisinin de o mekânla ilişkisinin yılı belgeli ve yıllar örtüşüyor.', k.mekan)}
+  ${blok('Aynı semtte, aynı yıllarda', 'Yer semt düzeyinde işaretli; aynı sokak ya da bina olduğu söylenemez.', k.semt)}
+  ${blok('Yürüme mesafesinde (800 m)', 'İki ayrı kesin yer, aynı yıllar. Komşuluk, tanışıklık değildir.', k.komsu, 8)}
+  ${blok('Aynı yer, tarihi belirsiz', 'Yıllardan biri yalnızca yazarın ömründen çıkarıldı. Araştırılacaklar listesi gibi oku.', k.zayif, 6)}
+  <div class="tier"><h2>Aynı dönemde yaşadı <small class="sub">${k.omur.length}</small></h2><p class="sub">Yalnızca ömürleri örtüşüyor. Aynı şehirde ya da aynı çevrede oldukları ayrıca belgelenmeli.</p><details><summary>Listeyi aç</summary><div class="pills">${k.omur.map(x => `<a href="#kesisim-${esc(x.o.s)}">${esc(x.o.ad)}<small>${zYil(x.r)}</small></a>`).join('')}</div></details></div>
+  <div class="note">Aynı dergi, yayınevi ya da toplantı çevresi henüz tabloda yok. Önerilen <b>Çevreler</b> sekmesiyle eklenebilir.</div>`;
+}
+
+/* ---------- kronoloji ---------- */
+let zKarsi = [];
+function pKronoloji(arg){
+  if (arg !== undefined) zKarsi = arg ? arg.split(',').filter(x => D.Y[x]) : zKarsi;
+  const A = zOn() ? zA : 1850, B = zOn() ? zB : ZNOW, span = Math.max(1, B - A);
+  const Wd = 1000, L0 = 150, X = yr => L0 + (Math.min(Math.max(yr, A), B + 1) - A) / (span + 1) * (Wd - L0 - 10);
+  let y = 26, s = '', list = [];
+  const ax = []; const step = span > 120 ? 25 : span > 50 ? 10 : span > 15 ? 5 : 1;
+  for (let t = Math.ceil(A / step) * step; t <= B; t += step) ax.push(`<line x1="${X(t)}" y1="18" x2="${X(t)}" y2="100%" stroke="currentColor" opacity=".08"/><text x="${X(t)}" y="12" text-anchor="middle">${t}</text>`);
+  const lane = ad => { s += `<text class="ln" x="8" y="${y + 13}">${ad}</text>`; y += 20; };
+  const bar = (a, c, lbl, href, col, dash, kalin) => { const x0 = X(a), x1 = Math.max(X(c), x0 + 4);
+    s += `<a href="${href}"><title>${esc(lbl)}</title><rect x="${x0}" y="${y}" width="${x1 - x0}" height="${kalin ? 12 : 9}" rx="4" fill="${col}" ${dash ? 'fill-opacity=".25" stroke="' + col + '" stroke-dasharray="3 2"' : ''}/><text x="${Math.min(x1 + 5, Wd - 140)}" y="${y + 9}">${esc(lbl)}</text></a>`; y += kalin ? 18 : 15; };
+  // yazarlar
+  const kar = zKarsi.map(k => ({y: D.Y[k], z: ZY[k]})).filter(o => o.z && o.z.d);
+  if (kar.length){ lane('Karşılaştırılan');
+    for (const o of kar) bar(o.z.d, o.z.o || ZNOW, `${o.y.ad} ${zOmur(o.z)}`, `#kesisim-${o.y.s}`, 'var(--acc)', false, true);
+    if (kar.length > 1){ const a = Math.max(...kar.map(o => o.z.d)), c = Math.min(...kar.map(o => o.z.o || ZNOW));
+      list.push(a <= c ? `<p><b>Ortak yıllar:</b> ${a}–${c >= ZNOW ? 'bugün' : c} (${c - a} yıl). Ömürleri örtüşüyor; aynı yerde bulundukları için <a href="#kesisim-${kar[0].y.s}">Kesişimler</a>'e bak.</p>` : `<p>Ömürleri örtüşmüyor.</p>`); }
+    y += 6; }
+  const ys = Object.values(D.Y).filter(o => ZY[o.s] && ZY[o.s].d && o.bag.some(b => zGuclu(b) && zVarlik(b) && zAktif(b, A, B)) && !zKarsi.includes(o.s))
+    .sort((a, b) => ZY[a.s].d - ZY[b.s].d).slice(0, 30);
+  lane('Yazarlar'); for (const o of ys){ const z = ZY[o.s]; bar(z.d, z.o || ZNOW, `${o.ad} ${zOmur(z)}`, `#kronoloji/${[...zKarsi, o.s].join(',')}`, 'var(--ink)', false); }
+  if (!ys.length) { s += `<text x="${L0}" y="${y + 9}" opacity=".6">Bu aralıkta belgeli yazar izi yok</text>`; y += 15; }
+  y += 6; lane('Mekânlar');
+  const msAkt = m => m.bag.filter(b => zAktif(b, A, B) && zGuclu(b)).length;
+  const ms = Object.values(D.M).filter(m => m.zt && (m.zt.ac || m.zt.kap) && m.bag.length && (m.zt.ac || -1e9) <= B && (m.zt.kap || ZNOW) >= A)
+    .map(m => ({m, k: msAkt(m) + (m.zt.kap ? 2 : 0)})).sort((a, b) => b.k - a.k).slice(0, 20).map(o => o.m).sort((a, b) => (a.zt.ac || 0) - (b.zt.ac || 0));
+  for (const m of ms) bar(m.zt.ac || A, m.zt.kap || ZNOW, `${kisa(m.ad)} ${m.zt.ac || '?'}–${m.zt.kap || ''}`, `#yer-${m.g ? m.g.id : ''}/${m.id}`, '#8a5d00', !m.zt.ac);
+  if (!ms.length) { s += `<text x="${L0}" y="${y + 9}" opacity=".6">Açılış ve kapanış yılı girilmiş mekân yok</text>`; y += 15; }
+  y += 6; lane('Eserler');
+  const es = Object.values(D.E).filter(e => zi(e.yil) && zi(e.yil) >= A && zi(e.yil) <= B && e.bag.length).sort((a, b) => zi(a.yil) - zi(b.yil)).slice(0, 24);
+  for (const e of es){ const ic = e.bag.find(b => b.zt && b.zt.tur === 'kurmaca' && b.zt.a !== null && b.zt.kes);
+    if (ic) bar(ic.zt.a, ic.zt.c, `${e.ad}: kitabın içindeki yıllar`, `#eser-${e.id}`, '#2a9d8f', true);
+    s += `<a href="#eser-${esc(e.id)}"><title>${esc(e.ad)} (${e.yil})</title><circle cx="${X(zi(e.yil))}" cy="${y + 5}" r="5" fill="#2a9d8f"/><text x="${Math.min(X(zi(e.yil)) + 9, Wd - 140)}" y="${y + 9}">${esc(e.ad)} · ${esc(e.yil)}</text></a>`; y += 15; }
+  if (!es.length) { s += `<text x="${L0}" y="${y + 9}" opacity=".6">Bu aralıkta yayımlanmış eser yok</text>`; y += 15; }
+  y += 6; lane('Şehir');
+  for (const e of D.S.filter(e => e.a <= B && (e.c || e.a) >= A && e.tur !== 'ad').sort((a, b) => a.a - b.a)){
+    const col = {yangin:'#c4452b', ulasim:'#6b2337', kopru:'#1b1f2a', imar:'#575c66', olay:'#6b2337'}[e.tur] || '#575c66';
+    bar(e.a, e.c || (e.tur === 'imar' ? e.a + 1 : ZNOW), `${e.ad} ${e.a}${e.c && e.c !== e.a ? '–' + e.c : ''}`, `#sehir-${e.id}`, col, false); }
+  const svgK = `<div class="kron"><svg viewBox="0 0 ${Wd} ${y + 8}" role="img" aria-label="Kronoloji ${A}–${B}"><g class="ax">${ax.join('')}</g>${s}</svg></div>`;
+  return `<h1>Kronoloji</h1><p class="sub">${A}–${B >= ZNOW ? 'bugün' : B} · dört zaman yan yana: yazarların ömrü, mekânların açılıp kapanması, eserlerin yayımı (ve kitabın içindeki yıllar), şehrin değişimi. Aralığı zaman çubuğundan değiştir. Bir yazara dokununca karşılaştırmaya eklenir.</p>
+  ${zKarsi.length ? `<div class="cmp">${zKarsi.map(k => `<button data-cikar="${esc(k)}" aria-label="${esc(D.Y[k].ad)} karşılaştırmadan çıkar">${esc(D.Y[k].ad)} ✕</button>`).join('')}</div>` : ''}
+  ${list.join('')}${svgK}
+  <p class="sub">Haritasız okumak için: <a href="#donem">dönem özeti</a> · <a href="#kesisim">kesişimler</a>.</p>`;
+}
+
+/* ---------- dönem özeti (harita ana sayfası, zaman açıkken) ---------- */
+function pDonem(){
+  if (!zOn()) return `<h1>Zaman</h1><p>Haritanın altındaki zaman çubuğundan bir dönem seç. Ya da <a href="#kronoloji">kronolojiye</a> bak.</p>`;
+  const A = zA, B = zB, d = DONEM.find(x => x.k === zDon);
+  const hayatta = Object.values(D.Y).filter(o => { const z = ZY[o.s]; return z && z.d && z.d <= B && (z.o || (z.yas ? ZNOW : z.d + 85)) >= A; });
+  const L = D.B.filter(b => zAktif(b));
+  const guclu = L.filter(zGuclu);
+  const izli = new Set(guclu.filter(b => b.ys && zVarlik(b)).map(b => b.ys));
+  const mekan = new Map(); for (const b of guclu) mekan.set(b.m.id, (mekan.get(b.m.id) || 0) + 1);
+  const yokOlan = [...mekan.keys()].map(id => D.M[id]).filter(m => m.zt && (m.zt.kap || m.zt.durum === 'yok' || m.zt.durum === 'işlev değişti'));
+  const yay = Object.values(D.E).filter(e => zi(e.yil) >= A && zi(e.yil) <= B && e.bag.length);
+  const icinde = Object.values(D.E).filter(e => e.bag.some(b => b.zt && b.zt.tur === 'kurmaca' && zAktif(b)));
+  const sh = D.S.filter(e => zSehirAktif(e) || (e.a >= A && e.a <= B)).sort((a, b) => a.a - b.a);
+  const top = Object.values(D.Y).filter(o => izli.has(o.s)).map(o => ({o, k: kesisimler(o.s, A, B)})).map(x => ({...x, n: x.k.mekan.length})).filter(x => x.n).sort((a, b) => b.n - a.n).slice(0, 6);
+  const kapsam = L.length ? Math.round(guclu.length / L.length * 100) : 0;
+  return `<h1>${esc(d && d.k !== 'ozel' && d.k !== 'hepsi' ? d.ad : 'Seçilen yıllar')}</h1><p class="sub">${A}–${B >= ZNOW ? 'bugün' : B}</p>
+  <div class="stats"><div><b>${hayatta.length}</b><span>yazar hayattaydı</span></div><div><b>${izli.size}</b><span>yazarın o yıllarda bir yerde bulunduğu belgeli</span></div><div><b>${mekan.size}</b><span>mekân</span></div><div><b>${yay.length}</b><span>eser yayımlandı</span></div></div>
+  <p class="sub">Bu yıllara düşen ${n(L.length, 'kaydın')} ${n(guclu.length, 'tanesinin')} yılı belgeli (%${kapsam}); gerisi yalnızca yazarın ömrüne göre yerleşti ve haritada soluk görünüyor.</p>
+  ${sh.length ? `<h2>Bu dönemde şehir</h2><div>${sh.slice(0, 14).map(e => `<div class="sehir-li"><b>${e.a}${e.c && e.c !== e.a && e.c <= B ? '–' + String(e.c).slice(-2) : ''}</b><a href="#sehir-${esc(e.id)}">${esc(e.ad)}</a></div>`).join('')}</div>` : ''}
+  ${top.length ? `<h2>Aynı yerde, aynı yıllarda</h2><p class="sub">Belgeli yıllarına göre en çok kesişen yazarlar. Kesişim karşılaşma demek değil.</p><div class="pills">${top.map(x => `<a href="#kesisim-${esc(x.o.s)}">${esc(x.o.ad)}<small>${x.n}</small></a>`).join('')}</div>` : ''}
+  ${yokOlan.length ? `<h2>O yıllarda vardı, bugün yok ya da değişti</h2><div class="pills">${yokOlan.map(m => `<a href="#yer-${esc(m.g.id)}/${esc(m.id)}">${esc(kisa(m.ad))}<small>${m.zt.kap ? 'kapanış ' + m.zt.kap : esc(m.zt.durum)}</small></a>`).join('')}</div>` : ''}
+  ${icinde.length ? `<h2>Bu yıllarda geçen kitaplar</h2><div class="pills">${icinde.map(e => `<a href="#eser-${esc(e.id)}">${esc(e.ad)}<small>${esc(e.yazar)}</small></a>`).join('')}</div>` : ''}
+  ${yay.length ? `<h2>Bu yıllarda yayımlananlar</h2><div class="pills">${yay.sort((a, b) => zi(a.yil) - zi(b.yil)).map(e => `<a href="#eser-${esc(e.id)}">${esc(e.ad)}<small>${esc(e.yil)}</small></a>`).join('')}</div>` : ''}
+  <p><a class="btn alt" href="#kronoloji">Kronolojide aç</a> <a class="btn alt" href="#kesisim">Kesişimler</a></p>`;
+}
+function pSehir(id){
+  const e = D.S.find(x => x.id === id); if (!e) return p404();
+  const TUR = {kopru:'Köprü', ulasim:'Ulaşım', yangin:'Yangın', imar:'İmar', olay:'Olay', ad:'Ad değişimi'};
+  const yakin = Object.values(D.G).filter(g => g.id !== 'kurgusal' && e.pts.some(p => mesafe(p, g.mek[0].ll) < 700)).slice(0, 10);
+  return `<div class="crumb"><a href="#kronoloji">Kronoloji</a> · ${esc(TUR[e.tur] || e.tur)}</div><h1>${esc(e.ad)}</h1>
+  <p class="sub">${e.a}${e.c && e.c !== e.a ? '–' + e.c : e.c ? '' : (e.tur === 'yangin' || e.tur === 'olay' ? '' : '–bugün')}</p>
+  <p>${esc(e.not)}</p><p class="sub">${esc(e.kes)}. Haritadaki çizgi ve alanlar yaklaşık; kaynaklardan değil, anlatılan yerlerden çizildi.</p>
+  <p class="sub">${kaynakHTML(e.kaynak)}</p>
+  ${yakin.length ? `<h2>Yakınındaki edebî yerler</h2><div class="pills">${yakin.map(g => `<a href="#yer-${esc(g.id)}">${esc(g.ad)}<small>${g.bag.length}</small></a>`).join('')}</div>` : ''}
+  ${zOn() ? '' : `<p><button class="btn alt" data-zyil="${e.a}">Haritayı ${e.a} yılına götür</button></p>`}`;
+}
+function zMekBilgi(m){
+  const t = m.zt; if (!t || !(t.ac || t.kap || t.eski || t.durum)) return '';
+  const p = [];
+  if (t.ac || t.kap) p.push(`${t.ac || '?'}–${t.kap || (t.durum === 'yok' ? '?' : 'bugün')}`);
+  if (t.eski) p.push(`eski adı ${esc(t.eski)}${t.adyil ? ` (${t.adyil}'e kadar)` : ''}`);
+  if (t.durum) p.push(esc(t.durum));
+  return `<div class="meta">Zaman: ${p.join(' · ')}${t.kaynak ? ` · <a href="${esc(t.kaynak)}" target="_blank" rel="noopener">kaynak</a>` : ''}</div>`;
+}
+
+function zPanelBagla(){
+  $('panel').addEventListener('click', e => {
+    const y = e.target.closest('[data-zyil]'); if (y){ const v = +y.dataset.zyil; zSet(v - zPen, Math.min(ZNOW, v + zPen)); return; }
+    const c = e.target.closest('[data-cikar]'); if (c){ zKarsi = zKarsi.filter(x => x !== c.dataset.cikar); location.hash = 'kronoloji/' + zKarsi.join(','); }
+  });
+  $('panel').addEventListener('change', e => { if (e.target.id !== 'ksara') return; const q = norm(e.target.value.trim()); const o = Object.values(D.Y).find(y => norm(y.ad) === q); if (o) location.hash = 'kesisim-' + o.s; });
+}
 /* ---------- başlat ---------- */
-size(); tiles(); chips(); drawBase();
+size(); tiles(); chips(); drawBase(); zBagla(); zPanelBagla();
 function kur(raw){
-  D = hazirla(raw); buildIdx();
+  D = hazirla(raw); zamanHazirla(raw); zHistCache = null; zKsCache.clear(); buildIdx(); zBar();
   const k = D.G.kurgusal, kb = $('kurg'); if (k){ kb.hidden = false; kb.href = '#yer-kurgusal'; kb.textContent = `Haritada yeri olmayanlar (${k.bag.length})`; } else kb.hidden = true;
 }
 let ilkImza = '';
@@ -1014,6 +1453,8 @@ yukleDosya().catch(() => null).then(async dosya => {
     try {
       const tab = await yukleTablo();
       if (!tab.rotalar) tab.rotalar = dosya.rotalar || [];
+      if (!tab.yazarlar) tab.yazarlar = dosya.yazarlar || [];
+      if (!tab.sehir) tab.sehir = dosya.sehir || [];
       if (imza(tab) !== ilkImza){ kur(tab); drawMarks(); route(true); }
       else D.kaynak = 'tablo';
     } catch (err) {}
