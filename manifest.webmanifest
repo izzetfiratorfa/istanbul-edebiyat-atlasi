@@ -1,0 +1,28 @@
+{
+  "name": "İstanbul Edebiyat Atlası",
+  "short_name": "Edebiyat Atlası",
+  "description": "İstanbul'u kitapların izinde yürü: romanların geçtiği sokaklar, yazar evleri, kahveler, mezarlar. Yürüyüş çıkar, pasaportunu damgalat, sesli dinle.",
+  "lang": "tr",
+  "dir": "ltr",
+  "id": "./",
+  "start_url": "./?kaynak=uygulama",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#fbfaf6",
+  "theme_color": "#1e2c74",
+  "categories": ["books", "travel", "education", "navigation"],
+  "icons": [
+    {"src": "ikon/ikon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "ikon/ikon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "ikon/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
+    {"src": "ikon/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Bana bir yürüyüş çıkar", "short_name": "Yürüyüş", "url": "./#yuruyus", "icons": [{"src": "ikon/ikon-96.png", "sizes": "96x96"}]},
+    {"name": "Yakınımdaki edebî yerler", "short_name": "Yakınım", "url": "./#yakinimda", "icons": [{"src": "ikon/ikon-96.png", "sizes": "96x96"}]},
+    {"name": "Edebî pasaportum", "short_name": "Pasaport", "url": "./#pasaport", "icons": [{"src": "ikon/ikon-96.png", "sizes": "96x96"}]},
+    {"name": "Kim nerede? oyunu", "short_name": "Oyun", "url": "./#oyun", "icons": [{"src": "ikon/ikon-96.png", "sizes": "96x96"}]}
+  ]
+}

@@ -42,3 +42,16 @@ Bir Google Form açıp bağlantısını `AYAR` içindeki `oneriFormu: ''` alanı
 ## Dosyaları yeniden üretmek
 
 `python3 araclar/build_site.py` — `atlas-icerik-tablosu.xlsx`'ten `atlas-veri.json`'ı, `araclar/site_sablon.html`'den `index.html`'i üretir.
+
+## Uygulama olarak kurulum (PWA)
+
+- `manifest.webmanifest` ve `ikon/` — ana ekrana eklenince görünen ad ve simgeler.
+- `sw.js` — çevrimdışı çalışma: site dosyaları ve tablo verisi cihazda saklanır; internet gelince yenilenir.
+- Sitede **#indir** sayfası kurulum yollarını anlatır.
+
+## Android uygulaması (APK)
+
+`android/` klasörü siteyi tam ekran açan küçük bir Android kabuğudur (sesli okuma, paylaşım, konum, ekranı açık tutma köprüsüyle). `android/` ya da iş akışı değişince GitHub Actions (`.github/workflows/apk.yml`) APK'yı ücretsiz derler ve **Releases**'a koyar. Site şu bağlantıyı kullanır:
+`https://github.com/izzetfiratorfa/istanbul-edebiyat-atlasi/releases/latest/download/istanbul-edebiyat-atlasi.apk`
+
+İmza: depoda `KEYSTORE_B64` ve `KEYSTORE_PASS` gizli değişkenleri tanımlıysa o anahtar kullanılır; yoksa her derlemede yeni bir test anahtarı üretilir (bu durumda yeni sürüm, eskisinin üstüne kurulmaz; önce eskisi silinmeli).

@@ -2,7 +2,21 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1e2c74">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="ikon/ikon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="ikon/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Edebiyat Atlası">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:type" content="website">
+<meta property="og:title" content="İstanbul Edebiyat Atlası">
+<meta property="og:description" content="Şehri kitapların izinde yürü: romanların geçtiği sokaklar, yazarların evleri, kahveleri ve mezarları. Kendi edebî yürüyüşünü çıkar, pasaportunu damgalat.">
+<meta property="og:image" content="https://izzetfiratorfa.github.io/istanbul-edebiyat-atlasi/ikon/paylasim.png">
+<meta property="og:url" content="https://izzetfiratorfa.github.io/istanbul-edebiyat-atlasi/">
+<meta name="twitter:card" content="summary_large_image">
 <title>İstanbul Edebiyat Atlası</title>
 <meta name="description" content="İstanbul'u romanlar, şiirler, yazarlar ve mekânlar üzerinden keşfetmek için bir edebiyat atlası.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -191,6 +205,90 @@ ol.durak li p{margin:4px 0}
 .ghostnote{font-size:13px;color:var(--mute)}
 @media(max-width:600px){.zsl{grid-template-columns:minmax(0,1fr)}}
 @media(min-width:901px){.mapcol .mapbox{height:calc(100vh - 360px);min-height:400px}}
+/* ---------- Uygulama (araclar/uygulama.css) ---------- */
+html.app .top{padding-top:max(10px,env(safe-area-inset-top))}
+.uybar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
+.uybar .btn{min-height:42px;padding:0 14px;font-size:14.5px}
+.uybar .btn[aria-pressed=true]{outline:2px solid var(--acc);outline-offset:1px}
+.uymini{margin:4px 0 2px}.uymini .btn{min-height:36px;padding:0 12px;font-size:13.5px}
+.uyok{display:inline-block;font-size:12px;font-weight:700;padding:0 8px;border-radius:999px;background:#b3261e;color:#fff;line-height:20px;vertical-align:middle;letter-spacing:.02em}
+.uyhizli{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}
+.uyhizli a{display:block;padding:12px 14px;border-radius:14px;background:var(--card);text-decoration:none;color:var(--ink);border:1px solid var(--line)}
+.uyhizli a b{display:block;color:var(--acc);font-size:16px;line-height:1.25}
+.uyhizli a small{display:block;color:var(--mute);font-size:13px;margin-top:2px;line-height:1.3}
+.uyhizli a:first-child{background:var(--band);border-color:var(--band)}.uyhizli a:first-child b{color:#f6c945}.uyhizli a:first-child small{color:#d9dcf0}
+.gunun{margin:14px 0 8px;padding:14px 16px;border-radius:16px;border:1.5px solid var(--ink);background:var(--bg);position:relative}
+.gunun .gu{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.gunun h2{margin:6px 0 6px;font:700 34px/1.05 Caveat,cursive}.gunun h2 a{text-decoration:none;color:var(--ink)}
+.gunun p{font-size:15.5px}
+.lnk{background:none;border:0;color:var(--acc);font:600 14px Figtree,sans-serif;text-decoration:underline;cursor:pointer;min-height:36px;padding:0}
+.uykur{margin:12px 0;padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,#1e2c74,#2443b5);color:#f6f3ea}
+.uykur b{font:700 28px/1.05 Caveat,cursive;display:block;color:#f6c945}
+.uykur p{margin:4px 0 10px;font-size:15px;color:#e9ebf6}
+.uykur .btn{background:#f6c945;color:#15181d}.uykur .btn.alt{background:rgba(255,255,255,.14);color:#fff}
+.uyform{border:1px solid var(--line);border-radius:16px;padding:6px 16px 10px;background:var(--card);margin:12px 0}
+.uyform h3{margin:14px 0 4px;font-size:15px}
+.uyform select{width:100%;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px;font:inherit;font-size:16px}
+.rozet{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:8px 0}
+.rz1{padding:10px 12px;border-radius:12px;border:1px dashed var(--line);background:var(--bg);opacity:.72;display:flex;flex-direction:column;gap:3px}
+.rz1 b{font-size:14.5px;line-height:1.2}.rz1 small{font-size:12.5px;color:var(--mute);line-height:1.3}
+.rz1.var{opacity:1;border:1.5px solid var(--ink);background:var(--card)}
+.rz1 .uyok{align-self:flex-start;margin-top:2px}
+.ilr{display:block;height:7px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:4px}.ilr i{display:block;height:100%;background:var(--acc)}
+.ilr.buyuk{height:9px;margin:0 0 10px}
+.damgalar{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px 10px;margin:8px 0 14px}
+.damgalar a{display:flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--mute);font-size:12.5px;text-align:center;line-height:1.2}
+.damgalar svg{width:96px;height:96px;display:block;mix-blend-mode:multiply}
+:root[data-theme=dark] .damgalar svg{mix-blend-mode:normal;filter:brightness(1.7) saturate(.8)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .damgalar svg{mix-blend-mode:normal;filter:brightness(1.7) saturate(.8)}}
+label.dosya{display:inline-flex;align-items:center;min-height:38px;padding:0 12px;border-radius:999px;border:1px solid var(--line);font-weight:600;font-size:14px;cursor:pointer}
+label.dosya input{position:absolute;width:1px;height:1px;opacity:0}
+h2.soru{font-size:22px;line-height:1.3;margin:12px 0 12px}
+.secenek{display:grid;gap:8px;margin:0 0 12px}
+.secenek button{min-height:52px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 16px Figtree,sans-serif;text-align:left;padding:10px 14px;cursor:pointer}
+.secenek button:hover:not([disabled]){border-color:var(--acc)}
+.secenek button.dogru{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg));color:var(--ink)}
+.secenek button.yanlis{border-color:var(--no);background:color-mix(in srgb,var(--no) 12%,var(--bg))}
+.secenek button[disabled]{cursor:default}
+#uytoast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:#15181d;color:#f6f3ea;padding:12px 16px;border-radius:14px;font-size:15px;max-width:min(92vw,520px);box-shadow:0 8px 30px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:60}
+#uytoast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#uytoast a{color:#f6c945}
+#uymodal{position:fixed;inset:0;background:rgba(10,12,20,.72);z-index:70;display:flex;align-items:center;justify-content:center;padding:16px}
+#uymodal .in{background:var(--bg);color:var(--ink);border-radius:18px;padding:14px;max-width:min(460px,100%);max-height:100%;overflow:auto;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+#uymodal img{display:block;width:100%;height:auto;border-radius:10px;max-height:62vh;object-fit:contain;background:#efe6d2}
+#uymodal .sub{margin:8px 0 6px;font-size:14px}
+#ym{position:fixed;z-index:50;right:16px;bottom:16px;width:min(400px,calc(100vw - 32px));max-height:min(70vh,560px);overflow:auto;background:var(--bg);color:var(--ink);border:1.5px solid var(--ink);border-radius:18px;box-shadow:0 10px 36px rgba(0,0,0,.35)}
+#ym .ymh{display:flex;align-items:center;gap:6px;padding:8px 10px;background:var(--band);color:var(--bandink);position:sticky;top:0}
+#ym .ymh b{font:700 24px/1 Caveat,cursive}
+#ym .ymk{flex:1;font-size:12.5px;opacity:.85;line-height:1.2}
+#ym .ymh button{min-height:36px;min-width:36px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font:600 13px Figtree,sans-serif;cursor:pointer;padding:0 8px}
+#ym .ymh button[aria-pressed=true]{background:#f6c945;color:#15181d;border-color:#f6c945}
+#ym .ymb{padding:10px 14px 12px}
+#ym h3{font-size:19px;margin:0 0 4px}#ym h3 a{text-decoration:none}
+#ym .ymu{font-size:12.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);margin:0}
+#ym .ymd{font-size:16px;margin:2px 0 8px}
+#ym .ymt{font-size:15px;margin:6px 0}
+#ym .ymvar{display:flex;gap:10px;align-items:center}
+#ym .ymdamga svg{width:76px;height:76px;display:block;animation:damgaBas .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes damgaBas{from{transform:scale(1.8) rotate(-20deg);opacity:0}}
+#ym .ymyak{list-style:none;padding:0;margin:4px 0}#ym .ymyak li{padding:5px 0;border-top:1px solid var(--line)}#ym .ymyak li:first-child{border-top:0}#ym .ymyak small{color:var(--mute)}
+#ym .pills .btn{min-height:40px;padding:0 13px;font-size:14px}
+#ym.kucuk{width:auto}
+.altbar{display:none}
+@media(max-width:700px){
+  .altbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--bg);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom));box-shadow:0 -4px 18px rgba(0,0,0,.08)}
+  .altbar a{display:flex;flex-direction:column;align-items:center;gap:1px;min-height:50px;justify-content:center;text-decoration:none;color:var(--mute);font-size:11.5px;font-weight:600;border-radius:12px}
+  .altbar a svg{width:24px;height:24px}
+  .altbar a[aria-current=page]{color:var(--acc)}
+  .altbar a[aria-current=page] svg{background:color-mix(in srgb,var(--acc) 14%,transparent);border-radius:999px;padding:1px 10px;width:44px;box-sizing:border-box}
+  body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+  #ym{left:8px;right:8px;width:auto;bottom:calc(66px + env(safe-area-inset-bottom));max-height:58vh}
+  #uytoast{bottom:calc(76px + env(safe-area-inset-bottom))}
+  html.ymacik #uytoast{bottom:auto;top:calc(12px + env(safe-area-inset-top));transform:translate(-50%,-20px)}
+  html.ymacik #uytoast.on{transform:translate(-50%,0)}
+  .uyhizli a{padding:10px 12px}
+}
+@media(max-width:380px){.uyhizli{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -201,7 +299,7 @@ ol.durak li p{margin:4px 0}
     <ul id="sonuc" role="listbox" hidden></ul>
   </div>
   <nav class="tabs" aria-label="Bölümler">
-    <a href="#" data-r="">Harita</a><a href="#eserler" data-r="eserler">Eserler</a><a href="#yazarlar" data-r="yazarlar">Yazarlar</a><a href="#yerler" data-r="yerler">Yerler</a><a href="#rotalar" data-r="rotalar">Rotalar</a><a href="#kronoloji" data-r="kronoloji">Kronoloji</a><a href="#kesisim" data-r="kesisim">Kesişimler</a><a href="#kaynaklar" data-r="kaynaklar">Kaynaklar</a><a href="#hakkinda" data-r="hakkinda">Hakkında</a>
+    <a href="#" data-r="">Harita</a><a href="#eserler" data-r="eserler">Eserler</a><a href="#yazarlar" data-r="yazarlar">Yazarlar</a><a href="#yerler" data-r="yerler">Yerler</a><a href="#rotalar" data-r="rotalar">Rotalar</a><a href="#yuruyus" data-r="yuruyus">Yürüyüş çıkar</a><a href="#pasaport" data-r="pasaport">Pasaportum</a><a href="#oyun" data-r="oyun">Oyun</a><a href="#kronoloji" data-r="kronoloji">Kronoloji</a><a href="#kesisim" data-r="kesisim">Kesişimler</a><a href="#kaynaklar" data-r="kaynaklar">Kaynaklar</a><a href="#hakkinda" data-r="hakkinda">Hakkında</a>
   </nav>
 </div></header>
 
@@ -595,7 +693,7 @@ function drawMarks(){
   } else marksSon = '';
   let bn = '';
   if (ben){ const [bx, by] = P(ben[0], ben[1]); bn = `<g style="pointer-events:none"><circle cx="${bx}" cy="${by}" r="${16 * k}" fill="#1a73e8" opacity=".18"/><circle cx="${bx}" cy="${by}" r="${7 * k}" fill="#1a73e8" stroke="#fff" stroke-width="${2.5 * k}"/></g>`; }
-  $('marks').innerHTML = iz + marks + labs + marksSon + bn;
+  $('marks').innerHTML = iz + marks + labs + marksSon + UY.isaret(k) + bn;
 }
 
 /* ---------- görünüm: kaydırma, yakınlaştırma ---------- */
@@ -814,6 +912,7 @@ function pHome(){
   <p>Bu atlas İstanbul'u romanlar, şiirler ve yazarların hayatları üzerinden okur. Haritada bir yere dokun: orada geçen eserler, o sokakta yaşamış yazarlar, buluştukları kahveler ve her bilginin kaynağı açılır.</p>
   <div class="stats"><div><b>${Object.values(D.E).filter(e => e.bag.length).length}</b><span>eser</span></div><div><b>${Object.keys(D.Y).length}</b><span>yazar</span></div><div><b>${Object.keys(D.M).length}</b><span>mekân</span></div><div><b>${D.B.length}</b><span>bağlantı</span></div></div>
   ${uyari ? `<div class="note">${esc(uyari)}</div>` : ''}
+  ${UY.anaUst()}
   <h2>En kalabalık yerler</h2><div class="pills">${gs.map(g => `<a href="#yer-${esc(g.id)}">${esc(g.ad)}<small>${g.bag.length}</small></a>`).join('')}</div>
   <h2>Şehrin en çok dolaşan kitapları</h2><div class="pills">${es.map(e => `<a href="#eser-${esc(e.id)}">${esc(e.ad)}<small>${e.bag.length}</small></a>`).join('')}</div>
   <h2>İzi en çok sürülen yazarlar</h2><div class="pills">${ys.map(y => `<a href="#yazar-${esc(y.s)}">${esc(y.ad)}<small>${y.bag.length}</small></a>`).join('')}</div>
@@ -988,10 +1087,11 @@ function route(quiet){
   else if (h.startsWith('sehir-')){ const e = (D.S || []).find(x => x.id === h.slice(6)); html = pSehir(h.slice(6)); if (e){ const L = Object.values(D.G).filter(g => g.id !== 'kurgusal' && e.pts.some(p => mesafe(p, g.mek[0].ll) < 700)); if (L.length) { groups = new Set(L.map(g => g.id)); view = true; } } r = 'kronoloji'; }
   else if (h === 'kaynaklar'){ html = pKaynaklar(); r = h; }
   else if (h === 'hakkinda'){ html = pHakkinda(); r = h; }
+  else if (UY.rota(h)){ const o = UY.rota(h); html = o.html; r = o.r || ''; if (o.groups){ groups = o.groups; view = true; } if (o.yol) yolX = o.yol; if (o.iz) iz = o.iz; }
   else { html = zOn() ? pDonem() : pHome(); }
   prevHash = h;
   sel = s; rota = iz; yol = yolX; P_.innerHTML = html; navCur(r);
-  if (quiet){ act = groups && groups.size && !(groups.size === 1 && s) ? groups : null; drawMarks(); return; }
+  if (quiet){ act = groups && groups.size && !(groups.size === 1 && s) ? groups : null; drawMarks(); UY.sonra(h); return; }
   if (groups && groups.size === 1 && s){ const g = D.G[s]; if (view){ const w = Math.min(vb.w, 190); setVB(clamp({x: g.x - w / 2, y: g.y - w * ch / cw / 2, w, h: w * ch / cw}), true); } act = null; drawMarks(); }
   else setAct(groups, view);
   if (h === 'yakinimda' && ben && !groups){ const [bx, by] = P(ben[0], ben[1]); setVB(clamp({x: bx - 95, y: by - 95 * ch / cw, w: 190, h: 190 * ch / cw}), true); }
@@ -999,6 +1099,7 @@ function route(quiet){
   const pr = P_.getBoundingClientRect();
   if (h && (pr.top > innerHeight * 0.8 || pr.top < 0)) P_.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'});
   if (hedef){ const el = document.getElementById('m-' + hedef); if (el){ el.classList.add('hi'); setTimeout(() => el.scrollIntoView({block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}), 60); setTimeout(() => el.classList.remove('hi'), 2600); } }
+  UY.sonra(h);
   const t = P_.querySelector('h1'); if (t) document.title = (h ? t.textContent + ' · ' : '') + 'İstanbul Edebiyat Atlası';
 }
 let prevHash = '';
@@ -1457,10 +1558,674 @@ function zPanelBagla(){
   });
   $('panel').addEventListener('change', e => { if (e.target.id !== 'ksara') return; const q = norm(e.target.value.trim()); const o = Object.values(D.Y).find(y => norm(y.ad) === q); if (o) location.hash = 'kesisim-' + o.s; });
 }
+/* ============ UYGULAMA: kurulum, pasaport, yürüyüş, ses, kart, oyun ============
+   Bu bölüm build_site.py tarafından şablona gömülür (araclar/uygulama.js).
+   Kişisel veriler (damgalar, okunanlar) yalnızca bu cihazda, localStorage'da durur. */
+const UY = (() => {
+const SITE = 'https://izzetfiratorfa.github.io/istanbul-edebiyat-atlasi/';
+const APK = 'https://github.com/izzetfiratorfa/istanbul-edebiyat-atlasi/releases/latest/download/istanbul-edebiyat-atlasi.apk';
+const AA = window.AtlasApp || null;               // Android uygulamasının köprüsü (WebView)
+const ua = navigator.userAgent;
+const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const isAndroid = /Android/i.test(ua);
+const standalone = () => !!AA || matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+if (standalone()) document.documentElement.classList.add('app');
+const rm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- küçük yardımcılar ---------- */
+function hsh(s){ let h = 2166136261; for (const c of String(s)) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; }
+function rastgele(seed){ let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+function karistir(a, r){ for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+const tarihStr = t => new Date(t).toLocaleDateString('tr-TR', {day: 'numeric', month: 'long', year: 'numeric'});
+const kisaTarih = t => { const d = new Date(t); return `${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')}.${d.getFullYear()}`; };
+function toast(html, ms = 3400){
+  let t = $('uytoast'); if (!t){ t = document.createElement('div'); t.id = 'uytoast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
+  t.innerHTML = html; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), ms);
+}
+function kes(s, max){ s = String(s || '').trim(); if (s.length <= max) return s; const c = s.slice(0, max); const i = Math.max(c.lastIndexOf('. '), c.lastIndexOf('! '), c.lastIndexOf('? ')); return i > max * 0.45 ? c.slice(0, i + 1) : c.replace(/\s+\S*$/, '') + '…'; }
+
+/* ---------- pasaport (cihazda) ---------- */
+const PK = 'atlas-pasaport';
+const bos = () => ({v: 1, damga: {}, okudum: {}, okuyacagim: {}, yuruyus: [], oyun: {en: 0, oynanan: 0, tam: 0}, ses: false});
+function oku(){ try { const o = JSON.parse(localStorage.getItem(PK) || 'null'); if (o && o.v === 1) return Object.assign(bos(), o); } catch (e) {} return bos(); }
+let PS = oku();
+function yaz(){ try { localStorage.setItem(PK, JSON.stringify(PS)); } catch (e) {} }
+const damgali = id => !!PS.damga[id];
+function damgala(id, oto){
+  if (!D.G[id] || id === 'kurgusal') return false;
+  if (PS.damga[id]) return false;
+  const once = rozetler().filter(r => r.var).map(r => r.k);
+  PS.damga[id] = {t: Date.now(), oto: !!oto}; yaz();
+  const yeni = rozetler().filter(r => r.var && !once.includes(r.k));
+  if (yeni.length) setTimeout(() => toast(`<b>Yeni rozet:</b> ${esc(yeni.map(r => r.ad).join(', '))} · <a href="#pasaport">Pasaportuna bak</a>`, 5200), oto ? 2600 : 900);
+  drawMarks();
+  return true;
+}
+function damgaSil(id){ delete PS.damga[id]; yaz(); drawMarks(); }
+const damgaListesi = () => Object.entries(PS.damga).filter(([id]) => D.G[id]).sort((a, b) => b[1].t - a[1].t);
+
+/* ---------- bölgeler ---------- */
+const ASYA = new Set(['Kadıköy', 'Üsküdar', 'Beykoz', 'Ataşehir', 'Maltepe', 'Kartal', 'Pendik', 'Tuzla', 'Ümraniye', 'Çekmeköy', 'Sancaktepe', 'Sultanbeyli', 'Şile']);
+const ADA = {kinali: 'Kınalıada', burgaz: 'Burgazada', heybeli: 'Heybeliada', buyukada: 'Büyükada'};
+function adaOf(ll){ let b = null, bd = 1e12; for (const k in ADA){ const d = mesafe(ll, PIER[k]); if (d < bd){ bd = d; b = k; } } return b; }
+function yaka(g){ const ll = g.mek[0].ll; if (g.ilce === 'Adalar' || (ll && ll[0] < 40.925 && ll[1] > 29.03 && ll[1] < 29.16)) return 'ada-' + adaOf(ll); return ASYA.has(g.ilce) ? 'asya' : 'avrupa'; }
+const BOGAZ = new Set(BOLGE[0][2]);
+const bogazda = g => BOGAZ.has(norm(g.ad).replace(/[^a-z]/g, '')) || g.mek.some(m => BOGAZ.has(norm(kisa(m.ad)).replace(/[^a-z]/g, '')));
+const bagIl = (g, re) => g.bag.some(b => re.test(norm(b.il)));
+const bagTur = (g, re) => g.mek.some(m => re.test(norm(m.tur + ' ' + m.ad)));
+
+/* ---------- rozetler ---------- */
+function rozetler(){
+  const ds = damgaListesi().map(([id, o]) => ({g: D.G[id], o}));
+  const say = f => ds.filter(x => f(x.g, x.o)).length;
+  const okud = Object.keys(PS.okudum).filter(id => D.E[id]);
+  const rotaBitti = Object.values(D.R || {}).filter(r => r.dur.filter(d => d.g.id !== 'kurgusal').length >= 2 && r.dur.every(d => d.g.id === 'kurgusal' || damgali(d.g.id)));
+  const sayfa = okud.filter(id => D.E[id].bag.some(b => damgali(b.m.g.id)));
+  const L = [
+    {k: 'ilk', ad: 'İlk damga', acik: 'Bir edebî yere gittin ve damgaladın.', n: ds.length, h: 1},
+    {k: 'flaneur', ad: 'Flâneur', acik: 'On farklı edebî yerde bulundun.', n: ds.length, h: 10},
+    {k: 'hafiza', ad: 'Şehrin hafızası', acik: 'Elli edebî yer damgaladın.', n: ds.length, h: 50},
+    {k: 'suric', ad: 'Suriçi gezgini', acik: 'Tarihî yarımadada beş yer.', n: say(g => g.ilce === 'Fatih'), h: 5},
+    {k: 'beyoglu', ad: 'Pera müdavimi', acik: 'Beyoğlu’nda beş yer.', n: say(g => g.ilce === 'Beyoğlu'), h: 5},
+    {k: 'bogaz', ad: 'Boğaz yolcusu', acik: 'Boğaz kıyısında beş yer.', n: say(g => bogazda(g)), h: 5},
+    {k: 'adali', ad: 'Adalı', acik: 'Adalar’da üç yer.', n: say(g => yaka(g).startsWith('ada')), h: 3},
+    {k: 'iki', ad: 'İki yakanın okuru', acik: 'Hem Avrupa hem Anadolu yakasında damgan var.', n: (say(g => yaka(g) === 'avrupa') ? 1 : 0) + (say(g => yaka(g) === 'asya') ? 1 : 0), h: 2},
+    {k: 'kahve', ad: 'Kahve müdavimi', acik: 'Yazarların buluştuğu üç kahve, meyhane ya da pastanede bulundun.', n: say(g => g.bag.some(b => b.kat === 'bulusma') || bagTur(g, /kahve|meyhane|pastane|gazino/)), h: 3},
+    {k: 'mezar', ad: 'Mezar taşı okuru', acik: 'Üç yazarın mezarını ziyaret ettin.', n: say(g => bagIl(g, /mezar/)), h: 3},
+    {k: 'gece', ad: 'Gece yürüyüşçüsü', acik: 'Gece on ile sabah beş arasında bir damga.', n: say((g, o) => { const h = new Date(o.t).getHours(); return h >= 22 || h < 5; }), h: 1},
+    {k: 'rota', ad: 'Rota bitirici', acik: 'Bir rotanın bütün duraklarını damgaladın.', n: rotaBitti.length, h: 1},
+    {k: 'kurt', ad: 'Kitap kurdu', acik: 'Atlastaki beş kitabı okudun.', n: okud.length, h: 5},
+    {k: 'sahaf', ad: 'Sahaf', acik: 'Atlastaki yirmi kitabı okudun.', n: okud.length, h: 20},
+    {k: 'sayfa', ad: 'Sayfadan sokağa', acik: 'Okuduğun bir kitabın geçtiği yere gittin.', n: sayfa.length, h: 1},
+    {k: 'bilge', ad: 'Kim Nerede ustası', acik: '“Kim nerede?” oyununda on soruda on.', n: PS.oyun.tam ? 1 : 0, h: 1}
+  ];
+  L.forEach(r => r.var = r.n >= r.h);
+  return L;
+}
+
+/* ---------- metinler ---------- */
+function ozet(g, max = 700){
+  const m = g.mek.filter(m => m.defter).sort((a, b) => b.bag.length - a.bag.length)[0];
+  if (m) return kes(m.defter, max);
+  const iyi = g.bag.filter(b => b.acik && !b.grup).sort((a, b) => (a.v.c === 'v-ok' ? 0 : a.v.c === 'v-part' ? 1 : 2) - (b.v.c === 'v-ok' ? 0 : b.v.c === 'v-part' ? 1 : 2));
+  const s = iyi.slice(0, 3).map(b => (b.yazar ? b.yazar + (b.e ? ', ' + b.e.ad : '') + ': ' : '') + b.acik.replace(/\s*$/, '').replace(/([^.!?…])$/, '$1.')).join(' ');
+  return kes(s, max);
+}
+function kimler(g, max = 6){ const s = []; const seen = new Set(); for (const b of g.bag){ if (b.ys && !seen.has(b.ys)){ seen.add(b.ys); s.push(b); } } return s.slice(0, max); }
+function metinYer(g){ const k = kimler(g, 5).map(b => b.yazar); return `${g.ad}. ${ozet(g, 1400)}${k.length && g.mek.some(m => m.defter) ? ' Burada izini sürdüklerimiz: ' + k.join(', ') + '.' : ''}`; }
+function metinEser(e){
+  const gs = [...new Set(e.bag.map(b => b.m.g))].filter(g => g.id !== 'kurgusal');
+  const bs = e.bag.filter(b => b.acik).slice(0, 4).map(b => `${kisa(b.m.ad)}: ${b.acik.replace(/([^.!?…])$/, '$1.')}`);
+  return `${e.ad}${e.yazar ? ', ' + e.yazar : ''}. Bu kitap atlasta ${gs.length} yerle bağlı. ${bs.join(' ')}`;
+}
+function metinRota(ro){ return `${ro.ad}. ${ro.notu || ''} ` + ro.dur.map(d => `Durak ${d.no}: ${d.m.ad}. ${d.not || ''}`).join(' '); }
+function metinYur(w){ return `${w.ad}. ` + w.dur.map(d => `Durak ${d.no}: ${d.g.ad}. ${ozet(d.g, 600)}`).join(' '); }
+
+/* ---------- sesli okuma ---------- */
+let konusuyor = false, sesBtn = null, trSes = null, sesNo = 0;
+function sesleriBul(){ if (!('speechSynthesis' in window)) return; const v = speechSynthesis.getVoices(); trSes = v.find(x => /^tr(-|_|$)/i.test(x.lang)) || null; }
+if ('speechSynthesis' in window){ sesleriBul(); speechSynthesis.addEventListener && speechSynthesis.addEventListener('voiceschanged', sesleriBul); }
+function sesDugme(){ document.querySelectorAll('[data-uy^="dinle"]').forEach(b => { const on = konusuyor && b === sesBtn; b.setAttribute('aria-pressed', String(on)); const l = b.querySelector('.l'); if (l) l.textContent = on ? 'Durdur' : (b.dataset.etiket || 'Dinle'); }); }
+window.atlasSesBitti = tok => { if (tok !== undefined && tok !== sesNo) return; konusuyor = false; sesBtn = null; sesDugme(); };
+function sesli(metin, btn){
+  sus(true);
+  metin = String(metin).replace(/\s+/g, ' ').trim(); if (!metin) return;
+  sesBtn = btn || null; const tok = ++sesNo;
+  if (AA && AA.speak){ try { AA.speak(metin); konusuyor = true; sesDugme(); return; } catch (e) {} }
+  if (!('speechSynthesis' in window)){ toast('Bu tarayıcı sesli okumayı desteklemiyor.'); return; }
+  if (!trSes) sesleriBul();
+  const par = []; for (const c of metin.match(/[^.!?…;]+[.!?…;]*/g) || [metin]){ const l = par[par.length - 1]; if (l && (l + c).length < 200) par[par.length - 1] = l + c; else par.push(c); }
+  par.forEach((p, i) => { const u = new SpeechSynthesisUtterance(p.trim()); u.lang = 'tr-TR'; if (trSes) u.voice = trSes; u.rate = 0.96; if (i === par.length - 1){ u.onend = () => window.atlasSesBitti(tok); u.onerror = () => window.atlasSesBitti(tok); } speechSynthesis.speak(u); });
+  konusuyor = true; sesDugme();
+  if (!trSes && !sesli.uyarildi){ sesli.uyarildi = true; toast('Bu cihazda Türkçe ses bulunamadı; okuma başka bir sesle yapılabilir. Telefonun ayarlarından Türkçe konuşma sesi indirebilirsin.', 6000); }
+}
+function sus(sessiz){ if (AA && AA.stopSpeaking){ try { AA.stopSpeaking(); } catch (e) {} } if ('speechSynthesis' in window) speechSynthesis.cancel(); konusuyor = false; if (!sessiz){ sesBtn = null; } sesDugme(); }
+
+/* ---------- paylaşım ---------- */
+async function linkPaylas(url, baslik){
+  const metin = baslik ? baslik + ' · İstanbul Edebiyat Atlası' : 'İstanbul Edebiyat Atlası';
+  if (AA && AA.shareText){ AA.shareText(metin, url); return; }
+  if (navigator.share){ try { await navigator.share({title: metin, url}); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+  try { await navigator.clipboard.writeText(url); toast('Bağlantı kopyalandı.'); } catch (e) { prompt('Bağlantıyı kopyala:', url); }
+}
+const buUrl = h => SITE + (h ? '#' + h : '');
+
+/* ---------- kart (Instagram için görsel) ---------- */
+let fontSoz = null;
+function fontlar(){ if (!fontSoz) fontSoz = Promise.all(['700 80px Caveat', '700 30px "Courier Prime"', '400 30px Figtree', '700 30px Figtree'].map(f => document.fonts ? document.fonts.load(f).catch(() => null) : null)).then(() => null); return Promise.race([fontSoz, new Promise(r => setTimeout(r, 2500))]); }
+let landP = null;
+function sar(x, metin, w, maxS){ const kel = String(metin).split(/\s+/); const L = []; let s = ''; for (const k of kel){ const t = s ? s + ' ' + k : k; if (x.measureText(t).width > w && s){ L.push(s); s = k; if (L.length === maxS) break; } else s = t; } if (L.length < maxS && s) L.push(s); if (L.length === maxS && kel.join(' ') !== L.join(' ')){ let l = L[maxS - 1]; while (l && x.measureText(l + '…').width > w) l = l.replace(/\s*\S+$/, ''); L[maxS - 1] = l + '…'; } return L; }
+function kagit(x, W0, H0, renk){ x.fillStyle = renk; x.fillRect(0, 0, W0, H0); const r = rastgele(7); for (let i = 0; i < 5200; i++){ x.fillStyle = `rgba(${r() < .5 ? '90,62,30' : '255,255,255'},${(r() * 0.09).toFixed(3)})`; x.fillRect(r() * W0, r() * H0, 1 + r() * 2.5, 1 + r() * 2.5); } }
+function haritaPanel(x, X, Y, PW, PH, noktalar, opt = {}){
+  // noktalar: [{g, no?, on?}] ; çerçeve noktalara göre
+  const xs = noktalar.map(o => o.g.x), ys = noktalar.map(o => o.g.y);
+  let cx = xs.length ? (Math.min(...xs) + Math.max(...xs)) / 2 : 520, cy = ys.length ? (Math.min(...ys) + Math.max(...ys)) / 2 : 300;
+  let bw = xs.length ? Math.max(opt.min || 150, (Math.max(...xs) - Math.min(...xs)) * 1.35 + 40, ((Math.max(...ys) - Math.min(...ys)) * 1.35 + 40) * PW / PH) : 700;
+  bw = Math.min(bw, 1100);
+  const s = PW / bw, bh = PH / s, bx = cx - bw / 2, by = cy - bh / 2;
+  x.save();
+  const rr = 30; x.beginPath(); x.roundRect ? x.roundRect(X, Y, PW, PH, rr) : x.rect(X, Y, PW, PH); x.clip();
+  x.fillStyle = '#7fa6c9'; x.fillRect(X, Y, PW, PH);
+  const r = rastgele(3); for (let i = 0; i < 2600; i++){ x.fillStyle = `rgba(255,255,255,${(r() * .08).toFixed(3)})`; x.fillRect(X + r() * PW, Y + r() * PH, 2, 2); }
+  x.translate(X, Y); x.scale(s, s); x.translate(-bx, -by);
+  if (!landP) landP = new Path2D(LAND);
+  x.save(); x.translate(-3 / s * 2, -2 / s * 2); x.fillStyle = '#f2ead8'; x.strokeStyle = '#f2ead8'; x.lineWidth = 9 / s; x.lineJoin = 'round'; x.stroke(landP); x.fill(landP); x.restore();
+  x.save(); x.shadowColor = 'rgba(59,42,20,.35)'; x.shadowBlur = 10; x.shadowOffsetX = 3; x.shadowOffsetY = 4; x.fillStyle = '#c69d6b'; x.fill(landP); x.restore();
+  if (opt.cizgi && noktalar.length > 1){
+    x.lineJoin = 'round'; x.lineCap = 'round';
+    x.beginPath(); noktalar.forEach((o, i) => i ? x.lineTo(o.g.x, o.g.y) : x.moveTo(o.g.x, o.g.y));
+    x.strokeStyle = 'rgba(255,253,246,.9)'; x.lineWidth = 11 / s; x.stroke();
+    x.setLineDash([16 / s, 11 / s]); x.strokeStyle = '#d6452f'; x.lineWidth = 5 / s; x.stroke(); x.setLineDash([]);
+  }
+  const cs = ['#e8b931', '#d6452f', '#2a9d8f', '#f2ead8'];
+  for (const o of noktalar){
+    const R = (o.on ? 20 : o.no ? 19 : 12) / s;
+    x.beginPath(); x.arc(o.g.x, o.g.y, R, 0, Math.PI * 2); x.fillStyle = o.on ? '#1b1f2a' : o.no ? '#d6452f' : cs[o.g.id.length % 4]; x.fill(); x.lineWidth = 5 / s; x.strokeStyle = '#fff'; x.stroke();
+    if (o.no){ x.fillStyle = '#fff'; x.font = `700 ${22 / s}px Figtree, sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(String(o.no), o.g.x, o.g.y + 1 / s); }
+  }
+  x.restore();
+  // etiket şeridi
+  if (opt.etiket){
+    const g = noktalar[0].g; const px = X + (g.x - bx) * s, py = Y + (g.y - by) * s;
+    x.save(); x.font = '700 34px "Courier Prime", monospace'; const t = opt.etiket.toLocaleUpperCase('tr'); const tw = Math.min(x.measureText(t).width, PW - 120);
+    let lx = px + 34, ly = py - 30; if (lx + tw + 40 > X + PW - 20) lx = px - 34 - tw - 40; lx = Math.max(X + 20, lx); ly = Math.min(Math.max(Y + 24, ly), Y + PH - 80);
+    x.translate(lx, ly); x.rotate(-0.045); x.fillStyle = '#fffdf6'; x.shadowColor = 'rgba(0,0,0,.25)'; x.shadowBlur = 6; x.shadowOffsetY = 3; x.fillRect(0, 0, tw + 40, 56); x.shadowColor = 'transparent';
+    x.strokeStyle = '#d8cdb6'; x.lineWidth = 2; x.strokeRect(0, 0, tw + 40, 56); x.fillStyle = '#1b1f2a'; x.textBaseline = 'middle'; x.fillText(t, 20, 30, tw); x.restore();
+  }
+  // bant
+  x.save(); x.fillStyle = 'rgba(246,225,160,.78)'; x.translate(X + 30, Y - 6); x.rotate(-0.28); x.fillRect(-20, -14, 170, 44); x.restore();
+  x.save(); x.fillStyle = 'rgba(246,225,160,.78)'; x.translate(X + PW - 150, Y - 18); x.rotate(0.26); x.fillRect(0, 0, 170, 44); x.restore();
+}
+function kartCiz(o){
+  // o: {ust, baslik, alt, metin, kimler, noktalar, cizgi, etiket, rozetler}
+  const Wc = 1080, Hc = 1350; const c = document.createElement('canvas'); c.width = Wc; c.height = Hc; const x = c.getContext('2d');
+  kagit(x, Wc, Hc, '#efe6d2');
+  const PH = o.harita === false ? 0 : (o.kisa ? 520 : 600);
+  if (PH) haritaPanel(x, 60, 64, 960, PH, o.noktalar || [], {cizgi: o.cizgi, etiket: o.etiket, min: o.min});
+  let y = PH ? 64 + PH + 66 : 120;
+  x.fillStyle = '#8a5d00'; x.font = '700 26px "Courier Prime", monospace'; x.textBaseline = 'alphabetic'; x.textAlign = 'left';
+  x.fillText((o.ust || 'İSTANBUL EDEBİYAT ATLASI').toLocaleUpperCase('tr'), 64, y); y += 22;
+  x.fillStyle = '#1b1f2a'; x.font = '700 92px Caveat, cursive';
+  for (const l of sar(x, o.baslik, 950, 2)){ y += 86; x.fillText(l, 60, y); }
+  if (o.alt){ y += 48; x.font = '600 30px Figtree, sans-serif'; x.fillStyle = '#575c66'; x.fillText(sar(x, o.alt, 950, 1)[0], 64, y); }
+  const altSinir = Hc - 150;
+  if (o.buyuk){ y += 30; const bw = 950 / o.buyuk.length; o.buyuk.forEach(([n0, t], i) => { x.fillStyle = '#1b1f2a'; x.font = '700 96px Caveat, cursive'; x.fillText(String(n0), 64 + i * bw, y + 86); x.font = '600 28px Figtree, sans-serif'; x.fillStyle = '#575c66'; x.fillText(t, 66 + i * bw, y + 124); }); y += 150; }
+  if (o.metin){ y += 24; x.font = '400 33px Figtree, sans-serif'; x.fillStyle = '#23262c'; const ks = o.kimler ? 1 : 0; const sat = Math.max(1, Math.floor((altSinir - y - (ks ? 70 : 10)) / 47)); for (const l of sar(x, o.metin, 950, sat)){ y += 47; x.fillText(l, 64, y); } }
+  if (o.kimler){ y += 58; x.font = '700 30px Figtree, sans-serif'; x.fillStyle = '#2443b5'; x.fillText(sar(x, o.kimler, 950, 1)[0], 64, Math.min(y, altSinir)); }
+  // alt bant
+  x.fillStyle = '#1e2c74'; x.fillRect(0, Hc - 118, Wc, 118);
+  x.fillStyle = '#f6f3ea'; x.font = '700 54px Caveat, cursive'; x.fillText('İstanbul Edebiyat Atlası', 56, Hc - 50);
+  x.font = '600 24px Figtree, sans-serif'; x.fillStyle = '#f6c945'; x.textAlign = 'right'; x.fillText(o.cta || 'Sen de kitapların izinde yürü', Wc - 56, Hc - 70); x.fillStyle = '#d9dcf0'; x.font = '400 21px Figtree, sans-serif'; x.fillText('izzetfiratorfa.github.io/istanbul-edebiyat-atlasi', Wc - 56, Hc - 38); x.textAlign = 'left';
+  return c;
+}
+async function kart(tur, arg){
+  toast('Kart hazırlanıyor…', 1800);
+  await fontlar();
+  let o, ad = 'atlas', baglanti = '';
+  if (tur === 'yer'){ const g = D.G[arg]; if (!g) return; const k = kimler(g, 5).map(b => b.yazar);
+    o = {baslik: g.ad, alt: [g.ilce, damgali(g.id) ? 'Buradaydım · ' + kisaTarih(PS.damga[g.id].t) : n(g.bag.length, 'edebî iz')].filter(Boolean).join(' · '), metin: ozet(g, 900), kimler: k.length ? k.join(' · ') : '', noktalar: [{g, on: true}], etiket: g.ad, min: 190};
+    ad = 'atlas-' + g.id; baglanti = 'yer-' + g.id; }
+  else if (tur === 'eser'){ const e = D.E[arg]; if (!e) return; const gs = izSirasi([...new Set(e.bag.map(b => b.m.g.id))]) || [...new Set(e.bag.map(b => b.m.g.id))];
+    const ok = PS.okudum[e.id];
+    o = {ust: 'Bu kitabın İstanbul’u', baslik: e.ad, alt: [e.yazar, e.yil, n(gs.filter(id => id !== 'kurgusal').length, 'yer')].filter(Boolean).join(' · ') + (ok ? ' · okudum' : ''), metin: e.bag.filter(b => b.acik).slice(0, 3).map(b => kisa(b.m.ad) + ': ' + b.acik).join('  ·  '), noktalar: gs.filter(id => id !== 'kurgusal').map(id => ({g: D.G[id]})), cizgi: true};
+    ad = 'atlas-' + e.id; baglanti = 'eser-' + e.id; }
+  else if (tur === 'yazar'){ const y = D.Y[arg]; if (!y) return; const gs = [...new Set(y.bag.map(b => b.m.g.id))].filter(id => id !== 'kurgusal'); const sira = gs.length <= 40 ? (izSirasi(gs) || gs) : gs;
+    o = {ust: 'Bir yazarın İstanbul’u', baslik: y.ad, alt: [ZY[y.s] && ZY[y.s].d ? zOmur(ZY[y.s]) : '', n(gs.length, 'yer'), n(y.bag.length, 'bağlantı')].filter(Boolean).join(' · '), metin: y.bag.filter(b => b.acik).slice(0, 3).map(b => kisa(b.m.ad) + ': ' + b.acik).join('  ·  '), noktalar: sira.map(id => ({g: D.G[id]})), cizgi: sira.length <= 40};
+    ad = 'atlas-' + y.s; baglanti = 'yazar-' + y.s; }
+  else if (tur === 'rota'){ const ro = D.R[arg]; if (!ro) return; const gs = ro.dur.filter(d => d.g.id !== 'kurgusal');
+    o = {ust: RTUR[ro.tur] || 'Rota', baslik: ro.ad, alt: `${n(ro.dur.length, 'durak')} · kuş uçuşu ${mstr(rotaUzunluk(ro))}`, metin: ro.notu || ro.dur.slice(0, 4).map(d => d.no + '. ' + kisa(d.m.ad)).join('  ·  '), noktalar: gs.map(d => ({g: d.g, no: d.no})), cizgi: true};
+    ad = 'atlas-' + ro.id; baglanti = 'rota-' + ro.id; }
+  else if (tur === 'yur'){ const w = yurObj(arg); if (!w) return;
+    o = {ust: 'Edebî yürüyüşüm', baslik: w.ad, alt: `${n(w.dur.length, 'durak')} · yaklaşık ${mstr(w.km)} · ${w.dk} dakika`, metin: w.dur.map(d => `${d.no}. ${d.g.ad}`).join('   '), kimler: [...new Set(w.dur.flatMap(d => kimler(d.g, 2).map(b => b.yazar)))].slice(0, 6).join(' · '), noktalar: w.dur.map(d => ({g: d.g, no: d.no})), cizgi: true, cta: 'Kendi yürüyüşünü çıkar'};
+    ad = 'atlas-yuruyus'; baglanti = 'yuruyus/' + arg.join(','); }
+  else if (tur === 'pasaport'){ const L = damgaListesi(); const rz = rozetler().filter(r => r.var); const ok = Object.keys(PS.okudum).filter(id => D.E[id]).length;
+    o = {ust: 'Edebî pasaportum', baslik: L.length ? `${L.length} edebî yerde bulundum` : 'Pasaportum henüz boş', buyuk: [[L.length, 'damga'], [rz.length, 'rozet'], [ok, 'kitap okudum']], metin: L.slice(0, 8).map(([id]) => D.G[id].ad).join(' · '), kimler: rz.slice(0, 5).map(r => r.ad).join(' · '), noktalar: L.map(([id]) => ({g: D.G[id]})), kisa: true, min: 260, cta: 'Senin pasaportunda kaç damga var?'};
+    ad = 'atlas-pasaport'; baglanti = 'pasaport'; }
+  else if (tur === 'oyun'){ const s = arg; o = {ust: 'Kim nerede? · edebiyat oyunu', baslik: `${s.d} / ${s.n} bildim`, alt: s.d === s.n ? 'Tam puan. İstanbul’un edebiyat haritası avucumun içinde.' : s.d >= s.n * 0.7 ? 'Şehrin edebî sokaklarını iyi tanıyorum.' : 'Daha çok yürümem lazım.', metin: s.yerler.slice(0, 8).map(g => g.ad).join(' · '), noktalar: s.yerler.map(g => ({g})), kisa: true, min: 300, cta: 'Sen kaç tane bilirsin?'};
+    ad = 'atlas-oyun'; baglanti = 'oyun'; }
+  if (!o) return;
+  const c = kartCiz(o);
+  onizle(c, ad + '.png', o.baslik, buUrl(baglanti));
+}
+function onizle(c, dosya, baslik, url){
+  let m = $('uymodal'); if (m) m.remove();
+  m = document.createElement('div'); m.id = 'uymodal'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', 'Paylaşım kartı');
+  const src = c.toDataURL('image/png');
+  const dosyaOk = !!(navigator.canShare && (() => { try { return navigator.canShare({files: [new File([new Blob()], 'a.png', {type: 'image/png'})]}); } catch (e) { return false; } })());
+  m.innerHTML = `<div class="in"><img src="${src}" alt="${esc(baslik)} kartı"><p class="sub">Instagram gönderisi ya da hikâyesi için hazır (1080×1350).</p><div class="pills">${AA || dosyaOk ? '<button class="btn" data-uy="kartpaylas">Paylaş</button>' : ''}<a class="btn ${AA || dosyaOk ? 'alt' : ''}" href="${src}" download="${esc(dosya)}">Görseli indir</a><button class="btn alt" data-uy="kapat">Kapat</button></div></div>`;
+  document.body.appendChild(m);
+  m._kart = {c, dosya, baslik, url};
+  m.addEventListener('click', e => { if (e.target === m) m.remove(); });
+  const b = m.querySelector('button'); if (b) b.focus();
+}
+async function kartPaylas(){
+  const m = $('uymodal'); if (!m || !m._kart) return; const {c, dosya, baslik, url} = m._kart;
+  if (AA && AA.shareImage){ AA.shareImage(c.toDataURL('image/png').split(',')[1], dosya, `${baslik} · İstanbul Edebiyat Atlası ${url}`); return; }
+  const blob = await new Promise(r => c.toBlob(r, 'image/png'));
+  const f = new File([blob], dosya, {type: 'image/png'});
+  try { await navigator.share({files: [f], title: baslik, text: `${baslik} · İstanbul Edebiyat Atlası ${url}`}); } catch (e) { if (!e || e.name !== 'AbortError') toast('Paylaşım açılamadı; görseli indirip paylaşabilirsin.'); }
+}
+
+/* ---------- yürüyüş üretici ---------- */
+const TEMA = [
+  {k: 'hepsi', ad: 'Her şey', f: () => true},
+  {k: 'roman', ad: 'Romanların içinden', f: b => b.kat === 'eser'},
+  {k: 'ev', ad: 'Yazar evleri', f: b => /yasadigi|kaldigi|dogdugu/.test(norm(b.il))},
+  {k: 'kahve', ad: 'Kahveler, meyhaneler', f: b => b.kat === 'bulusma' || /kahve|meyhane|pastane|gazino|birahane|lokanta/.test(norm(b.m.tur + ' ' + b.m.ad))},
+  {k: 'iz', ad: 'Mezarlar ve müzeler', f: b => /mezar|muze|ani yeri/.test(norm(b.il)) || /mezarlik|muze/.test(norm(b.m.tur))}
+];
+const SURE = [[30, '30 dk'], [60, '1 saat'], [90, '1,5 saat'], [120, '2 saat'], [180, '3 saat']];
+let yBas = 'konum', yDk = 60, yTema = 'hepsi', yDon = 'hepsi', ySon = null;
+const HIZ = 75, KIV = 1.3, BEKLE = 7;   // dakikada 75 m yürüyüş, sokaklar kuş uçuşundan %30 uzun, her durakta 7 dk
+function adaylar(tema, don){
+  const T = TEMA.find(t => t.k === tema) || TEMA[0], Dn = DONEM.find(d => d.k === don && d.a !== null);
+  const out = [];
+  for (const g of Object.values(D.G)){
+    if (g.id === 'kurgusal' || !g.mek[0].ll) continue;
+    let bs = g.bag.filter(b => !b.grup && T.f(b)); if (Dn) bs = bs.filter(b => zAktif(b, Dn.a, Dn.b));
+    if (!bs.length) continue;
+    const kisi = new Set(bs.map(b => b.ys).filter(Boolean)).size;
+    out.push({g, bs, ll: g.mek[0].ll, yk: yaka(g), w: Math.sqrt(bs.length) + kisi * 0.6 + (g.mek.some(m => m.defter) ? 1.6 : 0) + (g.kesin ? 1 : 0)});
+  }
+  return out;
+}
+function uret(basLL, dk, tema, don, tohum){
+  const r = rastgele(tohum);
+  const A = adaylar(tema, don); if (!A.length) return {hata: 'Bu seçimle atlasta yer bulamadım. Temayı ya da dönemi değiştirmeyi dene.'};
+  A.forEach(a => a.d0 = mesafe(basLL, a.ll)); A.sort((a, b) => a.d0 - b.d0);
+  if (A[0].d0 > 5000) return {hata: `Seçtiğin başlangıca en yakın uygun yer ${mstr(A[0].d0)} uzakta (${A[0].g.ad}). Başlangıç olarak bir semt seç ya da temayı genişlet.`, en: A[0].g};
+  const yk = A[0].yk; let butce = dk, cur = basLL; const sec = [], kul = new Set(), adlar = new Set();
+  while (sec.length < 10){
+    let best = null, bs = -1;
+    for (const a of A){
+      if (a.yk !== yk || kul.has(a.g.id) || adlar.has(a.g.ad)) continue;
+      const d = mesafe(cur, a.ll) * KIV, mal = d / HIZ + BEKLE;
+      if (mal > butce) continue;
+      if (!sec.length && a.d0 > 1600) continue;
+      const s = a.w / Math.pow(d + 220, 1.15) * (0.55 + r() * 0.9);
+      if (s > bs){ bs = s; best = {a, d, mal}; }
+    }
+    if (!best) break;
+    sec.push(best); kul.add(best.a.g.id); adlar.add(best.a.g.ad); butce -= best.mal; cur = best.a.ll;
+  }
+  if (sec.length < 2) return {hata: sec.length ? 'Bu süreye yalnızca tek bir durak sığdı. Süreyi uzatmayı ya da başka bir başlangıç seçmeyi dene.' : 'Bu süreye bir durak sığmadı. Süreyi uzat.'};
+  return {ids: sec.map(s => s.a.g.id)};
+}
+function yurObj(ids){
+  const gs = (ids || []).map(id => D.G[id]).filter(g => g && g.id !== 'kurgusal');
+  if (gs.length < 1) return null;
+  let km = 0; const dur = gs.map((g, i) => { const d = i ? mesafe(gs[i - 1].mek[0].ll, g.mek[0].ll) * KIV : 0; km += d; return {g, m: g.mek.find(m => m.defter) || g.mek[0], no: i + 1, ul: 'yürüyüş', zaman: '', not: '', kaynak: '', d}; });
+  const semtler = [...new Set(gs.map(g => g.ilce).filter(x => x && x !== '—'))];
+  return {id: 'yuruyus', ad: gs.length > 1 ? `${gs[0].ad} – ${gs[gs.length - 1].ad} yürüyüşü` : gs[0].ad, tur: 'gündelik', dur, km, dk: Math.round(km / HIZ + BEKLE * dur.length), semtler, ids: gs.map(g => g.id)};
+}
+function pYuruyusForm(){
+  const gs = Object.values(D.G).filter(g => g.id !== 'kurgusal' && g.bag.length >= 3).sort((a, b) => cmpTr(a.ad, b.ad));
+  const gec = PS.yuruyus.slice(0, 6);
+  return `<h1>Bana bir yürüyüş çıkar</h1>
+  <p>Nereden başlayacağını, ne kadar vaktin olduğunu ve neyin peşinde olduğunu seç; atlas sana kitapların izinde bir yol çizsin. Her seferinde başka bir yol çıkar.</p>
+  <div class="uyform">
+    <h3>Nereden?</h3>
+    <div class="pills"><button data-uy="ybas" data-v="konum" aria-pressed="${yBas === 'konum'}">Bulunduğum yer</button></div>
+    <select id="ybas" aria-label="Başlangıç semti"><option value="">…ya da bir yer seç</option>${gs.map(g => `<option value="${esc(g.id)}"${yBas === g.id ? ' selected' : ''}>${esc(g.ad)}${g.ilce && g.ilce !== g.ad ? ' · ' + esc(g.ilce) : ''}</option>`).join('')}</select>
+    <h3>Ne kadar vaktin var?</h3>
+    <div class="pills">${SURE.map(([v, t]) => `<button data-uy="ydk" data-v="${v}" aria-pressed="${yDk === v}">${t}</button>`).join('')}</div>
+    <h3>Neyin peşindesin?</h3>
+    <div class="pills">${TEMA.map(t => `<button data-uy="ytema" data-v="${t.k}" aria-pressed="${yTema === t.k}">${esc(t.ad)}</button>`).join('')}</div>
+    <h3>Hangi zamanın İstanbul’u?</h3>
+    <select id="ydon" aria-label="Dönem">${DONEM.filter(d => d.k !== 'p1940').map(d => `<option value="${d.k}"${yDon === d.k ? ' selected' : ''}>${esc(d.ad)}${d.alt ? ' · ' + esc(d.alt) : ''}</option>`).join('')}</select>
+    <p><button class="btn" data-uy="ycikar">Yürüyüşü çıkar</button></p>
+    <p class="sub" id="ydurum" aria-live="polite"></p>
+  </div>
+  <p class="sub">Süre; durak başına yedi dakika ve sokakların kuş uçuşundan biraz uzun olduğu hesabıyla tahmin edilir. Yürüyüş, başladığın yakada kalır; vapurla karşıya geçmeyi hazır <a href="#rotalar">Rotalar</a>’da bulursun.</p>
+  ${gec.length ? `<h2>Son yürüyüşlerin</h2>${gec.map(w => { const o = yurObj(w.ids); return o ? `<a class="rkart" href="#yuruyus/${esc(w.ids.join(','))}"><b>${esc(o.ad)}</b><small>${tarihStr(w.t)} · ${n(o.dur.length, 'durak')} · yaklaşık ${o.dk} dk</small></a>` : ''; }).join('')}` : ''}`;
+}
+function pYuruyus(ids){
+  const w = yurObj(ids); if (!w) return p404();
+  const yon = ySon && ySon.ids.join(',') === w.ids.join(',');
+  return `<div class="crumb"><a href="#yuruyus">Yürüyüş çıkar</a></div><h1>${esc(w.ad)}</h1>
+  <p class="sub">${n(w.dur.length, 'durak')} · yürüyerek yaklaşık ${mstr(w.km)} · duraklarla birlikte ${w.dk} dakika${w.semtler.length ? ' · ' + esc(w.semtler.join(', ')) : ''}</p>
+  <div class="uybar"><button class="btn" data-uy="ymbasla" data-ids="${esc(w.ids.join(','))}">Yürüyüşe başla</button>${dinleBtn('yur:' + w.ids.join(','), 'Hepsini dinle')}<button class="btn alt" data-uy="kart" data-t="yur" data-a="${esc(w.ids.join(','))}">Kart olarak paylaş</button><button class="btn alt" data-uy="link" data-h="yuruyus/${esc(w.ids.join(','))}" data-b="${esc(w.ad)}">Bağlantıyı gönder</button>${yon ? '<button class="btn alt" data-uy="ybaska">Başka bir yol</button>' : ''}</div>
+  <p class="sub">Yürüyüşe başlayınca telefonun konumunu izlerim; bir durağa vardığında notu açar, istersen sesli okur ve pasaportunu damgalarım. Konumun hiçbir yere gönderilmez.</p>${tomap}
+  <ol class="durak">${w.dur.map((d, i) => { const k = kimler(d.g, 6); return `<li><span class="no">${d.no}</span>${i ? `<p class="gel">${Math.max(1, Math.round(d.d / HIZ))} dk yürü · ${mstr(d.d)}</p>` : ''}<h3><a href="#yer-${esc(d.g.id)}">${esc(d.g.ad)}</a>${damgali(d.g.id) ? ' <span class="uyok" title="Damgalı">damgalı</span>' : ''}</h3><p>${esc(ozet(d.g, 520))}</p>${k.length ? `<div class="kim">${k.map(b => `<a href="#yazar-${esc(b.ys)}">${esc(b.yazar)}</a>`).join('')}</div>` : ''}<div class="uymini">${dinleBtn('yer:' + d.g.id)}</div></li>`; }).join('')}</ol>
+  <p class="sub">Notlar atlasın kendi kayıtlarından gelir; her bilginin kaynağı yer sayfasında yazar.</p>`;
+}
+function yurCikar(){
+  const st = $('ydurum');
+  const go = ll => {
+    const r = uret(ll, yDk, yTema, yDon, (Date.now() ^ hsh(String(Math.random()))) >>> 0);
+    if (r.hata){ if (st) st.textContent = r.hata; return; }
+    ySon = {ll, dk: yDk, tema: yTema, don: yDon, ids: r.ids};
+    PS.yuruyus = [{ids: r.ids, t: Date.now()}, ...PS.yuruyus.filter(w => w.ids.join(',') !== r.ids.join(','))].slice(0, 10); yaz();
+    location.hash = 'yuruyus/' + r.ids.join(',');
+  };
+  if (yBas === 'konum'){
+    if (!navigator.geolocation){ if (st) st.textContent = 'Bu tarayıcı konum vermiyor; listeden bir yer seç.'; return; }
+    if (st) st.textContent = 'Konumun bekleniyor…';
+    navigator.geolocation.getCurrentPosition(p => { ben = [p.coords.latitude, p.coords.longitude]; go(ben); },
+      e => { if (st) st.textContent = e.code === 1 ? 'Konum izni verilmedi. Listeden bir başlangıç yeri seçebilirsin.' : 'Konum alınamadı. Listeden bir başlangıç yeri seç.'; }, {enableHighAccuracy: true, timeout: 15000, maximumAge: 60000});
+  } else { const g = D.G[yBas]; if (g) go(g.mek[0].ll); }
+}
+function yurBaska(){ if (!ySon) return; const r = uret(ySon.ll, ySon.dk, ySon.tema, ySon.don, (Date.now() * 7919) >>> 0); if (r.ids){ ySon.ids = r.ids; PS.yuruyus = [{ids: r.ids, t: Date.now()}, ...PS.yuruyus].slice(0, 10); yaz(); location.hash = 'yuruyus/' + r.ids.join(','); } }
+
+/* ---------- yürüyüş modu (konumla) ---------- */
+let YM = null;
+const YON = ['kuzeyde', 'kuzeydoğuda', 'doğuda', 'güneydoğuda', 'güneyde', 'güneybatıda', 'batıda', 'kuzeybatıda'];
+function yon(a, b){ const r = Math.PI / 180, y = Math.sin((b[1] - a[1]) * r) * Math.cos(b[0] * r), x = Math.cos(a[0] * r) * Math.sin(b[0] * r) - Math.sin(a[0] * r) * Math.cos(b[0] * r) * Math.cos((b[1] - a[1]) * r); const br = (Math.atan2(y, x) / r + 360) % 360; return YON[Math.round(br / 45) % 8]; }
+const varisR = g => g.kesin ? 80 : 320;
+async function uyaniK(on){
+  if (AA && AA.keepScreenOn){ try { AA.keepScreenOn(!!on); } catch (e) {} }
+  try { if (on && 'wakeLock' in navigator){ if (!YM || YM.wl) return; YM.wl = await navigator.wakeLock.request('screen'); YM.wl.addEventListener('release', () => { if (YM) YM.wl = null; }); } else if (!on && YM && YM.wl){ YM.wl.release(); YM.wl = null; } } catch (e) {}
+}
+document.addEventListener('visibilitychange', () => { if (YM && document.visibilityState === 'visible') uyaniK(true); });
+function ymBasla(ids, ad){
+  ymBitir(true);
+  if (!navigator.geolocation){ toast('Bu tarayıcı konum vermiyor; yürüyüş modu çalışamaz.'); return; }
+  YM = {hedef: ids && ids.length ? ids.filter(id => D.G[id]) : null, i: 0, ad: ad || '', duyulan: new Set(), son: null, varis: null, acik: true, t0: Date.now(), ilk: true};
+  ymCiz();
+  YM.w = navigator.geolocation.watchPosition(ymKonum, e => { if (!YM) return; YM.hata = e.code === 1 ? 'Konum izni verilmedi. Tarayıcının adres çubuğundaki konum ayarından izin verebilirsin.' : 'Konum alınamıyor; açık havada biraz bekle.'; ymCiz(); }, {enableHighAccuracy: true, maximumAge: 5000, timeout: 30000});
+  uyaniK(true);
+}
+function ymBitir(sessiz){
+  if (!YM) return; try { navigator.geolocation.clearWatch(YM.w); } catch (e) {}
+  uyaniK(false); const o = YM; YM = null; const el = $('ym'); if (el) el.remove(); document.documentElement.classList.remove('ymacik');
+  if (!sessiz){ const ds = Object.values(PS.damga).filter(d => d.t >= o.t0).length; toast(ds ? `Yürüyüş bitti. Bu yürüyüşte ${n(ds, 'damga')} topladın. <a href="#pasaport">Pasaportun</a>` : 'Yürüyüş modu kapandı.', 5000); }
+}
+let ymCizT = 0;
+function ymKonum(p){
+  if (!YM) return; YM.hata = ''; ben = [p.coords.latitude, p.coords.longitude]; YM.son = ben; YM.dogruluk = p.coords.accuracy;
+  const now = Date.now(); if (now - ymCizT > 1500){ ymCizT = now; drawMarks(); }
+  if (YM.hedef){
+    const g = D.G[YM.hedef[YM.i]];
+    if (g && !YM.varis && mesafe(ben, g.mek[0].ll) <= varisR(g) + Math.min(60, (p.coords.accuracy || 0) / 2)) ymVar(g);
+    if (YM.ilk){ YM.ilk = false; const [bx, by] = P(ben[0], ben[1]); setVB(clamp({x: bx - 95, y: by - 95 * ch / cw, w: 190, h: 190 * ch / cw}), true); }
+  } else {
+    let best = null, bd = 1e12;
+    for (const g of Object.values(D.G)){ if (g.id === 'kurgusal' || YM.duyulan.has(g.id)) continue; const d = mesafe(ben, g.mek[0].ll); if (d <= varisR(g) && d < bd){ bd = d; best = g; } }
+    if (best && (!YM.varis || YM.varis.id !== best.id)){ YM.duyulan.add(best.id); ymVar(best); }
+  }
+  ymCiz();
+}
+function ymVar(g){
+  YM.varis = g; const ilk = damgala(g.id, true);
+  try { navigator.vibrate && navigator.vibrate([90, 60, 90]); } catch (e) {}
+  if (AA && AA.vibrate){ try { AA.vibrate(160); } catch (e) {} }
+  if (PS.ses) sesli(metinYer(g));
+  YM.yeniDamga = ilk;
+}
+function ymIleri(){ if (!YM) return; if (YM.hedef){ YM.i++; YM.varis = null; if (YM.i >= YM.hedef.length){ const bitti = YM.hedef.length; ymBitir(true); toast(`Yürüyüşü tamamladın: ${n(bitti, 'durak')}. <a href="#pasaport">Pasaportuna bak</a>`, 6000); return; } } else YM.varis = null; ymCiz(); }
+function ymCiz(){
+  if (!YM) return; let el = $('ym');
+  if (!el){ el = document.createElement('section'); el.id = 'ym'; el.setAttribute('aria-live', 'polite'); el.setAttribute('aria-label', 'Yürüyüş modu'); document.body.appendChild(el); }
+  document.documentElement.classList.add('ymacik');
+  const bas = `<div class="ymh"><b>${YM.hedef ? 'Yürüyüş' : 'Keşif modu'}</b><span class="ymk">${YM.hedef ? `${Math.min(YM.i + 1, YM.hedef.length)}/${YM.hedef.length}` : 'yanından geçtiğin edebî yerleri söylerim'}</span><button data-uy="ymses" aria-pressed="${PS.ses}">${PS.ses ? 'Sesli: açık' : 'Sesli: kapalı'}</button><button data-uy="ymkucult" aria-label="${YM.acik ? 'Küçült' : 'Büyüt'}">${YM.acik ? '–' : '+'}</button><button data-uy="ymbitir">Bitir</button></div>`;
+  let ic = '';
+  if (YM.hata) ic = `<p>${esc(YM.hata)}</p>`;
+  else if (YM.varis){ const g = YM.varis; const k = kimler(g, 5);
+    ic = `<div class="ymvar"><div class="ymdamga">${damgaSVG(g, PS.damga[g.id] ? PS.damga[g.id].t : Date.now(), 0)}</div><div><p class="ymu">${YM.yeniDamga ? 'Vardın, pasaportun damgalandı' : 'Buradasın'}</p><h3><a href="#yer-${esc(g.id)}">${esc(g.ad)}</a></h3></div></div>
+      <p class="ymt">${esc(ozet(g, 420))}</p>${k.length ? `<div class="kim">${k.map(b => `<a href="#yazar-${esc(b.ys)}">${esc(b.yazar)}</a>`).join('')}</div>` : ''}
+      <div class="pills">${dinleBtn('yer:' + g.id)}<button class="btn alt" data-uy="kart" data-t="yer" data-a="${esc(g.id)}">Kart</button><button class="btn" data-uy="ymileri">${YM.hedef ? (YM.i + 1 >= YM.hedef.length ? 'Yürüyüşü bitir' : 'Sıradaki durak') : 'Devam'}</button></div>`; }
+  else if (!YM.son) ic = `<p>Konumun bekleniyor… Telefon konum izni isterse izin ver. Konumun yalnızca bu sayfada kullanılır.</p>`;
+  else if (YM.hedef){ const g = D.G[YM.hedef[YM.i]]; const d = mesafe(YM.son, g.mek[0].ll);
+    ic = d > 40000 ? `<p>İstanbul’un dışında görünüyorsun. Şehre gelince bu yürüyüş seni duraklara götürür.</p>` : `<p class="ymu">Sıradaki durak</p><h3><a href="#yer-${esc(g.id)}">${esc(g.ad)}</a></h3><p class="ymd"><b>${mstr(d)}</b> ${yon(YM.son, g.mek[0].ll)}${g.kesin ? '' : ' · nokta semtin ortası; yaklaşınca seni karşılarım'}</p><div class="pills"><button class="btn alt" data-uy="ymileri">Bu durağı atla</button></div>`; }
+  else { const L = yakinlar(YM.son, null, 3, 1e9);
+    ic = !L.length || L[0].d > 40000 ? `<p>İstanbul’un dışında görünüyorsun. Şehirde dolaşırken bu mod yanından geçtiğin edebî yerleri söyler.</p>` : `<p class="ymu">En yakın edebî yerler</p><ul class="ymyak">${L.map(o => `<li><a href="#yer-${esc(o.g.id)}">${esc(o.g.ad)}</a> <small>${mstr(o.d)} ${yon(YM.son, o.g.mek[0].ll)}</small></li>`).join('')}</ul>`; }
+  el.className = YM.acik ? '' : 'kucuk';
+  el.innerHTML = bas + (YM.acik ? `<div class="ymb">${ic}</div>` : '');
+  sesDugme();
+}
+
+/* ---------- damga çizimi ---------- */
+function damgaSVG(g, t, i){
+  const h = hsh(g.id), renk = ['#b3261e', '#1e2c74', '#1d7a3e', '#8a5d00', '#6b2337', '#2a6f8f'][h % 6], rot = (h % 17) - 8, kare = h % 3 === 0;
+  const ad = kisa(g.ad).toLocaleUpperCase('tr'); const fs = ad.length > 12 ? 12 : 15; const tl = Math.min(86, ad.length * fs * 0.62);
+  const sekil = kare ? `<rect x="10" y="22" width="100" height="76" rx="10" fill="none" stroke="${renk}" stroke-width="4"/><rect x="16" y="28" width="88" height="64" rx="6" fill="none" stroke="${renk}" stroke-width="1.4"/>` : `<circle cx="60" cy="60" r="52" fill="none" stroke="${renk}" stroke-width="4"/><circle cx="60" cy="60" r="44" fill="none" stroke="${renk}" stroke-width="1.4" stroke-dasharray="3 2.5"/>`;
+  return `<svg viewBox="0 0 120 120" aria-hidden="true" style="transform:rotate(${rot}deg)"><g opacity=".9">${sekil}<text x="60" y="${kare ? 46 : 42}" text-anchor="middle" font-family="'Courier Prime',monospace" font-size="8.5" font-weight="700" fill="${renk}" letter-spacing="1.2">EDEBİYAT ATLASI</text><text x="60" y="66" text-anchor="middle" font-family="'Courier Prime',monospace" font-weight="700" font-size="${fs}" fill="${renk}" ${ad.length * fs * 0.62 > 86 ? `textLength="${tl}" lengthAdjust="spacingAndGlyphs"` : ''}>${esc(ad)}</text><text x="60" y="${kare ? 84 : 86}" text-anchor="middle" font-family="'Courier Prime',monospace" font-size="10" font-weight="700" fill="${renk}">${kisaTarih(t)}</text></g></svg>`;
+}
+
+/* ---------- pasaport sayfası ---------- */
+function pPasaport(){
+  const L = damgaListesi(), RZ = rozetler(), top = Object.values(D.G).filter(g => g.id !== 'kurgusal').length;
+  const ok = Object.keys(PS.okudum).filter(id => D.E[id]), oy = Object.keys(PS.okuyacagim).filter(id => D.E[id]);
+  const yz = Object.values(D.Y).map(y => { const gs = [...new Set(y.bag.map(b => b.m.g.id))].filter(id => id !== 'kurgusal'); return {y, t: gs.length, d: gs.filter(damgali).length}; }).filter(o => o.d && o.t >= 2).sort((a, b) => b.d / b.t - a.d / a.t || b.d - a.d).slice(0, 8);
+  return `<h1>Edebî pasaportum</h1>
+  <p class="sub">Gittiğin edebî yerleri damgala, okuduğun kitapları işaretle. Her şey yalnızca bu cihazda saklanır; kimseyle paylaşılmaz.</p>
+  <div class="stats"><div><b>${L.length}</b><span>damga · ${top} yerden</span></div><div><b>${RZ.filter(r => r.var).length}</b><span>rozet · ${RZ.length} rozetten</span></div><div><b>${ok.length}</b><span>okuduğum kitap</span></div><div><b>${oy.length}</b><span>okuma listem</span></div></div>
+  <div class="uybar"><button class="btn" data-uy="kart" data-t="pasaport" data-a="">Pasaport kartımı paylaş</button><button class="btn alt" data-uy="ymkesif">Keşif modunu aç</button><a class="btn alt" href="#yuruyus">Yürüyüş çıkar</a></div>
+  <h2>Rozetler</h2><div class="rozet">${RZ.map(r => `<div class="rz1 ${r.var ? 'var' : ''}"><b>${esc(r.ad)}</b><small>${esc(r.acik)}</small>${r.var ? '<span class="uyok">kazandın</span>' : `<span class="ilr"><i style="width:${Math.round(Math.min(1, r.n / r.h) * 100)}%"></i></span><small>${Math.min(r.n, r.h)} / ${r.h}</small>`}</div>`).join('')}</div>
+  <h2>Damgalar <small class="sub">${L.length}</small></h2>
+  ${L.length ? `<div class="damgalar">${L.map(([id, o], i) => `<a href="#yer-${esc(id)}" title="${esc(D.G[id].ad)} · ${tarihStr(o.t)}">${damgaSVG(D.G[id], o.t, i)}<span>${esc(D.G[id].ad)}</span></a>`).join('')}</div>` : `<div class="note">Henüz damgan yok. Bir yer sayfasında <b>Buradaydım</b>’a dokun ya da <b>Keşif modunu</b> aç: şehirde dolaşırken yanından geçtiğin edebî yerler kendiliğinden damgalanır.</div>`}
+  ${yz.length ? `<h2>İzinde olduğun yazarlar</h2><div class="bars">${yz.map(o => `<div class="bar" style="color:var(--acc)"><a href="#yazar-${esc(o.y.s)}">${esc(o.y.ad)}</a><span class="t"><i style="width:${Math.round(o.d / o.t * 100)}%"></i></span><span>${o.d}/${o.t}</span></div>`).join('')}</div>` : ''}
+  <h2>Okuduklarım</h2>${ok.length ? `<div class="pills">${ok.map(id => { const e = D.E[id]; const gs = [...new Set(e.bag.map(b => b.m.g.id))].filter(x => x !== 'kurgusal'); return `<a href="#eser-${esc(id)}">${esc(e.ad)}<small>${gs.filter(damgali).length}/${gs.length} yer</small></a>`; }).join('')}</div>` : '<p class="sub">Bir eser sayfasında <b>Okudum</b>’a dokun; kitabın yerlerinden kaçını gezdiğini burada görürsün.</p>'}
+  <h2>Okuma listem</h2>${oy.length ? `<div class="pills">${oy.map(id => `<a href="#eser-${esc(id)}">${esc(D.E[id].ad)}<small>${esc(D.E[id].yazar)}</small></a>`).join('')}</div><p><a class="btn alt" href="#okumalistem">Okuma listemi haritada gör</a></p>` : '<p class="sub">Bir eser sayfasında <b>Okuyacağım</b>’a dokun; okuma listen burada birikir.</p>'}
+  <h2>Yedekle</h2><p class="sub">Pasaportun tarayıcıda durur. Telefon değiştirirken ya da tarayıcı verilerini silmeden önce dosya olarak al.</p>
+  <div class="pills"><button data-uy="pdis">Pasaportu dosyaya kaydet</button><label class="dosya">Dosyadan geri yükle<input type="file" accept="application/json,.json" id="pic"></label></div>`;
+}
+function pOkumaListem(){
+  const oy = Object.keys(PS.okuyacagim).filter(id => D.E[id]);
+  return `<div class="crumb"><a href="#pasaport">Pasaportum</a></div><h1>Okuma listem haritada</h1><p class="sub">${n(oy.length, 'kitap')}, haritada ${n(new Set(oy.flatMap(id => D.E[id].bag.map(b => b.m.g.id))).size, 'yer')}.</p>${tomap}
+  ${oy.map(id => { const e = D.E[id]; return `<div class="mk"><h3><a href="#eser-${esc(id)}">${esc(e.ad)}</a></h3><div class="meta">${esc(e.yazar)}</div><div class="near">${[...new Set(e.bag.map(b => b.m.g))].filter(g => g.id !== 'kurgusal').map(g => `<a href="#yer-${esc(g.id)}">${esc(g.ad)}</a>`).join('')}</div></div>`; }).join('') || '<p>Okuma listen boş.</p>'}`;
+}
+function pasDis(){
+  const veri = JSON.stringify(Object.assign({uygulama: 'İstanbul Edebiyat Atlası', tarih: new Date().toISOString()}, PS), null, 1);
+  if (AA && AA.saveText){ AA.saveText('edebiyat-pasaportum.json', veri); return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([veri], {type: 'application/json'})); a.download = 'edebiyat-pasaportum.json'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+function pasIc(f){
+  const r = new FileReader(); r.onload = () => { try { const o = JSON.parse(r.result); if (!o || o.v !== 1 || typeof o.damga !== 'object') throw 0;
+    const n0 = Object.keys(PS.damga).length;
+    for (const k of ['damga', 'okudum', 'okuyacagim']) for (const [id, v] of Object.entries(o[k] || {})) if (typeof id === 'string' && /^[a-z0-9-]+$/.test(id) && v && typeof v === 'object' && isFinite(v.t)) { if (!PS[k][id] || PS[k][id].t > v.t) PS[k][id] = {t: +v.t, oto: !!v.oto}; }
+    if (o.oyun && isFinite(o.oyun.en)) PS.oyun.en = Math.max(PS.oyun.en, +o.oyun.en), PS.oyun.tam = PS.oyun.tam || +o.oyun.tam || 0;
+    yaz(); toast(`Pasaport geri yüklendi: ${n(Object.keys(PS.damga).length - n0, 'yeni damga')}.`); route(); drawMarks();
+  } catch (e) { toast('Bu dosya bir atlas pasaportu değil.'); } }; r.readAsText(f);
+}
+
+/* ---------- oyun: Kim nerede? ---------- */
+let OY = null;
+const gercek = b => (b.v.c === 'v-ok' || b.v.c === 'v-part') && b.m.g.id !== 'kurgusal' && !b.grup;
+function soruUret(){
+  const r = rastgele((Date.now() ^ 0x9e3779b9) >>> 0);
+  const yazarlar = Object.values(D.Y).filter(y => y.bag.length >= 3 && !GRUP.test(y.ad));
+  const yerler = Object.values(D.G).filter(g => g.id !== 'kurgusal' && g.bag.length >= 4);
+  const B = D.B.filter(gercek);
+  const havuz = [];
+  const yazarSec = (haric, k) => karistir(yazarlar.filter(y => !haric.has(y.s)), r).slice(0, k).map(y => y.ad);
+  const yerSec = (haricG, haricAd, k) => { const s = new Set(haricAd); return karistir(yerler.filter(g => !haricG.has(g.id)), r).filter(g => !s.has(g.ad) && s.add(g.ad)).slice(0, k).map(g => g.ad); };
+  const kimde = g => new Set(g.bag.map(b => b.ys));
+  for (const b of B){
+    const g = b.m.g, il = norm(b.il), yer = kisa(b.m.ad) !== g.ad ? `${kisa(b.m.ad)} (${g.ad})` : g.ad;
+    if (b.ys && /yasadigi|kaldigi/.test(il)) havuz.push({b, s: `${yer}: burada hangi yazar yaşadı?`, d: b.yazar, y: yazarSec(kimde(g), 3)});
+    else if (b.ys && /mezar/.test(il)) havuz.push({b, s: `${yer}: burada hangi yazar yatıyor?`, d: b.yazar, y: yazarSec(kimde(g), 3)});
+    else if (b.ys && /bulus|sik gittigi/.test(il)) havuz.push({b, s: `${yer}: hangi yazar buranın müdavimlerindendi?`, d: b.yazar, y: yazarSec(kimde(g), 3)});
+    else if (b.e && /gectigi/.test(il)){ const eg = new Set(b.e.bag.map(x => x.m.g.id)); const egAd = b.e.bag.map(x => x.m.g.ad); havuz.push({b, s: `${b.e.yazar ? b.e.yazar + ', ' : ''}${b.e.ad}: bu kitabın geçtiği yerlerden biri hangisi?`, d: g.ad, y: yerSec(eg, egAd, 3)}); }
+    else if (b.ys && /dogdugu/.test(il)){ const yg = new Set((D.Y[b.ys] ? D.Y[b.ys].bag : []).map(x => x.m.g.id)); const ygAd = (D.Y[b.ys] ? D.Y[b.ys].bag : []).map(x => x.m.g.ad); havuz.push({b, s: `${b.yazar} İstanbul’un neresinde doğdu?`, d: g.ad, y: yerSec(yg, ygAd, 3)}); }
+  }
+  const sec = [], kul = new Set();
+  for (const q of karistir(havuz, r)){ if (q.y.length < 3 || q.y.includes(q.d)) continue; const k = q.b.m.g.id + '|' + (q.b.ys || ''); if (kul.has(k) || kul.has(q.b.m.g.id)) continue; kul.add(k); kul.add(q.b.m.g.id); q.sec = karistir([q.d, ...q.y], r); sec.push(q); if (sec.length === 10) break; }
+  return sec;
+}
+function pOyun(){
+  if (!OY) return `<h1>Kim nerede?</h1><p>İstanbul’un edebiyat haritasını ne kadar tanıyorsun? On soru: hangi yazar nerede yaşadı, hangi roman nerede geçer, kim hangi kahvenin müdavimiydi. Sorular atlasın doğrulanmış kayıtlarından her seferinde yeniden seçilir.</p>
+    ${PS.oyun.oynanan ? `<p class="sub">En iyi skorun: ${PS.oyun.en}/10 · ${n(PS.oyun.oynanan, 'oyun')}</p>` : ''}<p><button class="btn" data-uy="oyunbasla">Oyuna başla</button></p>`;
+  if (OY.i >= OY.s.length){ const d = OY.d, N = OY.s.length;
+    return `<h1>Kim nerede?</h1><div class="stats"><div><b>${d}/${N}</b><span>doğru</span></div><div><b>${PS.oyun.en}/10</b><span>en iyi skorun</span></div></div>
+    <p>${d === N ? 'Tam puan. İstanbul’un edebiyat haritası avucunun içinde.' : d >= N * 0.7 ? 'Şehrin edebî sokaklarını iyi tanıyorsun.' : d >= N * 0.4 ? 'Fena değil; birkaç yürüyüş daha seni ustalaştırır.' : 'Atlası biraz gez, sonra bir daha dene.'}</p>
+    <div class="uybar"><button class="btn" data-uy="kart" data-t="oyun" data-a="">Skorumu paylaş</button><button class="btn alt" data-uy="oyunbasla">Yeniden oyna</button></div>
+    <h2>Soruların yerleri</h2><div class="near">${OY.s.map(q => `<a href="#yer-${esc(q.b.m.g.id)}">${esc(q.b.m.g.ad)}</a>`).join('')}</div>`; }
+  const q = OY.s[OY.i], cev = OY.c;
+  return `<h1>Kim nerede?</h1><p class="sub">Soru ${OY.i + 1} / ${OY.s.length} · ${OY.d} doğru</p><div class="ilr buyuk"><i style="width:${Math.round(OY.i / OY.s.length * 100)}%"></i></div>
+  <h2 class="soru">${esc(q.s)}</h2>
+  <div class="secenek">${q.sec.map((s, i) => `<button data-uy="cevap" data-i="${i}" ${cev !== null ? 'disabled' : ''} class="${cev !== null ? (s === q.d ? 'dogru' : i === cev ? 'yanlis' : '') : ''}">${esc(s)}</button>`).join('')}</div>
+  ${cev !== null ? `<div class="note"><b>${q.sec[cev] === q.d ? 'Doğru.' : 'Cevap: ' + esc(q.d) + '.'}</b> ${esc(kes(q.b.acik || '', 260))} <span class="rz ${q.b.v.c}">${esc(q.b.v.d)}</span> <a href="#yer-${esc(q.b.m.g.id)}/${esc(q.b.m.id)}">Yerini aç</a></div><p><button class="btn" data-uy="sonraki">${OY.i + 1 < OY.s.length ? 'Sonraki soru' : 'Sonucu gör'}</button></p>` : ''}`;
+}
+
+/* ---------- eylem çubukları ---------- */
+const dinleBtn = (k, et) => `<button class="btn alt" data-uy="dinle" data-k="${esc(k)}" data-etiket="${esc(et || 'Dinle')}" aria-pressed="false"><span class="l">${esc(et || 'Dinle')}</span></button>`;
+function bar(h){
+  if (h.startsWith('yer-')){ const id = h.slice(4).split('/')[0], g = D.G[id]; if (!g || id === 'kurgusal') return '';
+    return `<div class="uybar"><button class="btn ${damgali(id) ? 'alt' : ''}" data-uy="damga" data-a="${esc(id)}" aria-pressed="${damgali(id)}">${damgali(id) ? 'Damgalı · ' + kisaTarih(PS.damga[id].t) : 'Buradaydım, damgala'}</button>${dinleBtn('yer:' + id)}<button class="btn alt" data-uy="kart" data-t="yer" data-a="${esc(id)}">Kart paylaş</button><button class="btn alt" data-uy="link" data-h="yer-${esc(id)}" data-b="${esc(g.ad)}">Bağlantı</button></div>`; }
+  if (h.startsWith('eser-')){ const id = h.slice(5), e = D.E[id]; if (!e) return ''; const gs = [...new Set(e.bag.map(b => b.m.g.id))].filter(x => x !== 'kurgusal'); const dg = gs.filter(damgali).length;
+    return `<div class="uybar"><button class="btn ${PS.okudum[id] ? 'alt' : ''}" data-uy="okudum" data-a="${esc(id)}" aria-pressed="${!!PS.okudum[id]}">${PS.okudum[id] ? 'Okudum ✓' : 'Okudum'}</button><button class="btn alt" data-uy="okuyacagim" data-a="${esc(id)}" aria-pressed="${!!PS.okuyacagim[id]}">${PS.okuyacagim[id] ? 'Listemde ✓' : 'Okuyacağım'}</button>${dinleBtn('eser:' + id)}<button class="btn alt" data-uy="kart" data-t="eser" data-a="${esc(id)}">Kart paylaş</button>${gs.length >= 2 ? `<button class="btn alt" data-uy="ymbasla" data-ids="${esc((izSirasi(gs) || gs).join(','))}">Yerlerini yürü</button>` : ''}</div>${dg ? `<p class="sub">Bu kitabın yerlerinden ${dg}/${gs.length} tanesinde bulundun.</p>` : ''}`; }
+  if (h.startsWith('yazar-')){ const s = h.slice(6), y = D.Y[s]; if (!y) return ''; const gs = [...new Set(y.bag.map(b => b.m.g.id))].filter(x => x !== 'kurgusal'); const dg = gs.filter(damgali).length;
+    return `<div class="uybar"><button class="btn alt" data-uy="kart" data-t="yazar" data-a="${esc(s)}">Kart paylaş</button><button class="btn alt" data-uy="link" data-h="yazar-${esc(s)}" data-b="${esc(y.ad)}">Bağlantı</button></div>${dg ? `<p class="sub">Bu yazarın izini sürdüğümüz yerlerden ${dg}/${gs.length} tanesinde bulundun.</p>` : ''}`; }
+  if (h.startsWith('rota-')){ const id = h.slice(5), ro = (D.R || {})[id]; if (!ro) return ''; const ids = ro.dur.map(d => d.g.id).filter((x, i, a) => x !== 'kurgusal' && a.indexOf(x) === i);
+    return `<div class="uybar"><button class="btn" data-uy="ymbasla" data-ids="${esc(ids.join(','))}">Rotayı yürü</button>${dinleBtn('rota:' + id)}<button class="btn alt" data-uy="kart" data-t="rota" data-a="${esc(id)}">Kart paylaş</button><button class="btn alt" data-uy="link" data-h="rota-${esc(id)}" data-b="${esc(ro.ad)}">Bağlantı</button></div>`; }
+  if (h === 'yakinimda') return `<div class="uybar"><button class="btn" data-uy="ymkesif">Keşif modunu aç</button><a class="btn alt" href="#yuruyus">Buradan bir yürüyüş çıkar</a></div><p class="sub">Keşif modu açıkken şehirde dolaş: bir edebî yerin yanından geçince kim orada yaşadı, hangi kitap orada geçiyor, söylerim ve pasaportunu damgalarım.</p>`;
+  return '';
+}
+function sonra(h){
+  const P_ = $('panel'); const b = bar(h);
+  if (b){ const h1 = P_.querySelector('h1'); if (h1){ let at = h1; while (at.nextElementSibling && at.nextElementSibling.classList.contains('sub')) at = at.nextElementSibling; at.insertAdjacentHTML('afterend', b); } }
+  altCubuk(h);
+  sesDugme();
+}
+
+/* ---------- ana sayfa ---------- */
+function gunun(){
+  const L = Object.values(D.G).filter(g => g.id !== 'kurgusal' && g.mek.some(m => m.defter)).sort((a, b) => a.id < b.id ? -1 : 1); if (!L.length) return null;
+  const d = new Date(), gun = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
+  return L[(gun * 7919) % L.length];
+}
+function kurKarti(){
+  if (standalone() || localStorage.getItem('atlas-kur-kapat') === '1') return '';
+  const btn = istek ? '<button class="btn" data-uy="kur">Uygulamayı kur</button>' : '<a class="btn" href="#indir">Nasıl kurulur?</a>';
+  return `<div class="uykur"><div><b>Atlası telefonuna indir</b><p>Ana ekranda bir uygulama gibi durur, internetsiz de açılır. Yürürken konumuna göre anlatır, sesli okur, pasaportunu damgalar.</p><div class="pills">${btn}${isAndroid ? `<a class="btn alt" href="${APK}" rel="noopener">Android uygulaması (APK)</a>` : ''}<button class="btn alt" data-uy="kurkapat">Sonra</button></div></div></div>`;
+}
+function anaUst(){
+  const g = gunun(), top = damgaListesi().length;
+  return `<div id="uykurk">${kurKarti()}</div>
+  <div class="uyhizli">
+    <a href="#yuruyus"><b>Bana bir yürüyüş çıkar</b><small>Süreni ve merakını seç, yolu atlas çizsin</small></a>
+    <a href="#yakinimda"><b>Yakınımda ne var?</b><small>Konumuna en yakın edebî yerler</small></a>
+    <a href="#pasaport"><b>Edebî pasaportum</b><small>${top ? n(top, 'damga') + ' · rozetlerini gör' : 'Gittiğin yerleri damgala, rozet topla'}</small></a>
+    <a href="#oyun"><b>Kim nerede?</b><small>On soruluk edebiyat oyunu</small></a>
+  </div>
+  ${g ? `<div class="gunun"><div class="gu"><span class="rtur">Günün edebî durağı</span><button class="lnk" data-uy="sasirt">Beni şaşırt</button></div><h2><a href="#yer-${esc(g.id)}">${esc(g.ad)}</a></h2><p>${esc(ozet(g, 380))}</p><div class="pills"><a class="btn" href="#yer-${esc(g.id)}">Git</a>${dinleBtn('yer:' + g.id)}<button class="btn alt" data-uy="kart" data-t="yer" data-a="${esc(g.id)}">Kart paylaş</button></div></div>` : ''}`;
+}
+function pIndir(){
+  const hazir = !!(navigator.serviceWorker && navigator.serviceWorker.controller);
+  return `<h1>Atlası telefonuna indir</h1>
+  <p>İstanbul Edebiyat Atlası bir uygulama gibi kurulur: ana ekranda simgesi durur, tam ekran açılır, internet olmadan da çalışır. Ücretsiz, reklamsız, hesap istemez.</p>
+  ${standalone() ? '<div class="note">Atlası şu an uygulama olarak kullanıyorsun.</div>' : ''}
+  ${istek ? '<p><button class="btn" data-uy="kur">Şimdi kur</button></p>' : ''}
+  <h2>Android</h2>
+  <p><b>Chrome’da:</b> sağ üstteki üç noktaya dokun, <b>Uygulamayı yükle</b> ya da <b>Ana ekrana ekle</b>’yi seç.</p>
+  <p><b>Ya da APK olarak indir:</b> Norajans26A imzalı Android uygulaması. Google Play dışından kurulduğu için telefon bir kez “bilinmeyen uygulamalara izin ver” diye sorar.</p>
+  <p><a class="btn alt" href="${APK}" rel="noopener">APK’yı indir</a></p>
+  <h2>iPhone ve iPad</h2>
+  <p><b>Safari’de</b> alttaki paylaş düğmesine (yukarı ok olan kare) dokun, <b>Ana Ekrana Ekle</b>’yi seç.</p>
+  <h2>Bilgisayar</h2>
+  <p>Chrome ya da Edge’de adres çubuğunun sağındaki <b>yükle</b> simgesine tıkla.</p>
+  <h2>İnternetsiz kullanım</h2>
+  <p>Atlası bir kez açtığında harita, bütün sayfalar, rotalar, pasaportun ve oyun bu cihaza kaydedilir. İnternet gelince içerik tablosundaki yenilikler kendiliğinden yüklenir.</p>
+  <p class="sub">${hazir ? 'Bu cihazda çevrimdışı kopya hazır.' : 'Çevrimdışı kopya, sayfa ilk kez tamamen yüklendiğinde hazırlanır.'}</p>
+  <h2>Gizlilik</h2><p>Konumun yalnızca ekranda seni göstermek ve yakındaki yerleri bulmak için cihazında kullanılır, hiçbir yere gönderilmez. Pasaportun da yalnızca cihazında durur.</p>`;
+}
+
+/* ---------- alt sekme çubuğu (telefon) ---------- */
+const AIC = {
+  harita: '<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z M9 4v14 M15 6v14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+  yuruyus: '<path d="M8.5 20c-1.6 0-2.5-1.2-2.2-3l.6-3.5c.3-1.6 2.7-1.4 2.7.3 0 1.8.5 3.2.5 4.2 0 1.1-.6 2-1.6 2zM15.5 13c-1.6 0-2.5-1.2-2.2-3l.6-3.5c.3-1.6 2.7-1.4 2.7.3 0 1.8.5 3.2.5 4.2 0 1.1-.6 2-1.6 2z" fill="none" stroke="currentColor" stroke-width="1.8"/>',
+  yakin: '<circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="1.8"/>',
+  pasaport: '<rect x="5" y="3" width="14" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="11" r="3.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 17h6" stroke="currentColor" stroke-width="1.6"/>',
+  oyun: '<rect x="4" y="4" width="16" height="16" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="9" r="1.4" fill="currentColor"/><circle cx="15" cy="15" r="1.4" fill="currentColor"/><circle cx="15" cy="9" r="1.4" fill="currentColor"/><circle cx="9" cy="15" r="1.4" fill="currentColor"/>'
+};
+function altCubuk(h){
+  let a = $('altbar');
+  if (!a){ a = document.createElement('nav'); a.id = 'altbar'; a.className = 'altbar'; a.setAttribute('aria-label', 'Hızlı geçiş');
+    a.innerHTML = [['', 'Harita', 'harita'], ['yuruyus', 'Yürüyüş', 'yuruyus'], ['yakinimda', 'Yakınım', 'yakin'], ['pasaport', 'Pasaport', 'pasaport'], ['oyun', 'Oyun', 'oyun']].map(([k, t, i]) => `<a href="#${k}" data-ab="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${AIC[i]}</svg><span>${t}</span></a>`).join('');
+    document.body.appendChild(a);
+    a.addEventListener('click', e => { const l = e.target.closest('a'); if (l && l.dataset.ab === '' ){ e.preventDefault(); if (location.hash && location.hash !== '#') location.hash = ''; scrollTo({top: 0, behavior: rm() ? 'auto' : 'smooth'}); } });
+  }
+  const k = h.startsWith('yuruyus') ? 'yuruyus' : h === 'yakinimda' ? 'yakinimda' : h.startsWith('pasaport') || h === 'okumalistem' ? 'pasaport' : h === 'oyun' ? 'oyun' : h === '' ? '' : null;
+  a.querySelectorAll('a').forEach(l => l.setAttribute('aria-current', l.dataset.ab === k ? 'page' : 'false'));
+}
+
+/* ---------- haritadaki damga işaretleri ---------- */
+function isaret(k){
+  if (!D || !Object.keys(PS.damga).length) return '';
+  const f = Math.min(1, Math.max(.72, cw / 760)); let s = '';
+  for (const id in PS.damga){ const g = D.G[id]; if (!g || g.id === 'kurgusal') continue; const nb = Math.max(sayi(g), 1); if (!sayi(g) && !(act && act.has(g.id))) continue;
+    const r = Math.min(24, 4.5 + 2.3 * Math.sqrt(nb)) * f * k; const x = g.x + r * .78, y = g.y - r * .78, q = 5.6 * k;
+    s += `<g style="pointer-events:none"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${q.toFixed(2)}" fill="#b3261e" stroke="#fff" stroke-width="${(1.5 * k).toFixed(2)}"/><path d="M${(x - q * .48).toFixed(2)},${y.toFixed(2)} l${(q * .32).toFixed(2)},${(q * .34).toFixed(2)} l${(q * .62).toFixed(2)},${(-q * .66).toFixed(2)}" fill="none" stroke="#fff" stroke-width="${(1.4 * k).toFixed(2)}" stroke-linecap="round" stroke-linejoin="round"/></g>`; }
+  return s;
+}
+
+/* ---------- yönlendirme ---------- */
+function rota(h){
+  if (!D) return null;
+  if (h === 'yuruyus') return {html: pYuruyusForm(), r: 'yuruyus'};
+  if (h.startsWith('yuruyus/')){ const ids = h.slice(8).split(',').filter(Boolean); const w = yurObj(ids); if (!w) return {html: p404()}; return {html: pYuruyus(ids), r: 'yuruyus', groups: new Set(w.ids), yol: w}; }
+  if (h === 'pasaport'){ const L = damgaListesi(); return {html: pPasaport(), r: 'pasaport', groups: L.length ? new Set(L.map(x => x[0])) : null}; }
+  if (h === 'okumalistem'){ const oy = Object.keys(PS.okuyacagim).filter(id => D.E[id]); const gs = new Set(oy.flatMap(id => D.E[id].bag.map(b => b.m.g.id)).filter(x => x !== 'kurgusal')); return {html: pOkumaListem(), r: 'pasaport', groups: gs.size ? gs : null}; }
+  if (h === 'oyun'){ const q = OY && OY.i < OY.s.length ? OY.s[OY.i] : null; return {html: pOyun(), r: 'oyun', groups: q && OY.c !== null ? new Set([q.b.m.g.id]) : OY && OY.i >= OY.s.length ? new Set(OY.s.map(x => x.b.m.g.id)) : null}; }
+  if (h === 'indir') return {html: pIndir(), r: 'indir'};
+  return null;
+}
+
+/* ---------- olaylar ---------- */
+function metinAnahtar(k){
+  const [t, a] = [k.slice(0, k.indexOf(':')), k.slice(k.indexOf(':') + 1)];
+  if (t === 'yer' && D.G[a]) return metinYer(D.G[a]);
+  if (t === 'eser' && D.E[a]) return metinEser(D.E[a]);
+  if (t === 'rota' && D.R[a]) return metinRota(D.R[a]);
+  if (t === 'yur'){ const w = yurObj(a.split(',')); return w ? metinYur(w) : ''; }
+  return '';
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-uy]'); if (!b || !D) return;
+  const u = b.dataset.uy;
+  if (u === 'dinle'){ if (konusuyor && sesBtn === b) sus(); else sesli(metinAnahtar(b.dataset.k), b); return; }
+  if (u === 'kart'){ kart(b.dataset.t, b.dataset.t === 'yur' ? b.dataset.a.split(',') : b.dataset.t === 'oyun' ? {d: OY.d, n: OY.s.length, yerler: OY.s.map(q => q.b.m.g)} : b.dataset.a); return; }
+  if (u === 'kartpaylas'){ kartPaylas(); return; }
+  if (u === 'kapat'){ const m = $('uymodal'); if (m) m.remove(); return; }
+  if (u === 'link'){ linkPaylas(buUrl(b.dataset.h), b.dataset.b); return; }
+  if (u === 'damga'){ const id = b.dataset.a; if (damgali(id)){ if (confirm('Bu damgayı pasaportundan silmek istiyor musun?')) damgaSil(id); } else if (damgala(id, false)) toast(`${esc(D.G[id].ad)} pasaportuna damgalandı.`); route(true); return; }
+  if (u === 'okudum' || u === 'okuyacagim'){ const id = b.dataset.a, L = PS[u]; if (L[id]) delete L[id]; else { L[id] = {t: Date.now()}; if (u === 'okudum') delete PS.okuyacagim[id]; } yaz(); route(true); return; }
+  if (u === 'ybas'){ yBas = 'konum'; route(true); return; }
+  if (u === 'ydk'){ yDk = +b.dataset.v; route(true); return; }
+  if (u === 'ytema'){ yTema = b.dataset.v; route(true); return; }
+  if (u === 'ycikar'){ yurCikar(); return; }
+  if (u === 'ybaska'){ yurBaska(); return; }
+  if (u === 'ymbasla'){ ymBasla(b.dataset.ids.split(',').filter(Boolean)); return; }
+  if (u === 'ymkesif'){ ymBasla(null); return; }
+  if (u === 'ymbitir'){ ymBitir(); return; }
+  if (u === 'ymileri'){ ymIleri(); return; }
+  if (u === 'ymkucult'){ if (YM){ YM.acik = !YM.acik; ymCiz(); } return; }
+  if (u === 'ymses'){ PS.ses = !PS.ses; yaz(); if (!PS.ses) sus(); else if (YM && YM.varis) sesli(metinYer(YM.varis)); ymCiz(); return; }
+  if (u === 'pdis'){ pasDis(); return; }
+  if (u === 'oyunbasla'){ const s = soruUret(); if (s.length < 5){ toast('Oyun için yeterli kayıt bulunamadı.'); return; } OY = {s, i: 0, d: 0, c: null}; if (location.hash.slice(1) === 'oyun') route(); else location.hash = 'oyun'; return; }
+  if (u === 'cevap'){ if (!OY || OY.c !== null) return; OY.c = +b.dataset.i; const q = OY.s[OY.i]; if (q.sec[OY.c] === q.d) OY.d++; if (OY.i + 1 >= OY.s.length){ PS.oyun.oynanan++; PS.oyun.en = Math.max(PS.oyun.en, OY.d); if (OY.d === OY.s.length && OY.s.length >= 10) PS.oyun.tam = 1; yaz(); } route(); return; }
+  if (u === 'sonraki'){ if (!OY) return; OY.i++; OY.c = null; route(); return; }
+  if (u === 'sasirt'){ const L = Object.values(D.G).filter(g => g.id !== 'kurgusal' && g.bag.length >= 2); location.hash = 'yer-' + L[Math.floor(Math.random() * L.length)].id; return; }
+  if (u === 'kur'){ kur_(); return; }
+  if (u === 'kurkapat'){ try { localStorage.setItem('atlas-kur-kapat', '1'); } catch (err) {} const k = $('uykurk'); if (k) k.innerHTML = ''; return; }
+});
+document.addEventListener('change', e => {
+  if (e.target.id === 'ybas'){ if (e.target.value){ yBas = e.target.value; route(true); } return; }
+  if (e.target.id === 'ydon'){ yDon = e.target.value; return; }
+  if (e.target.id === 'pic' && e.target.files && e.target.files[0]) pasIc(e.target.files[0]);
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape'){ const m = $('uymodal'); if (m) m.remove(); } });
+
+/* ---------- kurulum ve çevrimdışı ---------- */
+let istek = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); istek = e; const k = $('uykurk'); if (k) k.innerHTML = kurKarti(); if (location.hash === '#indir') route(true); });
+addEventListener('appinstalled', () => { istek = null; document.documentElement.classList.add('app'); const k = $('uykurk'); if (k) k.innerHTML = ''; toast('Atlas ana ekranına eklendi.'); });
+async function kur_(){ if (!istek){ location.hash = 'indir'; return; } istek.prompt(); try { await istek.userChoice; } catch (e) {} istek = null; const k = $('uykurk'); if (k) k.innerHTML = kurKarti(); }
+if ('serviceWorker' in navigator && location.protocol === 'https:' && !/claude|usercontent/.test(location.host)){
+  addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+addEventListener('offline', () => toast('İnternet yok. Atlas bu cihazdaki kopyayla çalışmaya devam ediyor.', 5000));
+addEventListener('online', () => toast('İnternet geldi.', 2000));
+
+function veri(){}
+return {rota, sonra, anaUst, isaret, veri, toast};
+})();
 /* ---------- başlat ---------- */
 size(); tiles(); chips(); drawBase(); zBagla(); zPanelBagla(); drawPafta();
 function kur(raw){
   D = hazirla(raw); zamanHazirla(raw); zHistCache = null; zKsCache.clear(); buildIdx(); zBar();
+  UY.veri();
   const k = D.G.kurgusal, kb = $('kurg'); if (k){ kb.hidden = false; kb.href = '#yer-kurgusal'; kb.textContent = `Haritada yeri olmayanlar (${k.bag.length})`; } else kb.hidden = true;
 }
 let ilkImza = '';
