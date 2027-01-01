@@ -1648,7 +1648,7 @@ function ozet(g, max = 700){
   const m = g.mek.filter(m => m.defter).sort((a, b) => b.bag.length - a.bag.length)[0];
   if (m) return kes(m.defter, max);
   const iyi = g.bag.filter(b => b.acik && !b.grup).sort((a, b) => (a.v.c === 'v-ok' ? 0 : a.v.c === 'v-part' ? 1 : 2) - (b.v.c === 'v-ok' ? 0 : b.v.c === 'v-part' ? 1 : 2));
-  const s = iyi.slice(0, 3).map(b => (b.yazar ? b.yazar + (b.e ? ', ' + b.e.ad : '') + ': ' : '') + b.acik.replace(/\s*$/, '').replace(/([^.!?…])$/, '$1.')).join(' ');
+  const s = iyi.slice(0, 3).map(b => { const son = (b.yazar || '').split(/\s+/).pop(); const on = b.yazar && !(son && b.acik.includes(son)) ? b.yazar + (b.e && !b.acik.includes(b.e.ad) ? ', ' + b.e.ad : '') + ': ' : ''; return on + b.acik.replace(/\s*$/, '').replace(/([^.!?…])$/, '$1.'); }).join(' ');
   return kes(s, max);
 }
 function kimler(g, max = 6){ const s = []; const seen = new Set(); for (const b of g.bag){ if (b.ys && !seen.has(b.ys)){ seen.add(b.ys); s.push(b); } } return s.slice(0, max); }
@@ -2124,7 +2124,7 @@ function pIndir(){
 /* ---------- alt sekme çubuğu (telefon) ---------- */
 const AIC = {
   harita: '<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z M9 4v14 M15 6v14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
-  yuruyus: '<path d="M8.5 20c-1.6 0-2.5-1.2-2.2-3l.6-3.5c.3-1.6 2.7-1.4 2.7.3 0 1.8.5 3.2.5 4.2 0 1.1-.6 2-1.6 2zM15.5 13c-1.6 0-2.5-1.2-2.2-3l.6-3.5c.3-1.6 2.7-1.4 2.7.3 0 1.8.5 3.2.5 4.2 0 1.1-.6 2-1.6 2z" fill="none" stroke="currentColor" stroke-width="1.8"/>',
+  yuruyus: '<path d="M6 18.5c2.5-1 3-4.5 6-6s6-.5 6.5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="2.6 2.4" stroke-linecap="round"/><circle cx="5" cy="19" r="2.2" fill="currentColor"/><path d="M18.5 3.2a3 3 0 0 1 3 3c0 2.2-3 5-3 5s-3-2.8-3-5a3 3 0 0 1 3-3z" fill="none" stroke="currentColor" stroke-width="1.6"/>',
   yakin: '<circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="1.8"/>',
   pasaport: '<rect x="5" y="3" width="14" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="11" r="3.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 17h6" stroke="currentColor" stroke-width="1.6"/>',
   oyun: '<rect x="4" y="4" width="16" height="16" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="9" r="1.4" fill="currentColor"/><circle cx="15" cy="15" r="1.4" fill="currentColor"/><circle cx="15" cy="9" r="1.4" fill="currentColor"/><circle cx="9" cy="15" r="1.4" fill="currentColor"/>'
@@ -2206,6 +2206,7 @@ document.addEventListener('change', e => {
   if (e.target.id === 'pic' && e.target.files && e.target.files[0]) pasIc(e.target.files[0]);
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape'){ const m = $('uymodal'); if (m) m.remove(); } });
+addEventListener('hashchange', () => { const m = $('uymodal'); if (m) m.remove(); });
 
 /* ---------- kurulum ve çevrimdışı ---------- */
 let istek = null;

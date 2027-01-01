@@ -1,6 +1,6 @@
 /* İstanbul Edebiyat Atlası — çevrimdışı çalışma (service worker).
    Sürüm build_site.py tarafından yazılır. */
-const SURUM = '05ef294f55';
+const SURUM = '61964746ac';
 const KABUK = 'atlas-kabuk-' + SURUM;   // site dosyaları
 const VERI = 'atlas-veri-v1';           // tablo CSV'leri, yazı tipleri, pafta
 const ONCE = ['./', 'index.html', 'atlas-veri.json', 'manifest.webmanifest', 'ikon/ikon-192.png', 'ikon/ikon-512.png', 'ikon/maskable-512.png', 'ikon/apple-touch-icon.png'];
