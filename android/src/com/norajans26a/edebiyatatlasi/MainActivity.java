@@ -82,7 +82,7 @@ public class MainActivity extends Activity {
         Uri gelen = getIntent() != null ? getIntent().getData() : null;
         if (gelen != null && bizim(gelen)) hedef = gelen.toString();
         if (b != null) web.restoreState(b); else web.loadUrl(hedef);
-        tts = new TextToSpeech(this, durum -> {
+        tts = new TextToSpeech(this, new TextToSpeech.OnInitListener() { @Override public void onInit(int durum) {
             if (durum == TextToSpeech.SUCCESS) {
                 tts.setLanguage(new Locale("tr", "TR"));
                 tts.setSpeechRate(0.97f);
@@ -94,7 +94,7 @@ public class MainActivity extends Activity {
                 ttsHazir = true;
                 if (bekleyenMetin != null) { konus(bekleyenMetin); bekleyenMetin = null; }
             }
-        });
+        }});
     }
 
     boolean bizim(Uri u) {
@@ -139,7 +139,7 @@ public class MainActivity extends Activity {
         super.onDestroy();
     }
 
-    void jsCagir(final String js) { runOnUiThread(() -> web.evaluateJavascript(js, null)); }
+    void jsCagir(final String js) { runOnUiThread(new Runnable() { @Override public void run() { web.evaluateJavascript(js, null); } }); }
 
     void konus(String metin) {
         tts.stop();
@@ -171,7 +171,7 @@ public class MainActivity extends Activity {
         }
         @JavascriptInterface public void stopSpeaking() { if (tts != null) tts.stop(); bekleyenMetin = null; }
         @JavascriptInterface public void keepScreenOn(final boolean acik) {
-            runOnUiThread(() -> { if (acik) getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); });
+            runOnUiThread(new Runnable() { @Override public void run() { if (acik) getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); } });
         }
         @JavascriptInterface public void vibrate(int ms) {
             Vibrator v = (Vibrator) getSystemService(VIBRATOR_SERVICE);
